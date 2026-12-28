@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" preserveAspectRatio="none">
+  <defs>
+    <path id="ridge" d="M-20 126C42 115 14 73 79 63S104 6 162 -12"/>
+    <path id="valley" d="M43 285C94 217 168 260 175 213S230 195 259 140S310 128 357 46"/>
+  </defs>
+  <g fill="none" stroke="#857143" stroke-width="1.1" opacity=".19">
+    <use href="#ridge" x="-48" y="-17"/>
+    <use href="#ridge" x="-35" y="-12"/>
+    <use href="#ridge" x="-24" y="-8"/>
+    <use href="#ridge" x="-14" y="-5"/>
+    <use href="#ridge"/>
+    <use href="#ridge" x="15" y="7"/>
+  </g>
+  <g fill="none" stroke="#5c7956" stroke-width="1.1" opacity=".23">
+    <use href="#valley" x="-22" y="-19"/>
+    <use href="#valley" x="-12" y="-9"/>
+    <use href="#valley"/>
+    <use href="#valley" x="10" y="8"/>
+    <use href="#valley" x="23" y="14"/>
+    <use href="#valley" x="36" y="20"/>
+    <use href="#valley" x="54" y="24"/>
+    <use href="#valley" x="72" y="33"/>
+  </g>
+</svg>

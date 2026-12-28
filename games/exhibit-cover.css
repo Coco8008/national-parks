@@ -1,0 +1,154 @@
+/* 两园共用的展览纸签、取景框与手记。对局沿用各自的布局。 */
+.exhibit-tools{display:none}
+.on-cover{
+ --scene-image:url(../assets/park0.jpg);
+ --veil:linear-gradient(#142f437d,#19374970,#132e3c96);
+ --label:#234952;
+ /* 线下快闪相册右页便签的空白部分，避开胶带和枝叶。 */
+ --album:url(../assets/events/album.jpg);
+ --stock:#fff0da var(--album) 82.5% 30% / 540% 390% no-repeat;
+}
+.on-cover:has(.game-page){
+ --scene-image:url(../assets/park1.jpg);
+ --veil:linear-gradient(#102d2482,#16392873,#102f2396);
+ --label:#284d36
+}
+.on-cover #home,.on-cover body:has(.game-page){
+ background:var(--veil),var(--scene-image) center/cover;
+ padding:0;display:grid;place-items:center
+}
+.on-cover .hall:is(.game-page,#home .hall){
+ --edge-x:max(2.5%,env(safe-area-inset-left),env(safe-area-inset-right));
+ --space:clamp(6px,1.65dvh,22px);
+ box-sizing:border-box;display:grid;width:min(100vw,185dvh);height:100dvh;max-height:65vw;
+ grid-template-rows:auto minmax(0,1fr) 19%;gap:var(--space);
+ padding:max(var(--space),env(safe-area-inset-top)) var(--edge-x) max(var(--space),env(safe-area-inset-bottom));
+ min-height:0;aspect-ratio:auto;background:none;overflow:visible
+}
+.on-cover .hall>header{display:none}
+.on-cover #welcome:not([hidden]){display:contents}
+.on-cover .exhibit-tools{
+ display:flex;gap:.7em;align-items:center;color:var(--label);
+ font:700 clamp(13px,1.55cqw,27px)/1.25 "Songti SC","STSong",serif
+}
+.on-cover .exhibit-tools :is(.series,button,a){
+ white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;
+ color:inherit;background:var(--stock);padding:.4em .98em;border:0;border-radius:3em;
+ font:inherit;min-height:2.1em;text-decoration:none;cursor:pointer;
+ box-shadow:inset 0 0 0 1px #d7c49c,inset 0 0 0 3px #fff7e2,0 3px 6px #101b2344
+}
+.on-cover .exhibit-tools .series{margin-right:auto;cursor:pointer}
+
+.on-cover .hall .poster{
+ position:relative;inset:auto;width:100%;height:100%;min-height:0;box-sizing:border-box;
+ border:clamp(2px,.27cqw,5px) solid #fff3d6;border-radius:3px;box-shadow:0 4px 14px #08181555
+}
+.on-cover .hall .manual{
+ position:relative;inset:auto;min-height:0;min-width:0;margin:0;
+ color:var(--label);background:linear-gradient(0deg,#d4b78025,transparent),var(--stock);
+ border:none;outline:none;border-radius:3px;box-shadow:0 4px 9px #0c201c58
+}
+.on-cover .manual :is(#help,.book-title){
+ background:var(--label) url(felt.svg);
+ color:#fff2d6;box-shadow:inset 0 0 0 1px #fff3d673;
+ margin:.52cqw;gap:.3em;padding:0;border-radius:2px
+}
+.on-cover .manual :is(#help strong,.book-title h2){font:700 clamp(15px,1.85cqw,38px)/1.25 "Songti SC",serif;letter-spacing:.08em}
+.on-cover #help strong:after{content:" ›";font-family:serif}
+.on-cover .manual :is(#help span,.book-title p){border:0;margin:0;padding:0;font-size:clamp(11px,1.15cqw,22px);font-weight:500}
+.on-cover .manual :is(.note,.routeNote){margin-block:1cqw;border-color:#9276517d;color:inherit}
+.on-cover .manual .routeText{font-size:clamp(11px,1.12cqw,23px)}
+.on-cover .manual .routeText b{font-size:clamp(15px,1.7cqw,34px)}
+.on-cover .manual .routeNote .print{width:34%;aspect-ratio:1.32}
+.on-cover .manual .note .seal{max-height:8cqw}
+.on-cover :is(.exhibit-tools button,.exhibit-tools a,#help,.routeNote):hover{filter:brightness(1.07);text-decoration:none}
+.on-cover .exhibit-tools :focus-visible{outline:3px solid #f8cb79;outline-offset:3px}
+@media(max-aspect-ratio:5/4){
+ .on-cover .hall:is(.game-page,#home .hall){max-height:none;grid-template-rows:auto minmax(0,1fr) 25%;--space:1.25dvh}
+ .on-cover .manual :is(#help,.book-title){margin:5px;gap:1em;justify-content:center}
+ .on-cover .manual .routeNote .print{width:min(20vw,11dvh);aspect-ratio:1.65}
+ .on-cover .manual .routeText{font-size:clamp(10px,min(3vw,1.73dvh),18px)}
+ .on-cover .manual .routeText b{font-size:clamp(13px,min(4vw,2.35dvh),24px)}
+ .on-cover .manual .note .seal{max-height:8dvh}
+ .on-cover .manual .note{margin:0}
+ .on-cover .exhibit-tools{font-size:clamp(12px,3.25vw,17px);gap:.45em}
+ .on-cover .exhibit-tools :is(.series,button,a){min-height:36px;padding:.4em .8em}
+ .on-cover .exhibit-tools .series span{display:none}
+}
+@media(max-height:500px) and (min-aspect-ratio:5/4){
+ .on-cover .hall:is(.game-page,#home .hall){width:min(100vw,212dvh);grid-template-rows:auto minmax(0,1fr) minmax(63px,20%)}
+ .on-cover .manual :is(.note,.routeNote){margin-block:4px}
+ .on-cover .manual .routeText{line-height:1.17;gap:0}
+ .on-cover .manual .routeNote .print{max-height:13dvh}
+ .on-cover .manual .note small{font-size:10px}
+ .on-cover .manual .note b{font-size:12px}
+}
+@media(max-width:710px) and (min-aspect-ratio:5/4){
+ .on-cover .exhibit-tools .series span{display:none}
+ .on-cover .manual .routeNote .print{width:28%}
+}
+@media(max-width:360px){
+ .on-cover .exhibit-tools :is(.series,button,a){padding:.4em .55em}
+}
+
+
+.on-cover .exhibit-tools{filter:drop-shadow(0 2px 3px #18211d55)}
+.on-cover .exhibit-tools :is(.series,button,a){box-shadow:none;border-radius:0;clip-path:polygon(4% 4%,24% 0,78% 3%,96% 0,100% 26%,99% 78%,95% 98%,63% 100%,20% 96%,3% 100%,0 73%,0 28%);background:linear-gradient(115deg,#f7edd9,#ece0c7);color:#3e362a;font-weight:700}
+.on-cover .exhibit-tools .active{color:#fff8e1;background:var(--label)}
+.on-cover .hall #start{box-shadow:none;border:none;min-height:0;border-radius:0;text-shadow:none}
+.on-cover .hall #start{
+ position:relative;isolation:isolate;display:inline-flex;align-items:center;width:fit-content;white-space:nowrap;
+ margin-top:calc(.45em + 4px);padding:.36em .72em .43em;background:transparent;
+ color:#fff5df;font-weight:700;letter-spacing:.035em;
+ font-size:clamp(16px,min(2.1vw,4.1svh),34px);line-height:1.22;
+ filter:drop-shadow(0 2px 1px #39271755)
+}
+.on-cover .hall #start::before{
+ content:"";position:absolute;z-index:-1;inset:0;
+ background:linear-gradient(142deg,transparent 0 48%,#e6b480 49% 68%,#825033 69%) right bottom / .92em .7em no-repeat,
+ linear-gradient(106deg,#a45c3c,#88482e) center/cover;
+ clip-path:polygon(1% 4%,22% 2%,62% 4%,96% 0,100% 7%,99% 65%,94% 99%,67% 96%,28% 100%,0 95%,1% 72%,0 46%);
+}
+
+.on-cover .hall #start{margin-top:0;font-size:max(16px,2.1cqw);padding:.36em 1em .43em}
+.on-cover .hall .manual{box-shadow:0 3px 9px #422f2060}
+.on-cover .exhibit-tools{font-size:max(12px,1.55cqw)}
+.on-cover .exhibit-tools .series{margin-right:auto}
+.on-cover .book-title h2{white-space:nowrap}
+
+
+.on-cover body:has(.game-page){background-position:center,22% 30%;background-size:cover,max(135vw,180dvh) auto}
+/* 胶带取自同一张相册，在纸张上缘留出半条胶带的空间。 */
+.on-cover #stage[data-mode="help"] .sheet,.on-cover #pandaGuide{
+ width:min(590px,94%);box-sizing:border-box;
+ border:0;outline:none;border-radius:0;
+ padding:clamp(24px,4dvh,36px) clamp(18px,3.6vw,36px) clamp(14px,2.8dvh,26px);
+ background:var(--stock);background-attachment:local;
+ color:#273e2f;box-shadow:0 3px 5px #211d1559,0 11px 24px #171c163b;
+}
+.on-cover #stage[data-mode="help"] .sheet::before,.on-cover #pandaGuide::before{
+ content:"";display:block;pointer-events:none;
+ width:39%;height:clamp(15px,3.2dvh,26px);
+ margin:calc(-1 * clamp(24px,4dvh,36px)) auto 8px;
+ background:var(--album) 83% 16.5% / 920% 2500% no-repeat;
+ clip-path:polygon(0 0,100% 0,99% 30%,100% 55%,99% 100%,0 98%,1% 63%,0 43%);
+}
+@media(max-height:500px){
+ .on-cover #pandaGuide{width:min(690px,94vw);line-height:1.4}
+ .on-cover #pandaGuide p{margin:.4em 0}
+ .on-cover #pandaGuide h2{font-size:1.5em}
+ .on-cover #pandaGuide form{margin-top:.6em}
+}
+.on-cover .manual :is(#help,.book-title){background-blend-mode:soft-light}
+.on-cover .exhibit-tools .active{background:var(--label) url(felt.svg);background-blend-mode:soft-light}
+@media(max-width:600px){
+ .on-cover .exhibit-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+ .on-cover .exhibit-tools .series{grid-column:1/-1;margin:auto}
+ .on-cover .exhibit-tools :is(.series,button,a){min-height:30px;padding:.3em}
+}
+
+.on-cover #pandaGuide p,
+.on-cover #stage[data-mode="help"] .sheet p:not(:first-of-type){
+ text-wrap:wrap;text-align:justify;text-align-last:start;text-justify:inter-character;
+}
+.on-cover #pandaGuide{width:min(636px,94vw)}

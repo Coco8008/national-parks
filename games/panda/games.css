@@ -1,0 +1,46 @@
+body:has(.game-page){background:#273b30}
+.game-page{--clean:url(assets/book/paper.jpg);background-size:26cqw;color:#254534;overflow:hidden}
+.game-page nav [aria-current]{background-color:#365440;background-image:none;color:#fff3da;border-color:#516444;box-shadow:inset 0 0 0 .13cqw #b4b99b}
+.poster{position:absolute;inset:12% 3% 21%;border:.42cqw solid #fff5df;border-radius:.35cqw;box-shadow:0 .25cqw .5cqw #513e274a;background:linear-gradient(90deg,#132f24ea,#183a2bc2 28%,#19362600 62%),url(assets/park1.jpg) center 42%/cover}
+.copy{position:absolute;inset:8% auto auto 5.3%;color:#fff3d6}
+.park{font-size:1.15cqw;letter-spacing:.18em;margin:0;display:flex;align-items:center;gap:.7cqw}
+.park:before{content:'';width:2.4cqw;height:1px;background:#e3cb9a}
+h1{font-size:5.05cqw;line-height:1.04;letter-spacing:.06em;margin:1.15cqw 0 1cqw}
+.lead{font-size:1.28cqw;line-height:1.65;margin:.5cqw 0 1.3cqw}
+.game-page #start,.game-page #back{padding:.6cqw 1.55cqw;font-size:1.45cqw;font-weight:bold;background:#f5e2b6;color:#284735;border-radius:.36cqw;box-shadow:0 .18cqw .28cqw #1f322b42}
+#start span{margin-left:.65cqw}
+.guide{position:absolute;inset:82% 5% 4%;display:grid;grid-template-columns:1fr 1.55fr 1.55fr 1.55fr;align-items:center;border-block:1px solid #b9a27f}
+.guide h2{font-size:1.85cqw;letter-spacing:.08em}
+.guide div{display:flex;align-items:center;gap:1cqw;border-left:1px solid #b9a27f;padding-left:1.6cqw}
+.guide img{width:4.5cqw;height:4.5cqw;object-fit:contain}
+.guide p{margin:0}.guide b{font-size:1.5cqw}.guide small{display:block;margin-top:.35cqw;font-size:1.05cqw}
+#playing{
+  position:absolute;inset:11% 3% 3%;overflow:hidden;border-radius:.35cqw;
+  background:#faedd5 url(assets/bamboo-ridges.svg) center/100% 100% no-repeat;
+  box-shadow:0 0 0 .18cqw #fff3d6,0 .25cqw .6cqw #3a271e55;
+}
+#playing::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--clean) center/18cqw;mix-blend-mode:multiply;opacity:.38;
+}
+.game-page #back{position:absolute;left:1.2cqw;top:.45cqw;font-size:1.1cqw;background:#284937;color:#fff3da;border:1px solid #fce6b6}
+iframe{position:absolute;bottom:0;display:block;width:100%;height:calc(100% - 3.7cqw);border:0}
+
+/* 以原始图集的像素为取景坐标，装饰与棋盘分层，不参与交互和排版。 */
+.wildlife{position:absolute;inset:0;pointer-events:none}
+.game-page #back{z-index:1}
+#playing.dialog-open .wildlife{
+  background:linear-gradient(#222524b0,#222524b0) top/100% 3.7cqw no-repeat;
+}
+#playing.dialog-open .wildlife i{filter:brightness(.42) saturate(.55) blur(.09cqw)}
+.wildlife i{
+  position:absolute;aspect-ratio:var(--w)/var(--h);
+  background-image:url(assets/patrol-wildlife.png);background-repeat:no-repeat;
+  background-size:calc(1536 / var(--w) * 100%) auto;
+  background-position:calc(var(--x) / (1536 - var(--w)) * 100%) calc(var(--y) / (1024 - var(--h)) * 100%);
+  filter:drop-shadow(.05cqw .16cqw .11cqw #3a281757);
+}
+.tiger{--x:25;--y:104;--w:951;--h:370;width:6%;left:18.8%;top:6.6%}
+.antelope{--x:482;--y:483;--w:538;--h:523;width:5.35%;right:29%;top:.6%}
+.gibbon{--x:1025;--y:0;--w:395;--h:536;width:3.45%;left:11.75%;top:.1%;transform:scaleX(-1)}
+.butterfly{--x:1030;--y:540;--w:500;--h:466;width:4.15%;right:.56%;bottom:14%;transform:rotate(-12deg)}

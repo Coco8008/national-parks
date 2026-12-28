@@ -1,0 +1,131 @@
+#book,#album {
+  color:#223f31;
+  background-color:#f6e7c8;
+  background-image:linear-gradient(#f4e5c8b8,#f6e8cbcc),url("assets/book/paper.jpg");
+  border:1px solid #cab992;
+  box-shadow:0 18px 60px #10201788;
+}
+#book::backdrop,#album::backdrop {background:#11271ee8}
+#book {
+  --art-height:min(56.25vw,calc(100vh - 32px));
+  --art-height:min(56.25vw,calc(100dvh - 32px));
+  width:min(100vw,calc(177.77778vh - 56.889px));width:min(100vw,calc(177.77778dvh - 56.889px));max-width:100vw;max-height:100dvh;
+  padding:0;border:0;border-radius:0;box-shadow:none;outline:none;
+}
+#page-surface { width:100%;height:var(--art-height);overflow:hidden; background:#f6e8cb url(assets/book/paper.jpg) }
+#page-surface > #back { position:absolute; top:2%; left:2%; z-index:1 }
+#page-surface #spread {height:100%; margin:0; overflow:auto}
+#book .turn-bar {height:32px;min-height:0;margin:0;padding:0 12px;position:static}
+#book .turn-bar button {padding:4px 12px}
+@media(max-width:700px){#page-surface #spread{padding-top:42px}.leaf{min-height:min-content}}
+.book-tab,#plate-views button,.album-tabs button {
+  border:1px solid #bba987;border-radius:3px 6px 3px 2px;
+  background:#fcf0d4;color:#1e422d;font-weight:700;
+  padding:7px 14px;box-shadow:0 2px 0 #b0a08055;
+}
+#spread {display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;position:relative;
+  margin:10px 0 0;perspective:1800px;isolation:isolate}
+.leaf {min-width:0;background-color:#f8ecd2;background-image:linear-gradient(100deg,#f8eed5bf,#f7ebcfc9),url("assets/book/paper.jpg");position:relative}
+.plate {
+  padding:clamp(12px,1.65vw,28px);border-radius:2px 0 0 4px;
+  box-shadow:inset -16px 0 25px -21px #674623,inset 0 0 0 1px #beae89;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.plate figure{margin:0}
+.plate figure img{display:block;width:100%;aspect-ratio:1.42;object-fit:cover;
+  border-radius:2px;box-shadow:0 1px 4px #51472f4d}
+.plate figcaption{margin:14px 0;color:#405340;font-size:clamp(14px,1.12vw,17px);line-height:1.7}
+#plate-views,.plate>div{display:flex;gap:6px;flex-wrap:wrap}
+#plate-views button[aria-pressed=true],.album-tabs button[aria-pressed=true] {background:#32513a;color:#fff2cf;border-color:#32513a}
+.story {
+  padding:clamp(20px,3.4vw,58px);border-radius:0 4px 4px 0;
+  display:flex;flex-direction:column;justify-content:center;
+  box-shadow:inset 15px 0 24px -20px #704c28,inset 0 0 0 1px #beae89;
+}
+.series{font-size:13px;letter-spacing:.12em;color:#626d55;margin:0 0 18px}
+.story h2,#book #full {font-size:clamp(28px,3.25vw,54px);line-height:1.2;margin:0;text-wrap:balance}
+.story h2 small,#book #full .sub {display:block;font-size:clamp(15px,1.3vw,22px);line-height:1.6;font-weight:600}
+.story p {margin:18px 0 24px;font-size:clamp(16px,1.27vw,21px);line-height:1.85}
+.paper-actions {display:flex;gap:20px;align-items:end;justify-content:space-between;border-top:1px solid #a89c704f;padding-top:18px}
+.paper-actions button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:3px 8px;font-weight:700}
+.paper-actions button:enabled:hover{transform:translateY(-2px)}
+.paper-actions button:disabled{cursor:default;color:#64715d}
+.paper-actions img{height:65px;max-width:110px;object-fit:contain;filter:drop-shadow(1px 3px 2px #423a273b)}
+.camera{position:relative;display:block;width:70px;height:45px;background:linear-gradient(#d5c5a0 0 22%,#46654d 23% 83%,#cdbd98 84%);border:4px solid #fff3d8;border-radius:8px;box-shadow:0 2px 4px #3c3c2966;transform:rotate(-7deg);margin:10px 0 4px}
+.camera::before{content:"";position:absolute;top:4px;left:18px;width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#94afa0,#203e32 45%,#102b24 60%,#c5c2a6 63%);border:2px solid #d8c9a8}
+.camera::after{content:"";position:absolute;left:5px;top:-7px;width:14px;height:6px;border-radius:2px;background:#937f59}
+.turn-bar{display:flex;align-items:center;justify-content:space-between;margin-top:10px;color:#314c38}
+.turn-bar button{padding:8px 14px;font-weight:bold}.turn-bar button:disabled{opacity:.32;cursor:default}
+#folio{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.12em}
+.turning{position:absolute;inset:0 auto 0 50%;width:50%;z-index:2;transform-style:preserve-3d;transform-origin:left center;pointer-events:none;animation:turn-forward .65s ease-in-out forwards}
+.turning.backward{left:0;transform-origin:right center;animation-name:turn-backward}
+.turning .leaf{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
+.turning .leaf:last-child{transform:rotateY(180deg)}
+@keyframes turn-forward{to{transform:rotateY(-180deg)}}
+@keyframes turn-backward{to{transform:rotateY(180deg)}}
+#album{width:min(820px,94vw);max-height:94svh;padding:clamp(14px,2.3vw,32px)}
+#album-title{font-size:clamp(20px,2vw,28px);margin:16px 0}
+.album-tabs{display:flex;gap:6px;margin-bottom:14px}
+.photo-sheet{min-height:min(42svh,320px);border:1px solid #c5b693;background:#fff9e755;padding:12px}
+.photo-sheet img{max-width:100%;height:auto}
+.empty-mount{display:grid;place-items:center;color:#686b58;font-size:15px}
+.photo-sheet .empty-mount{min-height:inherit}
+.film{margin:auto;text-align:center}
+.film.portrait{width:min(100%,31.5svh,330px)}
+.film.landscape{width:min(100%,98svh,740px)}
+.film video,.film .empty-mount{width:100%;height:auto;display:block;object-fit:contain;background:#202b23}
+.film .empty-mount{display:grid;background:#e7ddc3;border:1px solid #bcb08e}
+.portrait :is(video,.empty-mount){aspect-ratio:9/16}
+.landscape :is(video,.empty-mount){aspect-ratio:16/9}
+.film p{margin:8px 0;font-size:15px}
+@media(max-width:700px){
+  #spread{grid-template-columns:1fr}
+  .plate,.story{padding:15px}
+  .plate figure img{aspect-ratio:1.8}
+  .story{padding-top:20px}
+  .series{margin-bottom:8px}.story p{margin:12px 0}
+  .turn-bar{position:sticky;bottom:-12px;background:#f6e9cc;z-index:1;border-top:1px solid #bdaf8b}
+  .paper-actions{padding-top:12px}
+}
+
+/* The printed controls on the dove-tree spread are the interactive controls. */
+.dove-edition #back,.dove-edition #spread{display:none}
+#dove-spread{position:relative}
+#dove-spread>img{width:100%;height:auto;display:block}
+#dove-spread button{position:absolute;margin:0;padding:0;background:transparent;border:0;border-radius:5px}
+#dove-spread button:focus-visible{outline:3px solid #b56221;outline-offset:-3px}
+@media(hover:hover){#dove-spread button:enabled:hover{background:#fff5c324;box-shadow:inset 0 0 0 1px #e8d19e88}}
+.dove-back{left:2.6%;top:3.4%;width:13.3%;height:7.6%}
+.dove-specimen{left:7.5%;top:80%;width:14%;height:10.5%}
+.dove-phenology{left:24%;top:80%;width:14%;height:10.5%}
+.dove-media{left:40.5%;top:80%;width:14%;height:10.5%}
+#dove-photo{left:60.5%;top:49.8%;width:20.7%;height:34.5%;touch-action:manipulation}
+#dove-photo span{position:absolute;bottom:0;left:0;width:100%;font-weight:700;font-size:clamp(10px,1.55cqw,30px);color:#264830}
+#dove-spread{height:100%;container-type:inline-size}
+#dove-spread>img{height:100%}
+.dove-sticker{left:81.5%;top:55%;width:15.3%;height:30%}
+#dove-take:disabled{top:78.5%;left:84.6%;width:9.6%;height:5.8%;background:#f5ebcb;color:#264531;font-size:clamp(8px,1.3vw,22px);font-weight:bold}
+.dove-spring{left:88%;top:17%;width:7.2%;height:12%}
+.dove-summer{left:85.8%;top:29%;width:8.8%;height:10%}
+.dove-autumn{left:87.5%;top:40%;width:8%;height:10%}
+#dove-note{width:min(490px,94vw);background:#f8ecd2}
+#dove-note h2{margin:15px 0}
+#dove-note img{max-width:100%;max-height:38svh}
+#dove-note p{line-height:1.8}
+
+#book:is(.map-edition,.patrol-edition) :is(#back,#spread){display:none}
+#map-exhibit,.map-art,#patrol-exhibit {position:absolute;inset:0;container-type:inline-size}
+.map-art>img,#patrol-exhibit>img {display:block;width:100%;height:100%}
+.map-art button,#patrol-exhibit button {position:absolute;padding:0}
+#map-back {left:3.5%;top:5%;width:15%;height:11%}
+#map-film-open {left:75%;top:56.4%;width:18.6%;height:8.5%}
+#map-take {left:71%;top:73%;width:28%;height:15%}
+#map-take:disabled,#patrol-take:disabled {left:87%;top:78.7%;width:12%;height:6.8%;border-radius:30px;background:#eadab7;color:#294534;font-size:1.35cqw}
+#patrol-back {left:2%;top:2%;width:15%;height:12%}
+#patrol-observe {left:24%;top:58%;width:38.5%;height:31%}
+#patrol-take {left:71%;top:79%;width:25%;height:16%}
+#patrol-take:disabled {left:82%;top:84%;width:14%;height:8%}
+#patrol-card {width:min(520px,94vw);background:#f5e6c9 url(assets/book/paper.jpg)}
+#patrol-card h2 {margin:.6em 0}
+#patrol-card img {width:100%;max-height:40svh;object-fit:contain}
+#patrol-card p {line-height:1.7}

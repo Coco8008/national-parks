@@ -1,0 +1,70 @@
+body:has(.hall[data-park="wuyi"]) {
+  --hall-scenery: url(assets/park4.jpg);
+  font-family: "Songti SC", "STSong", serif;
+}
+.hall[data-park="wuyi"] {
+  --clean: url(assets/wuyi/hall.jpg?v=tea-spacing);
+  --name-paper: #b16a55;
+  --name-ink: #fff2db;
+  --return-paper: #465e50;
+  --return-rim: #e1dac7;
+  --accent: #284f3c;
+}
+/* The printed landscape sits inside the third suitcase on the 1672 × 941 hall artwork. */
+.hall[data-park="wuyi"]::before {
+  content: ""; position: absolute; pointer-events: none;
+  left: 41.1483%; top: 31.6684%; width: 17.3445%; height: 22.847%;
+  background: url(assets/wuyi/scroll-landscape.webp) center / 100% 100% no-repeat;
+}
+.hall[data-park="wuyi"] #icons span { background-color: #f3e6ce; }
+.hall[data-park="wuyi"] #icons span:not(.saved) { filter: grayscale(1); opacity: .42; }
+.hall[data-park="wuyi"] #icons .saved { filter: none; opacity: 1; border-style: solid; }
+#work, #notice {
+  box-sizing: border-box;
+  color: #263e32;
+  background: #f9edd8 url(assets/book/paper.jpg) center / 340px;
+  border: 1px solid #bda885;
+}
+dialog::backdrop { background: #1e3029de; }
+#work {
+  padding: 0;
+  width: min(100vw, 177.77778dvh);
+  max-width: 100vw;
+  max-height: 100dvh;
+  aspect-ratio: 16/9;
+  container-type: inline-size;
+  touch-action: pan-y pinch-zoom;
+}
+#work article {
+  position: absolute;
+  inset: 14% 8% 9%;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  gap: 4cqw;
+}
+#work-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+#work h2 { font-size: 2.65cqw; }
+#work p { font-size: 1.75cqw; line-height: 1.7; }
+#work form { position: absolute; left: 3%; top: 4%; }
+#work button:not(.work-edge), #notice button {
+  border: 0;
+  border-radius: .35em;
+  padding: .5em 1em;
+  color: #fff3dc;
+  background: #365540;
+  font: inherit;
+  cursor: pointer;
+}
+#work button:not(.work-edge) { font-size: 1.65cqw; }
+#work .back { background: #68746b; }
+#work .work-edge { cursor: pointer; }
+#work .work-edge::after { border-color: #68746b; filter: none; }
+#work #collect:disabled { color: #435047; background: #e0dbc7; cursor: default; }
+#notice { max-width: 80vw; border-radius: .65em; padding: 1.4em 2em; text-align: center; }
+#notice h2 { margin: 0; font-size: 1.25em; }

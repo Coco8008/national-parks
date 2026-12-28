@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 772" preserveAspectRatio="none">
+  <title>竹海晨光</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#fae8c6"/><stop offset=".18" stop-color="#faedd5"/><stop offset=".52" stop-color="#faedd5"/><stop offset="1" stop-color="#ddd7ad"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#ced4b9"/><stop offset="1" stop-color="#faedd5"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#7e9883"/><stop offset="1" stop-color="#b3b692"/>
+    </linearGradient>
+    <filter id="edge" x="-15%" y="-60%" width="130%" height="220%" color-interpolation-filters="sRGB">
+      <feDropShadow dx=".5" dy="-2" stdDeviation="2.6" flood-color="#3d4631" flood-opacity=".24"/>
+    </filter>
+    <filter id="lift" x="-25%" y="-50%" width="150%" height="220%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="1.4" dy="3" stdDeviation="2.4" flood-color="#3b4128" flood-opacity=".36"/>
+    </filter>
+    <g id="leaf">
+      <path fill="currentColor" stroke="#fff1bf" stroke-width=".9" d="M0 0Q24-29 84-13C47-12 38 11 0 0Z"/>
+      <path fill="#2c4c37" opacity=".28" d="M0 0Q32-12 84-13C47-12 38 11 0 0Z"/>
+      <path fill="none" stroke="#f8e9b4" stroke-width="1" opacity=".68" d="M0 0Q32-12 76-13"/>
+    </g>
+    <g id="spray">
+      <path d="M-28 17Q45-13 112 2" fill="none" stroke="#7b6638" stroke-width="4.5"/>
+      <path d="M-28 15Q45-15 112 0" fill="none" stroke="#f1ce82" stroke-width="1.6"/>
+      <use xlink:href="#leaf" color="#738557" transform="translate(10 3) rotate(67) scale(1.06)"/>
+      <use xlink:href="#leaf" color="#a29f54" transform="translate(38 -2) rotate(40)"/>
+      <use xlink:href="#leaf" color="#566f4b" transform="translate(45 -3) rotate(-18) scale(1.08)"/>
+      <use xlink:href="#leaf" color="#e5be63" transform="translate(83 -1) rotate(49) scale(.78)"/>
+      <use xlink:href="#leaf" color="#b6ab56" transform="translate(89 0) rotate(13) scale(1.12)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1500V772H0Z"/>
+
+  <g filter="url(#edge)" stroke="#fff6da" stroke-width="1.5" stroke-linejoin="round">
+    <path fill="#c4ceca" d="M-8 55L94 25 137 29 192 46 293 24 323 25 356 15 392 24 434 22 557 48 656 20 696 26 747 17 833 44 941 28 969 33 1022 15 1067 25 1105 22 1197 50 1314 22 1436 49 1510 11V135H-8Z"/>
+  </g>
+  <path fill="#8ea8a4" stroke="#e5ebd4" stroke-width="1.5" filter="url(#edge)" d="M-10 53L28 31 84 39 124 37 229 65 330 36 378 40 414 33 490 53 543 34 561 36 624 13 659 18 710 39 749 36 812 53 907 49 1024 23 1054 29 1125 43 1188 29 1234 34 1263 26 1370 63 1510 29V145H-10Z"/>
+  <path fill="#aeb695" stroke="#ebedcf" stroke-width="1.6" filter="url(#edge)" d="M-10 57L103 48 154 51 207 38 243 39 278 46 325 45 406 65 555 51 607 55 716 31 771 43 790 42 870 60 936 39 1039 55 1132 39 1256 60 1376 24 1510 61V167H-10Z"/>
+  <path fill="url(#mist)" stroke="#f4f1ce" stroke-width="1.5" filter="url(#edge)" d="M-10 82L78 57 218 76 308 55 381 78 460 45 561 67 674 48 795 69 965 54 1076 70 1175 51 1234 56 1314 81 1370 61 1510 79V222H-10Z"/>
+  <path fill="#c0c29a" stroke="#f8eec7" stroke-width="2" filter="url(#edge)" d="M-10 489Q72 575 181 584L435 687 715 634 1000 689 1254 623Q1454 544 1510 402V790H-10Z"/>
+  <path fill="url(#ridge)" stroke="#dee2b6" stroke-width="2" filter="url(#edge)" d="M-10 596L56 631 120 630 194 690 325 710 501 684 819 736 1126 644 1290 690 1397 630 1454 584 1510 569V790H-10Z"/>
+  <path fill="#4f725d" stroke="#b1c2a1" stroke-width="2" filter="url(#edge)" d="M-10 666L87 684 189 738 248 732 375 760 472 731 554 761 707 747 814 761 929 725 1038 751 1209 697 1366 711 1448 650 1510 643V790H-10Z"/>
+  <g filter="url(#lift)">
+    <use xlink:href="#spray" transform="translate(1512 -4) scale(-1.32 1.32) rotate(5)"/>
+    <use xlink:href="#spray" transform="translate(1490 35) scale(-.88 .88) rotate(63)"/>
+    <use xlink:href="#spray" transform="translate(174 -8) scale(.93) rotate(9)"/>
+    <use xlink:href="#spray" transform="translate(-8 780) rotate(-27) scale(1 -1)"/>
+    <use xlink:href="#spray" transform="translate(1504 773) scale(-1 -1) rotate(24)"/>
+  </g>
+</svg>

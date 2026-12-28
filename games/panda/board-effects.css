@@ -1,0 +1,77 @@
+.ink-number{
+  width:78%;height:80%;fill:currentColor;pointer-events:none;
+  filter:drop-shadow(.07vw .11vw 0 #68471924);
+}
+.cell.n3{color:#a85a17}
+.cell[data-effect]{cursor:pointer}
+/* 结算信息在最后一次动作结束后显示，避免字被弹窗挡住。 */
+body:has(> .pop-art) #msg{opacity:0}
+#msg:not(:empty){transition:opacity .14s}
+.preview-stamp{
+  flex:none;display:block;padding:0;border:0;background:none;cursor:pointer;
+  line-height:0;touch-action:manipulation;
+}
+.preview-stamp:focus-visible{outline:2px solid #82631c;outline-offset:2px}
+@media (hover:hover){
+  .preview-stamp:hover,.cell[data-effect]:hover .icon{transform:rotate(-5deg) scale(1.06)}
+}
+
+/* 窗口始终位于棋盘外层，不拦截下一次翻格。 */
+.pop-art{
+  position:fixed;z-index:120;pointer-events:none;
+  width:calc(var(--board)*.33);aspect-ratio:1;
+  animation:pop-lifetime 1.65s cubic-bezier(.2,.68,.3,1) both;
+  filter:drop-shadow(0 .32vw .36vw #1925106b);
+}
+.pop-art:not(.side)::before{
+  content:"";position:absolute;bottom:-3%;left:44%;width:12%;aspect-ratio:1;
+  background:#fff0c9;transform:rotate(45deg);
+}
+.medallion{
+  position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  border:.34vw solid #fff0c9;box-shadow:0 0 0 .1vw #b5833f;
+  background:#173924 url(assets/patrol-scenes.png) no-repeat 0 0 / 300% 100%;
+}
+.medallion::after{
+  content:"";position:absolute;inset:1.6%;border:1px solid #f8d59199;
+  border-radius:50%;box-shadow:0 0 0 .4vw #3e281740;
+}
+@keyframes pop-lifetime{
+  0%{transform:scale(.15);opacity:0}
+  12%{transform:scale(1.04);opacity:1}
+  19%,85%{transform:scale(1);opacity:1}
+  100%{transform:scale(.86) translateY(-9%);opacity:0}
+}
+
+/* 四格逐帧插画。咬合快，花苞舒展稍慢。 */
+.fx-dove .medallion{
+  background:url(assets/paper-bloom.png) 0 0/200% 200% no-repeat;
+  border-color:#dfaf50;box-shadow:0 0 0 1px #81541f,inset 0 0 0 2px #133d30;
+}
+.fx-bamboo .medallion{
+  background: url(assets/paper-bite.png) 0 0/200% 200% no-repeat;
+  border-color:#dfaf50;box-shadow:0 0 0 1px #81541f,inset 0 0 0 2px #133d30;
+  animation:bite 1.28s steps(1,end) forwards
+}
+.fx-dove .medallion{animation:bloom 1.32s steps(1,end) forwards}
+@keyframes bite{
+  0%{background-position:0 0}
+  23%{background-position:100% 0}
+  44%{background-position:0 100%}
+  64%,100%{background-position:100% 100%}
+}
+@keyframes bloom{
+  0%{background-position:0 0}
+  21%{background-position:100% 0}
+  45%{background-position:0 100%}
+  70%,100%{background-position:100% 100%}
+}
+.paper-medal,.paper-medal svg{display:block;width:100%;height:100%}
+.pop-art:has(.paper-medal){animation-duration:2.05s}
+@media (prefers-reduced-motion:reduce){
+  .pop-art{animation-name:quiet-pop}
+  .medallion,.medallion::before,.medallion>*{animation:none!important}
+  .fx-bamboo .medallion,.fx-dove .medallion{background-position:100% 100%}
+  .medallion::before{display:none}
+  @keyframes quiet-pop{0%,85%{opacity:1}100%{opacity:0}}
+}

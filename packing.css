@@ -1,0 +1,54 @@
+#packing{position:fixed;inset:0;z-index:99999;overflow:hidden;background:#f9e5d4;pointer-events:auto;touch-action:none}
+#packing .layout{position:absolute;width:1670px;height:942px;left:50%;top:50%;margin:-471px -835px;transform-origin:center}
+#packing .valley{position:absolute;inset:0;background:url(assets/packing/hills-smooth.webp) center/100% 100%}
+#packing .box{position:absolute;inset:0;transform-origin:832px 626px}
+#packing .base,#packing .inside{position:absolute;inset:0;background:url(assets/packing/case-smooth.webp) center/100% 100%}
+#packing .base{clip-path:polygon(532px 530px,1135px 530px,1180px 626px,1180px 764px,1170px 772px,1090px 772px,1090px 780px,1020px 780px,1020px 770px,650px 770px,650px 779px,575px 779px,575px 771px,496px 771px,484px 760px,484px 626px);filter:brightness(var(--shade,1))}
+#packing .ground{position:absolute;left:495px;top:752px;width:676px;height:26px;border-radius:50%;background:#523320b0;filter:blur(9px)}
+#packing .hinge{position:absolute;left:530px;top:208px;width:606px;height:323px;transform-origin:50% 100%;transform-style:preserve-3d}
+#packing .inside{inset:-208px auto auto -530px;width:1670px;height:942px;clip-path:polygon(530px 532px,530px 223px,544px 207px,590px 207px,590px 201px,605px 201px,605px 181px,640px 181px,640px 201px,656px 201px,656px 209px,1014px 209px,1014px 201px,1030px 201px,1030px 181px,1064px 181px,1064px 201px,1079px 201px,1079px 208px,1120px 208px,1136px 220px,1136px 532px);backface-visibility:hidden}
+#packing .shell,#packing .lip{position:absolute;inset:0;background:linear-gradient(#fff6e33d,#a88d7238),url(assets/packing/hills-smooth.webp) 45% 0/2050px 1156px;border:9px ridge #d3c4ae;border-radius:11px;box-shadow:inset 0 0 8px #78563066}
+#packing .shell{transform:translateZ(-36px) rotateY(180deg);backface-visibility:hidden}
+#packing .lip{height:36px;transform-origin:top;transform:rotateX(-90deg);border-width:5px}
+#packing .lip:before,#packing .lip:after{content:"";position:absolute;top:3px;width:44px;height:18px;background:linear-gradient(#e4dace,#948877);border:3px ridge #e1d5bf;border-radius:4px;left:12%}
+#packing .lip:after{left:auto;right:12%}
+#packing .drops{position:absolute;inset:0 0 316px;overflow:hidden;pointer-events:none}
+#packing .piece{position:absolute;will-change:transform}
+#packing canvas{display:block;position:relative;filter:drop-shadow(2px 6px 4px #171c174f)}
+#packing .count{position:absolute;top:787px;width:100%;text-align:center;font:italic 77px/1.2 Georgia,serif;color:#28513c;text-shadow:0 2px 2px #452a1826}
+#packing ~ .home-frame :is(header,.hero,.dock){opacity:var(--arrival,1)}
+#packing .hinge:before,#packing .hinge:after{content:"";position:absolute;width:36px;height:100%;background:linear-gradient(90deg,#c0ae98,#f3e2cc,#cabba4);transform-origin:left;transform:rotateY(90deg)}
+#packing .hinge:after{left:100%}
+#packing ~ .home-frame .rim{opacity:var(--rim-arrival,1)}
+#packing .valley{filter:saturate(.78)}
+#packing .piece::before,#packing .piece::after{
+  content:"";position:absolute;left:16%;width:68%;bottom:52%;height:208px;
+  background:linear-gradient(transparent,#ffffff54 55%,#ffffffa6);
+  clip-path:polygon(35% 0,66% 0,100% 100%,0 100%);
+  opacity:var(--tail,0);filter:blur(7px)
+}
+#packing .piece::after{
+  left:32%;width:36%;height:210px;clip-path:none;filter:blur(1px);
+  background:linear-gradient(transparent,#fffc) left bottom/2px 100% no-repeat,
+    linear-gradient(transparent,#fffa) right bottom/2px 72% no-repeat
+}
+#packing .reflection{
+  position:absolute;left:494px;top:450px;width:676px;height:207px;
+  background:radial-gradient(ellipse 48% 78% at 50% 84%,#fffb,transparent),
+    radial-gradient(ellipse 47% 6% at 50% 85%,white,transparent);
+  opacity:0;pointer-events:none
+}
+#packing .base::after{
+  content:"";position:absolute;top:626px;left:210px;width:250px;height:150px;
+  background:linear-gradient(110deg,transparent 12%,#ffffff85 50%,transparent 88%);
+  transform:translateX(calc(1000px * var(--sweep,0)))
+}
+
+/* 在原山景的两条近山轮廓之间露出低缓的远山，坐标沿用 1670 × 942 画布。 */
+#packing .valley::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url(assets/packing/hills-soft.webp) center/100% 100%;
+  clip-path:path("M 510 443 V 290 H 1284 V 402 C 1248 407 1168 502 1108 495 L 1050 580 H 675 L 533 530 L 523 490 C 549 487 581 465 560 459 Q 534 454 510 443 Z");
+}

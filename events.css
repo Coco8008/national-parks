@@ -1,0 +1,146 @@
+.album { --scene: url("assets/events/album.jpg"); color: #233e32; }
+.home-frame main.album { background: var(--scene) center / 100% 100%; }
+/* 将金斑喙凤蝶局部图对准 1672 × 941 底图上的原叶片。 */
+.album .butterfly {
+  position: absolute; pointer-events: none; z-index: -1;
+  left: 82.5359%; top: 77.5770%; width: 14.3541%; height: 19.1286%;
+  background: url("assets/events/golden-kaiser.jpg") center / 100% 100% no-repeat;
+  mask-image: radial-gradient(ellipse 65% 69% at 50% 52%, black 70%, transparent 96%);
+}
+.butterfly::after {
+  content: ""; position: absolute; inset: 0; background: inherit;
+  filter: saturate(.9);
+  clip-path: polygon(23% 60%, 24% 53%, 31% 47%, 39% 46%, 49% 48%, 54% 39%,
+    62% 28%, 70% 25%, 72% 27%, 71% 46%, 69% 49%, 73% 53%, 73% 62%,
+    80% 70%, 78% 71%, 71% 65%, 65% 68%, 59% 64%, 59% 75%, 55% 76%,
+    60% 85%, 58% 85%, 54% 77%, 44% 72%, 42% 65%, 37% 65%, 29% 63%);
+}
+.album header { z-index: 3; }
+.album nav button[aria-current="page"] { background: #244838; color: #fff2d7; text-decoration: none; }
+.album [hidden] { display: none; }
+.album button:disabled { cursor: default; opacity: .52; }
+.leaf {
+  position: absolute; inset: 0; clip-path: inset(16.4% 40.5% 9.8% 2.35% round .4cqw);
+  pointer-events: none;
+}
+.station { position: absolute; top: 21.9%; left: 5.7%; right: 43%; margin: 0;
+  font-size: 3.1cqw; line-height: 1.12; letter-spacing: .045em; color: #293e30;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.station.long-name { font-size: 2.45cqw; }
+.photos { position: absolute; left: 5.55%; right: 43.55%; top: 32.2%; height: 44.4%;
+  display: grid; grid-template: repeat(2,minmax(0,1fr)) / minmax(0,1.85fr) minmax(0,1fr); gap: .79cqw 1cqw; }
+.photos[data-count="1"], .photos[data-count="0"] { grid-template: 1fr / 1fr; }
+.photos[data-count="2"] { grid-template: minmax(0,1fr) / repeat(2,minmax(0,1fr)); }
+.photos[data-count="4"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.photos figure { min-height: 0; min-width: 0; padding: .42cqw; margin: 0; position: relative;
+  background: #fff8e8; box-shadow: .06cqw .18cqw .27cqw #64543c4e; }
+.photos figure:first-child { transform: rotate(-.75deg); }
+.photos[data-count="3"] figure:first-child { grid-row: span 2; }
+.photos figure:nth-child(2) { transform: rotate(.55deg); }
+.photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photos figure:first-child::before { content: ""; position: absolute; top: -.42cqw; left: 35%;
+  width: 31%; height: 1.15cqw; transform: rotate(-4deg); background: #b5b584ab; z-index: 1; }
+.photos figure:not(:first-child)::after { content: ""; position: absolute; bottom: 0; right: 0;
+  width: 1.25cqw; height: 1.25cqw; background: #56715a; clip-path: polygon(100% 0,100% 100%,0 100%); }
+.photos p { place-self: center; font-size: 1.5cqw; color: #65715a; }
+.steps,.directory { display: flex; align-items: center; justify-content: space-between; }
+.steps { position: absolute; left: 5.75%; right: 43.75%; top: 82.3%; border-top: 1px solid #aa956c85;
+  padding-top: .7cqw; color: #42543a; font-size: 1.23cqw; font-weight: 700; }
+.steps button,.places button,.filter button { font: inherit; color: inherit; background: none; border: 0; }
+.steps button { padding: .38cqw 0; }
+#groups:not([hidden]) { display: flex; gap: 1.1cqw; align-items: center; font-size: 1.12cqw; }
+/* 延伸底图便签的左纸边，给居中的目录与右侧树叶之间留出间隙。 */
+.album::before {
+  content: ""; position: absolute; pointer-events: none;
+  left: 62.65%; top: 16.8%; width: 5.5%; height: 37.8%;
+  background: var(--scene) -64.85cqw -9.45cqw / 100cqw 56.25cqw no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 9%, black 78%, transparent),
+    linear-gradient(to bottom, transparent, black 1.6%, black 96%, transparent);
+  mask-composite: intersect;
+}
+.album aside {
+  position: absolute; inset: 17.5% 7.25% 47.2% 63.55%;
+  display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+  padding: 2.25cqw 6.05cqw; gap: 1.2cqw;
+}
+.directory { flex: none; color: #30472e; }
+.directory h2 { margin: 0; font-size: 1.67cqw; line-height: 1.3; letter-spacing: .045em; white-space: nowrap; }
+.filter { display: flex; gap: .08cqw; font-size: 1.02cqw; font-weight: 700; }
+.filter button { padding: .24cqw .31cqw; white-space: nowrap; }
+.filter button[aria-pressed="true"] { background: #345640; color: #fff2da; }
+.places {
+  /* 始终保留两个等高分类行，筛选时便签内容仍以相同高度居中。 */
+  display: grid; grid-template-rows: repeat(2, 1fr); min-height: 0;
+  gap: .65cqw; color: #35503b;
+}
+.places details { position: relative; }
+.places details[open] { z-index: 2; }
+.places .choices {
+  position: absolute; inset: 100% 0 auto; max-height: 9.5cqw;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  scrollbar-color: #9ba58a transparent; background: #f5ecd6;
+  border: 1px solid #c4c2a9; border-top: 0;
+  box-shadow: 0 .2cqw .45cqw #51452c24;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .places details[open] .choices { animation: places-reveal 150ms ease-out; }
+  @keyframes places-reveal { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+}
+.places summary, .choices button {
+  width: 100%; text-align: center; font-size: 1.36cqw; line-height: 1.45;
+  padding: .5cqw 1.55cqw; box-sizing: border-box;
+}
+.places summary {
+  position: relative; list-style: none; cursor: pointer;
+  background: #e9e4ca; border-bottom: 1px solid #a7af92; font-weight: 700;
+}
+.places summary::-webkit-details-marker { display: none; }
+.places summary::after {
+  content: ""; position: absolute; right: .8cqw; top: 40%; width: .48cqw; height: .48cqw;
+  border: solid #46634d; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+.places details[open] summary::after { top: 47%; transform: rotate(225deg); }
+.places .selected summary { background: #d3dcbe; }
+.choices button { display: block; font-size: 1.19cqw; line-height: 1.4; padding: .45cqw .55cqw; font-weight: 600; }
+.choices button[aria-current], .choices button:hover { background: #d2dabc77; }
+.places summary:focus-visible { outline: 2px solid #365640; outline-offset: -2px; }
+@media (pointer: coarse) {
+  .filter button, .steps button, .places button, .places summary { min-height: 24px; }
+  .filter { font-size: max(9px, 1.02cqw); }
+}
+.photos { pointer-events: auto; touch-action: pinch-zoom; }
+.turning::after {
+  content: ""; position: absolute; inset: 16.4% 40.5% 9.8% 2.35%;
+  background: linear-gradient(100deg, transparent 30%, #fff7df24 46%, #8e77500b 54%, transparent 70%);
+  animation: paper-light 310ms ease-out both;
+}
+@keyframes paper-light {
+  from { opacity: 0; transform: translateX(calc(var(--direction) * 14%)); }
+  40% { opacity: 1; }
+  to { opacity: 0; transform: translateX(calc(var(--direction) * -14%)); }
+}
+.leaf.turning .photos { pointer-events: none; }
+
+/* 竖幅现场照保留原画幅，混排时把竖幅放在独立的一列。 */
+.photos[data-layout="portraits"][data-count="3"] {
+  grid-template: minmax(0,1fr) / repeat(3,minmax(0,1fr));
+  align-items: center;
+}
+.photos[data-layout="portraits"][data-count="3"] figure {
+  grid-row: auto; aspect-ratio: 3 / 4; width: 100%; max-height: 100%;
+}
+.photos[data-layout="portrait-lead"] { grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); }
+.photos[data-layout="portrait-lead"] figure:first-child { justify-self: center; height: 100%; max-width: 100%; aspect-ratio: 3 / 4; }
+
+/* 四张横照并排时，按纸页高度约束相框，保留人物和展品的完整画面。 */
+.photos[data-count="4"] { left: 14.1%; right: 52.1%; }
+.photos[data-count="4"] img { object-fit: contain; }
+/* 一、两张照片随原画幅装裱，避免横框截去竖幅的上下部分。 */
+.photos:is([data-count="1"], [data-count="2"]) figure {
+  place-self: center; width: fit-content; height: fit-content; max-width: 100%;
+}
+.photos:is([data-count="1"], [data-count="2"]) img {
+  width: auto; height: auto; max-width: 100%; max-height: 24.1cqw; object-fit: contain;
+}
+.photos[data-count="1"] { top: 31%; height: 48.5%; }
+.photos[data-count="1"] img { max-height: 26.4cqw; }

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<script src="../../game-panel.js?v=rainforest1" data-park="hainan"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>雨林躲猫猫 · 海南热带雨林国家公园</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#142f24;overflow:hidden;color:#123e29;font:bold 2.1vmin/1.4 "Songti SC","SimSun",serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+main{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,205dvh);height:min(100dvh,65vw);background:url(forest.webp) center/100% 100%;overflow:hidden;touch-action:manipulation;container-type:size}
+@media(orientation:portrait){main{width:min(100dvh,205vw);height:min(100vw,65dvh);transform:translate(-50%,-50%) rotate(90deg)}}
+button{border:none;font:inherit;color:inherit;padding:0;cursor:pointer;background:none;touch-action:manipulation}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+[hidden]{display:none!important}
+header,.stats,button,.paper,footer{display:flex;align-items:center;justify-content:center}
+header{position:absolute;top:2.8%;left:3%;right:3%;justify-content:space-between;z-index:2;font-size:3.6cqh}
+.paper,.round,article{background:#ffedc5 url(paper.jpg) center/cover;border:1px solid #f8d494;box-shadow:inset 0 0 .65em #d9943959,inset 0 0 0 3px #fff8d570,0 .12em 0 #ae7532,0 .24em .35em #26160255;border-radius: .46em}
+.paper{padding:.25em .75em;gap:.4em}
+.paper:before,.paper:after{content:'';width:.30em;height:.30em;border-radius:50%;background:radial-gradient(circle at 36% 25%,#fff5ac,#d59522 48%,#70370b);box-shadow:0 .04em .07em #58360c}
+.name{transform:rotate(-2deg);font-size:1.18em;letter-spacing:.05em;padding:.25em .45em}
+.stats{position:absolute;left:50%;transform:translateX(-50%);gap:.45em}
+.stats span{min-width:4.6em;white-space:nowrap}
+.stats i{height:1.1em;border-left:1px solid #b79568;margin-right:.25em}
+svg{width:1.17em;height:1.17em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav{display:flex;gap:1.4cqw}
+.round{border-radius:50%;width:max(34px,8.6cqh);aspect-ratio:1;background-color:#ffd181;background-blend-mode:multiply;border:.09em solid #ffeebf}
+.round:active,article button:active{scale:.94}
+.round:disabled{opacity:.65;cursor:default}
+footer{position:absolute;bottom:3%;width:100%;font-size:3.15cqh;pointer-events:none}
+#ape{position:absolute;width:24cqh;height:24cqh;transform:translate(-50%,-50%);border-radius:42%;z-index:1}
+#ape img{width:100%;pointer-events:none;filter:drop-shadow(0 .55cqh .45cqh #092f2160);transform-origin:50% 85%;animation:peek .26s ease-out,sway 2s .26s infinite alternate ease-in-out}
+@keyframes peek{from{opacity:0;transform:translateY(22%) scale(.65)}75%{transform:translateY(-3%) scale(1.04)}}
+@keyframes sway{to{transform:rotate(4deg)}}
+#ape.away img{animation:hide .16s both}
+@keyframes hide{to{opacity:0;transform:translateY(20%) scale(.7)}}
+#aim{display:none;position:absolute;top:3%;left:12%;width:76%;height:63%;color:#fffce5;filter:drop-shadow(0 1px 2px #49300f)}
+.hit #aim,.hit strong{display:block;animation:focus .42s both}
+@keyframes focus{from{transform:scale(1.25)}45%{transform:scale(.95)}to{transform:scale(1)}}
+strong{display:none;position:absolute;left:94%;white-space:nowrap;top:-4%;font:900 5cqh Georgia;color:#fff19a;text-shadow:0 2px 4px #664017}
+#veil{position:absolute;inset:0;background:#082c23a3;z-index:4;display:grid;place-items:center;backdrop-filter:blur(3px)}
+article{text-align:center;padding:5cqh 8cqh;font-size:3.4cqh}
+h1{margin:0;font-size:1.8em}
+p{margin:.8em 0;line-height:1.75}
+article button{display:inline-flex;margin:.4em;padding:.48em 1.2em;background:#164b35;color:#fff2ce;border-radius:.4em;box-shadow:0 .13em #092b20}
+#retry{background:#88522b}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.away{opacity:0}}
+</style>
+<main>
+<header>
+<div class="name paper">雨林躲猫猫</div>
+<div class="stats paper">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="9"/><path d="M10 2h4m-2 0v3M4 5l2 2m12 0 2-2M12 14l3-4"/></svg>
+<span>剩余 <b id="time">30</b> 秒</span><i></i>
+<svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>
+<span>得分 <b id="score">0</b></span></div>
+<nav>
+<button class="round" id="sound" aria-label="快门音效" aria-pressed="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2Z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+<button class="round" id="pause" disabled aria-label="暂停"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
+</nav></header>
+<button id="ape" aria-label="拍摄海南长臂猿"><img src="ape.webp" draggable="false" alt=""><svg id="aim" viewBox="0 0 100 100" preserveAspectRatio="none"><path stroke-width="3" d="M2 17V2h15m66 0h15v15m0 66v15H83m-66 0H2V83"/></svg><strong>+5 ✦</strong></button>
+<footer><div class="paper" id="hint">点击长臂猿，开始 30 秒抓拍</div></footer>
+<section id="veil" hidden role="dialog" aria-modal="true" aria-labelledby="heading"><article>
+<h1 id="heading"></h1><p id="record"></p>
+<button id="resume">继续抓拍</button><button id="retry">再玩一次</button>
+</article></section>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const ape=$('ape'),pause=$('pause'),veil=$('veil'),sound=$('sound')
+const spots=[[67,42],[24,28],[36,55],[12,73],[51,73],[84,69]]
+let state,phase,remaining,delay,prev,shots,spot,bag,audio,enabled=true
+function shutter(){
+ if(!enabled || !window.AudioContext)return
+ try{
+ audio??=new AudioContext()
+ if(audio.state==='suspended')audio.resume()
+ const b=audio.createBuffer(1,Math.floor(audio.sampleRate*.04),audio.sampleRate)
+ const samples=b.getChannelData(0)
+ for(let i=0;i<samples.length;i++)samples[i]=(Math.random()-.5)*.4*Math.exp(-6*i/samples.length)
+ for(const dt of [0,.075]){
+ const source=audio.createBufferSource()
+ source.buffer=b;source.playbackRate.value=dt?.65:1
+ source.connect(audio.destination);source.start(audio.currentTime+dt)
+ }
+ }catch{}
+}
+sound.onclick=()=>{
+ enabled=!enabled;sound.setAttribute('aria-pressed',enabled)
+ $('waves').setAttribute('d',enabled?'M16 8q4 4 0 8m3-11q7 7 0 14':'M16 9l6 6m0-6-6 6')
+ shutter()
+}
+function appear(){
+ if(!bag.length)bag=spots.map((_,i)=>i)
+ let options=bag.filter(i=>i!==spot)
+ if(!options.length)options=bag
+ spot=options[Math.floor(Math.random()*options.length)]
+ bag.splice(bag.indexOf(spot),1)
+ const [x,y]=spots[spot]
+ ape.style.left=x+'%';ape.style.top=y+'%'
+ ape.querySelector('img').style.scale=x>50?'1 1':'-1 1'
+ ape.className='';phase='visible';delay=1050+remaining*.035
+}
+function ready(){
+ state='ready';remaining=30000;shots=0;spot=-1;bag=[0]
+ veil.hidden=true;pause.disabled=true;ape.hidden=false
+ $('score').textContent=0;$('time').textContent=30
+ $('hint').textContent='点击长臂猿，开始 30 秒抓拍'
+ appear()
+}
+function tick(){
+ if(state!=='playing')return
+ const now=performance.now(),dt=now-prev;prev=now
+ remaining=Math.max(0,remaining-dt);delay-=dt
+ $('time').textContent=Math.ceil(remaining/1000)
+ if(!remaining){modal(true);return}
+ if(delay<=0){
+ if(phase==='away')appear()
+ else{phase='away';ape.className='away';delay=170}
+ }
+}
+function frame(){tick();requestAnimationFrame(frame)}
+ape.onclick=()=>{
+ tick()
+ if(phase!=='visible'||!['ready','playing'].includes(state))return
+ if(state==='ready'){
+ state='playing';prev=performance.now();pause.disabled=false
+ $('hint').textContent='点击长臂猿，拍下它的身影'
+ }
+ phase='hit';delay=440;ape.className='hit';$('score').textContent=++shots*5;shutter()
+}
+function modal(done){
+ state=done?'done':'paused';veil.hidden=false
+ $('heading').textContent=done?'雨林观察记录':'抓拍已暂停'
+ $('record').textContent=(done?'30 秒':'剩余 '+Math.ceil(remaining/1000)+' 秒')+'　·　拍到 '+shots+' 次　·　'+shots*5+' 分'
+ $('resume').hidden=done;$('retry').textContent=done?'再玩一次':'重新开始'
+ document.querySelector('header').inert=true;ape.inert=true
+ $(done?'retry':'resume').focus()
+}
+function closePanel(){veil.hidden=true;document.querySelector('header').inert=false;ape.inert=false}
+function stop(){tick();if(state==='playing')modal(false)}
+pause.onclick=stop
+$('resume').onclick=()=>{closePanel();prev=performance.now();state='playing'}
+$('retry').onclick=()=>{closePanel();ready()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+window.addEventListener('blur',stop)
+document.onkeydown=e=>{
+ if(e.key==='Escape'){if(state==='paused')$('resume').click();else stop()}
+}
+ready();frame()
+</script>
+</html>

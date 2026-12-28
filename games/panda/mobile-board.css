@@ -1,0 +1,257 @@
+/* 入口的移动版棋盘窗口宽度不超过 940px。横竖屏均显示七行七列。 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.phone-hint,.short-hint{display:none}
+#grid,.cell{-webkit-touch-callout:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.cell.holding{filter:brightness(1.12)}
+.cell.holding:not(.rev){animation:flag-ready .45s steps(1,end) forwards}
+@keyframes flag-ready{to{box-shadow:inset 0 0 0 3px #ffd578;filter:brightness(1.06)}}
+
+@media (max-width:940px){
+  /* 横屏沿用原 16:9 页面中 94% 高的棋盘，补回外层返回栏的 44px。
+     特效和计分罗盘仍分别使用 --board 的 33% 和 55%。 */
+  body{
+    --board:min(44.675vw,calc((100dvh + 44px)*.74657),calc(100dvh - 10px));
+    --key-height:clamp(40px,13dvh,48px);
+    font-size:clamp(13px,1.8vw,17px);
+  }
+  #play{
+    grid-template-columns:minmax(0,1fr) var(--board) minmax(0,1fr);
+    grid-template-rows:min(calc(100dvh - 12px),calc(var(--board) + 36px));
+    gap:1.65vw;padding:0 1.6vw;align-items:center;
+  }
+  #grid{
+    width:var(--board);height:var(--board);padding:3.5px;gap:1.5px;border-radius:6px;
+    justify-self:center;touch-action:manipulation;
+  }
+  .cell{border-radius:3px;box-shadow:inset 0 1.4px #ffffff60,inset 0 -2px #18362245}
+  .cell[data-effect],.cell.rev:not([data-effect]){background-size:100px}
+  .journal,.guide{min-height:0;grid-template-columns:minmax(0,1fr)}
+  .journal{display:grid;grid-template-rows:24% minmax(0,1fr) var(--key-height);gap:clamp(4px,2dvh,12px)}
+  .journal>*{height:100%;min-width:0}
+  .cover{border-width:2px}
+  .cover h2{font-size:clamp(16px,min(2.8vw,6.8dvh),27px)}
+  .stats{padding:0 3px 3px;grid-template-rows:35% 1fr 1fr}
+  .stats::before,.stats>.stat:first-of-type::before{inset:35% 1px 1px}
+  .stats::after{width:min(4vw,9dvh)}
+  .log-head{margin:0 -3px;padding:0 0 3px 7px;display:grid;grid-template-columns:auto 1fr;gap:2px 6px;align-content:center;
+    background:linear-gradient(90deg,#254a37,#365a40f2 46%,#e7d29a88 73%,#ffde950d),
+      var(--forest) left 28%/175% auto}
+  .log-head::before{background:radial-gradient(ellipse 27% 70% at 84% 62%,#fff2cf 20%,transparent 100%)}
+  .log-head p{text-shadow:0 1px 2px #203625;position:relative;z-index:1}
+  .log-head h3{grid-column:1/-1;font-size:clamp(15px,2.2vw,21px)}
+  .log-head p,.log-head .flag-count{font-size:clamp(11px,1.46vw,14px);margin:0;gap:2px;white-space:nowrap}
+  .log-head b,.flag-count b{font-size:1.06em}
+  .log-head:after{height:94%;width:auto;right:2px}
+  .flag-count .icon{width:15px;height:16px}
+  .trail{height:3px}
+  .stat,.stat:nth-child(odd){
+    min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));
+    grid-template-columns:min(3.6vw,8dvh) 1fr;gap:1px .4vw;
+    padding:0 0 0 .5vw;font-size:clamp(11px,1.45vw,14px);line-height:1.15;white-space:nowrap;
+  }
+  .stat .icon{width:100%;height:auto;aspect-ratio:65/70}
+  .stat b,#timeStat b{font-size:clamp(15px,2.1vw,20px)}
+  .stat small,#timeStat small{font-size:11px;word-spacing:-.18em}
+  .actions{gap:6px}
+  .actions button,#rulesBtn{font-size:clamp(13px,1.72vw,17px);border-radius:5px;touch-action:manipulation}
+  :is(#rulesBtn,#restartBtn,#scanBtn)::after{inset:2px;background-size:5px 5px}
+  .wide-hint{display:none}
+  .phone-hint{display:block}
+  .guide{padding:0;display:grid;grid-template-rows:24% minmax(0,1fr) var(--key-height)}
+  .guide-head{
+    height:100%;margin:0;padding-left:1vw;line-height:1.25;
+    background:linear-gradient(90deg,#406047,#507153e6 61%,#d9d39244 87%),var(--forest) left 28%/175% auto;
+  }
+  .guide-head h3{font-size:clamp(15px,2.2vw,21px);margin-bottom:2px}
+  .guide-head p{font-size:clamp(11px,1.43vw,14px);line-height:1.32}
+  .guide-head:after{right:1px;height:min(94%,8.6vw)}
+  .guide-head::before{background:radial-gradient(ellipse 27% 72% at 90% 50%,#fff3ce 18%,transparent 92%)}
+  .legend{--paper-edge:0;height:100%;padding:2px 1vw}
+  .legend div{gap:.6vw;font-size:clamp(12px,1.64vw,16px);line-height:1.18;min-height:0}
+  .legend small{font-size:clamp(11px,1.41vw,14px);margin-top:1px}
+  .legend .icon{width:min(4.4vw,9.5dvh);height:min(4.8vw,10dvh)}
+  .preview-stamp{display:grid;place-items:center;min-width:34px;height:100%;min-height:0}
+  .controls{height:100%;padding:1px 5px;border:0}
+  .controls p{font-size:clamp(11px,1.43vw,14px);font-weight:700}
+  #rulesBtn{padding:0 9px;font-size:clamp(12px,1.55vw,15px);height:92%}
+  #toast{font-size:14px;padding:9px 14px;white-space:normal;width:max-content;max-width:92vw;z-index:130}
+
+  /* 手机弹窗的字号和按钮与棋盘格数无关。短屏内可单独滚动规则。 */
+  #rules{
+    width:min(610px,96vw);max-width:96vw;max-height:96dvh;overflow:auto;
+    padding:12px clamp(10px,3vw,25px);border-width:3px;background-size:260px;
+  }
+  #rules h3{font-size:clamp(17px,4.8vw,22px)}
+  #rules p{font-size:13px;line-height:1.45;margin:8px 0}
+  #breakdown div{
+    grid-template-columns:auto minmax(0,1fr) auto;gap:8px;
+    padding:7px 5px;font-size:13px;text-align:left;
+  }
+  #breakdown span{font-size:13px}
+  #rulesClose,.result-buttons button{
+    font-size:15px;border-radius:5px;min-height:44px;min-width:104px;
+    padding:6px 14px;touch-action:manipulation;
+  }
+  #rules[open]{display:flex;flex-direction:column;overflow:hidden;gap:6px}
+  #rules .rule-text{overflow-y:auto;overscroll-behavior:contain}
+  #rulesClose{align-self:center;flex:none;box-shadow:0 2px 8px #35271d59}
+  .headline{width:100%;top:10%}
+  .headline h3{font-size:clamp(19px,5.8dvh,26px)}
+  .headline p{font-size:14px}
+  .result-buttons{gap:12px;top:auto;bottom:2%;transform:translateX(-50%)}
+}
+@media (max-width:940px) and (min-aspect-ratio:13/10){
+  .log-head .flag-count{font-size:0;background:#294934b8;width:max-content;padding:1px 4px;border-radius:3px}
+  .flag-count b{font-size:13px}
+  .log-head:after{width:min(43%,17dvh);height:auto;max-height:95%}
+  .guide-head:after{height:min(89%,7.6vw)}
+  @media (max-width:730px){
+    .controls p{font-size:0}
+    .controls p::before{content:"轻触翻开\A长按标记";font-size:11px;white-space:pre;line-height:1.35}
+    .stat,.stat:nth-child(odd){grid-template-columns:min(3.25vw,7dvh) 1fr;padding-left:2px}
+    .stat small,#timeStat small{font-size:10px}
+    #timeStat small{font-size:0}
+    #timeStat small::after{content:"秒";font-size:11px}
+    .guide-head .phone-hint{display:none}
+    .guide-head .short-hint{display:block;font-size:11px}
+    .guide-head:after{height:min(79%,6.5vw)}
+    .legend{padding-inline:4px}
+    .legend small{display:none}
+    .legend span::after{content:attr(data-brief);display:block;font-size:11px;font-weight:400;margin-top:1px}
+    .preview-stamp{min-width:28px}
+    .stats::after{width:3.6vw}
+  }
+  @media (max-height:300px){
+    .cover{display:none}
+    .journal{grid-template-rows:minmax(0,1fr) var(--key-height)}
+    .guide{grid-template-rows:19% minmax(0,1fr) var(--key-height)}
+    .guide-head h3{display:none}
+    .legend div{line-height:1.08;font-size:12px}
+    .legend small{font-size:10.5px}
+    .actions button{font-size:13px}
+    .stats::after{width:4.4vw}
+  }
+  @media (max-width:590px){
+    #play{gap:1.25vw;padding:0 1vw}
+    .log-head{padding-left:4px;gap:2px;grid-template-columns:1fr}
+    .log-head .flag-count{grid-area:3/1}
+    .log-head:after{width:42%}
+    .stat,.stat:nth-child(odd){grid-template-columns:15px 1fr;gap:2px 1px;padding-left:1px}
+    .stat b,#timeStat b{font-size:14px;grid-column:2}
+    .stat .icon{grid-row:1;align-self:end}
+    .actions{gap:3px}
+    .actions button{font-size:12px}
+    .guide-head:after{height:min(80%,5vw)}
+    .controls{padding-inline:3px}
+    #rulesBtn{padding:0 5px}
+  }
+  @media (max-height:250px){
+    .legend div span{display:flex;align-items:center;gap:4px}
+    .legend small{max-width:9em}
+    .guide-head:after{height:90%}
+    .result-buttons{bottom:0}
+    .headline h3{font-size:16px}
+    .headline p{font-size:12px}
+    .result-buttons button{min-height:38px}
+  }
+}
+
+/* 竖屏用整行巡护记录、方形棋盘和横排五枚邮票，不缩放横屏截图。 */
+@media (max-width:940px) and (max-aspect-ratio:13/10){
+  body{
+    --stats-height:clamp(130px,21dvh,184px);
+    --guide-height:clamp(156px,23dvh,202px);
+    --key-height:clamp(44px,6.4dvh,54px);
+    --board:min(93vw,490px,max(274px,calc(100dvh - var(--stats-height) - var(--guide-height) - var(--key-height) - 40px)));
+  }
+  #play{
+    height:auto;min-height:100dvh;align-content:space-evenly;justify-content:center;
+    grid-template-columns:min(93vw,490px);padding:7px 0;
+    grid-template-rows:var(--stats-height) var(--board) var(--key-height) var(--guide-height);
+    gap:8px;
+  }
+  .journal{display:contents}
+  .cover{display:none}
+  .stats{grid-row:1}
+  .log-head{padding-left:3vw;column-gap:4vw;
+    background:linear-gradient(90deg,#254a37,#365a40f2 55%,#e7d29a88 76%,#ffde950d),var(--forest) left 28%/175% auto}
+  .log-head h3{font-size:clamp(16px,4.7vw,22px)}
+  .log-head p,.log-head .flag-count{font-size:clamp(12px,3.42vw,15px)}
+  .log-head:after{right:2%;height:100%;width:auto}
+  .stat,.stat:nth-child(odd){padding:0 0 0 3vw;grid-template-columns:clamp(28px,8vw,40px) 1fr;column-gap:1.4vw;font-size:clamp(12px,3.4vw,16px)}
+  .stat:nth-child(odd){padding-left:7vw}
+  .stat b,#timeStat b{font-size:clamp(16px,4.4vw,22px)}
+  .stats::after{width:clamp(38px,11vw,58px)}
+  .actions{grid-row:3;gap:10px}
+  .actions button,#rulesBtn{font-size:clamp(15px,4vw,18px)}
+  #grid{grid-row:2}
+  .guide{grid-row:4;grid-template-rows:29% minmax(0,1fr) 30%}
+  .guide-head{padding:0 3vw;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3vw;
+    background:linear-gradient(90deg,#406047,#507153f2 72%,#d9d39244 90%),var(--forest) left 28%/175% auto}
+  .guide-head::before{background:radial-gradient(ellipse 17% 71% at 95% 50%,#fff3ce 15%,transparent 92%)}
+  .guide-head h3{font-size:clamp(15px,4.4vw,21px);margin:0}
+  .guide-head h3:after{display:none}
+  .guide-head p{font-size:clamp(11px,3.17vw,14px)}
+  .guide-head:after{right:1.5%;height:96%}
+  .legend{
+    grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:1fr;
+    padding:3px 0;
+  }
+  .legend div{position:relative;flex-direction:column;justify-content:center;gap:1px;font-size:clamp(12px,3.25vw,15px)}
+  .legend div+div{border-top:0;border-left:1px dotted #aa905999}
+  .legend small{display:none}
+  .legend .icon{height:clamp(39px,5.7dvh,56px);width:clamp(38px,5.4dvh,54px)}
+  .preview-stamp{height:auto;touch-action:manipulation}
+  .preview-stamp::after{content:"";position:absolute;inset:0}
+  .preview-stamp:hover{transform:none}
+  .controls{padding:0 3vw}
+  .controls p{font-size:clamp(13px,3.62vw,16px)}
+  #rulesBtn{padding:0 15px;min-height:41px;height:86%;font-size:14px}
+  /* 图例的动画从图标往上弹，提示留在下方的操作说明旁。 */
+  #toast{
+    left:calc(50% - 49px);bottom:calc(var(--guide-height)*.15 + 7px);
+    max-width:calc(min(93vw,490px) - 105px);transform:translate(-50%,50%);
+    font-size:13px;padding:7px 9px;border-radius:4px;
+  }
+  .headline{top:15%}
+  .headline h3{font-size:clamp(23px,6.2vw,32px);margin-bottom:6px}
+  .headline p{font-size:clamp(14px,3.7vw,18px)}
+  .result-buttons{bottom:12%}
+  .result-buttons button{min-height:48px;min-width:116px;font-size:16px}
+  #rules{padding:18px 12px}
+  #breakdown div{grid-template-columns:1fr auto;gap:2px;padding:7px 9px}
+  #breakdown span{grid-column:1/-1;grid-row:2}
+  #rules p{text-align:left}
+  @media (max-height:658px){
+    body{
+      --stats-height:118px;--guide-height:145px;
+      --board:min(93vw,max(234px,calc(100dvh - var(--stats-height) - var(--guide-height) - var(--key-height) - 27px)));
+    }
+    #play{gap:6px;padding:4px 0}
+    .legend .icon{height:35px;width:33px}
+    .log-head{display:flex;flex-direction:row;align-items:center;justify-content:start;gap:2.4vw}
+    .log-head .flag-count{font-size:0}
+    .flag-count b{font-size:13px}
+    .log-head h3{font-size:15px}
+    .stat b,#timeStat b{font-size:15px}
+    .stat .icon{max-height:30px}
+    .stats::after{width:clamp(26px,9vw,39px)}
+  }
+  @media (max-height:580px){
+    body{--stats-height:98px;--guide-height:126px;--key-height:42px}
+    #play{padding-block:2px;gap:4px}
+    .stats{grid-template-rows:30px repeat(2,minmax(0,1fr))}
+    .stats::before,.stats>.stat:first-of-type::before{inset:30px 1px 1px}
+    .stat,.stat:nth-child(odd){font-size:11px;line-height:1;grid-template-rows:46% 54%;row-gap:0}
+    .stat b,#timeStat b{font-size:14px;line-height:1.1}
+    .stat .icon{max-height:26px}
+    .guide{grid-template-rows:31px minmax(0,1fr) 41px}
+    .guide-head h3{font-size:14px}
+    .guide-head p{font-size:10.5px;line-height:1.15}
+    #rulesBtn{min-height:38px}
+    .legend .icon{height:31px;width:30px}
+    .legend div{font-size:11px}
+    .result-buttons{bottom:7%}
+    .headline{top:12%}
+  }
+}

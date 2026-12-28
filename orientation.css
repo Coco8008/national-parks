@@ -1,0 +1,11 @@
+#view-entry{position:fixed;inset:0;margin:auto;border:0;background:#faf1d9;color:#284431;padding:24px 36px;border-radius:9px;text-align:center;font:600 18px/1.4 "Songti SC",serif;width:max-content;max-width:90vw;height:max-content}
+#view-entry::backdrop{background:#1c3229de}
+#view-entry button{font:inherit;color:#fff5df;background:#32523c;padding:9px 20px;border:0;border-radius:5px}
+#view-entry p{margin:0}
+@media(orientation:portrait) and (pointer:coarse){
+ html:not(.embedded-game) body > *{visibility:hidden!important}
+ html:not(.embedded-game) dialog::backdrop{background:transparent!important}
+ html:not(.embedded-game) body{overflow:hidden!important;height:100dvh}
+ html:not(.embedded-game) body::after{content:"请将手机横过来观看";position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#233e30;color:#fff0cf;font:600 20px/1.5 "Songti SC",serif}
+ html:not(.embedded-game) dialog[open]{visibility:hidden!important;pointer-events:none}
+}

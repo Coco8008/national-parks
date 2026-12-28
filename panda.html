@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大熊猫国家公园 · 五件手提箱作品</title><link rel="stylesheet" href="research-album.css"><script src="research-album.js"></script><link rel="stylesheet" href="orientation.css"><script defer src="orientation.js"></script><link rel="preload" as="image" href="assets/hall-stamps-paper.png" fetchpriority="high"><link rel="stylesheet" href="navigation.css?v=stamps1"><link rel="stylesheet" href="panda.css"><link rel="stylesheet" href="book.css?v=paper3"><link rel="stylesheet" href="field.css"><link rel="stylesheet" href="mine.css?v=paper3"><link rel="stylesheet" href="bamboo.css?v=paper11"><link rel="stylesheet" href="park-hall.css?v=paperNav5"><link rel="stylesheet" href="hall.css?v=stamp3"><link rel="stylesheet" href="research-film.css"></head><body>
+<main class="panorama hall" id="hall" aria-label="大熊猫国家公园"></main>
+<dialog id="book" aria-labelledby="full">
+  <div id="page-surface">
+  <button id="back" class="book-tab">‹　返回展厅</button>
+  <section id="bamboo-exhibit" hidden aria-label="竹饲国宝，林护家园">
+    <button id="bamboo-back" aria-label="返回展厅"></button>
+    <button id="bamboo-video" aria-label="播放调研视频"></button>
+    <button id="bamboo-holder" aria-haspopup="dialog" aria-label="查看方竹笔筒"></button>
+    <button id="bamboo-tea" aria-haspopup="dialog" aria-label="查看竹制茶具"></button>
+    <div id="woven-strip" hidden><i></i></div>
+    <div id="weave-handle" role="slider" tabindex="0" aria-label="向右拖动竹篾" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="weave-caption">拖动竹篾</span></div>
+    <button id="weave-reset" hidden>重新编织</button>
+    <button id="bamboo-take" aria-label="收下竹笋贴纸"></button>
+  </section>
+  <div id="dove-spread" hidden>
+    <img loading="eager" src="assets/book/dove-forest.png" alt="珙桐白鸽秘境。左页是珙桐枝叶和白色苞片，右页介绍珙桐和大熊猫的栖息环境，并提供影片和贴纸。">
+    <button class="dove-back" data-dove="back" aria-label="返回展厅"></button>
+    <button class="flower-part bract-upper" data-part="bract" aria-label="辨认上方白色苞片"></button>
+    <button class="flower-part bract-lower" data-part="bract" aria-label="辨认下方白色苞片"></button>
+    <button class="flower-part flower-head" data-part="head" aria-label="辨认中央花序"></button>
+    <div id="flower-callout" hidden>
+      <svg viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true"><polyline/><circle r="46"/></svg>
+      <aside><strong></strong><span></span></aside>
+    </div>
+    <p id="flower-guide"><span>珙桐是中国特有的珍稀树种。花开时，两片白色苞片舒展如鸽翼，因此得名“鸽子树”。（点击珙桐的不同位置，查看详细介绍。）</span></p>
+    <section class="forest-copy"><h2>山林里的老邻居</h2><p>第四纪冰期过后，西南山地的峡谷成了珙桐和大熊猫共同的庇护所。今天，珙桐仍生长在大熊猫栖息的山林里，是它的伴生植物。</p></section>
+    <button id="dove-photo" aria-haspopup="dialog" aria-label="双击相纸，全屏播放《同守鸽子花，共筑万年家》" title="双击相纸，全屏播放"></button>
+    <button class="dove-sticker" id="dove-take" data-dove="take" aria-label="收下珙桐贴纸"></button>
+  </div>
+  <section id="map-exhibit" hidden aria-label="青山护国宝——大熊猫国家公园实践日记">
+    <div class="map-art">
+      <img loading="eager" src="assets/book/map-field-tags.png" alt="青山护国宝。竹林地图上，指南针与放大镜串起实践调研、采访记录与社区展览三组照片。">
+      <span class="map-lens-detail" aria-hidden="true"><i class="folded-bamboo-leaf"></i></span>
+      <button class="diary-pin research" data-photo="research">实践调研</button>
+      <button class="diary-pin interview" data-photo="interview">采访记录</button>
+      <button class="diary-pin exhibition" data-photo="exhibition">社区展览</button>
+      <button id="map-back" aria-label="返回展厅"></button>
+      <button id="map-film-open" aria-label="查看调研视频" aria-haspopup="dialog"></button>
+      <button id="map-take" aria-label="收下小队折叠地图贴纸"></button>
+    </div>
+  </section>
+  <section id="patrol-exhibit" hidden aria-label="循迹回龙沟，万物共青山">
+    <img loading="lazy" src="assets/book/patrol-quiz.png" alt="循迹回龙沟，万物共青山。观察左下方的夜视示意图，辨认镜头里的动物。">
+    <button id="patrol-back" aria-label="返回展厅"></button>
+    <button id="patrol-observe" aria-label="放大查看夜视示意图" aria-haspopup="dialog"></button>
+    <button id="patrol-film-open" aria-label="播放调研视频《巡一山青绿，护万物生境》" aria-haspopup="dialog"></button>
+    <div role="group" aria-label="镜头里是哪种动物？">
+      <button class="patrol-choice" aria-label="川金丝猴" aria-pressed="false"></button>
+      <button class="patrol-choice" aria-label="羚牛" aria-pressed="false"></button>
+      <button class="patrol-choice" aria-label="野猪" aria-pressed="false"></button>
+    </div>
+    <p id="patrol-feedback" role="status"></p>
+    <button id="patrol-take" aria-label="收下林间红外相机贴纸"></button>
+  </section>
+  <section id="mine-scene" hidden aria-label="守山人的跨界 · 矿山记忆与熊猫新篇">
+    <button id="mine-back" aria-label="返回展厅"></button>
+    <button id="mine-camera" aria-haspopup="dialog"><span class="camera" aria-hidden="true"></span>调研视频</button>
+    <div id="worker-quote" role="status" hidden></div>
+    <div id="mine-cart" role="slider" tabindex="0" aria-label="沿轨道移动矿车" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="drag-tag">↔ 拖动矿车</span>
+    </div>
+    <div class="mine-stops" aria-label="将矿车移到指定地点">
+      <button aria-label="移至矿山记忆"></button><button aria-label="移至山地修复"></button><button aria-label="移至竹林新生"></button>
+    </div>
+    <button id="ore-open" aria-haspopup="dialog"><img loading="lazy" src="assets/book/phosphorite.png" alt=""><span>磷矿石标本</span></button>
+    <button id="mine-take" class="art-hit" aria-label="收下矿石与新芽贴纸"></button>
+  </section>
+  <article id="spread">
+    <section class="leaf plate">
+      <figure><img id="plate-image" alt=""><figcaption id="plate-caption"></figcaption></figure>
+      <div id="plate-views" aria-label="选择图版"></div>
+    </section>
+    <section class="leaf story">
+      <div class="series">大熊猫国家公园 · 手提箱作品展</div>
+      <h2 id="full"></h2><p id="description"></p>
+      <div class="paper-actions">
+        <button id="album-open" aria-haspopup="dialog"><span class="camera" aria-hidden="true"></span><span>实地影像</span></button>
+        <button id="take"><img id="book-stamp" alt=""><span id="take-label"></span></button>
+      </div>
+    </section>
+  </article>
+  <button class="page-edge previous" aria-label="进入上一手提箱作品"><span class="paper-tip"><img alt=""></span></button>
+  <button class="page-edge following" aria-label="进入下一手提箱作品"><span class="paper-tip"><img alt=""></span></button>
+  <span id="edge-hint" role="tooltip" hidden></span>
+  </div>
+  <div class="turn-bar"><button id="prev">‹　上一页</button><span id="folio" aria-live="polite"></span><button id="next">下一页　›</button></div>
+</dialog>
+<dialog id="bamboo-note" aria-labelledby="bamboo-note-title">
+  <form method="dialog"><button class="card-cross" aria-label="‹ 返回作品">×</button></form>
+  <h2 id="bamboo-note-title"></h2><p id="bamboo-note-copy"></p>
+</dialog>
+<dialog id="patrol-card" aria-label="放大查看夜视示意图">
+  <form method="dialog"><button class="card-cross" aria-label="关闭大图">×</button></form>
+  <img loading="lazy" src="assets/book/patrol-clue.png" alt="林间动物的夜视示意图">
+  <p>展览示意图</p>
+</dialog>
+<dialog id="ore-note" aria-labelledby="ore-title">
+  <form method="dialog"><button class="card-cross" aria-label="关闭磷矿石卡片">×</button></form>
+  <img loading="lazy" src="assets/book/phosphorite.png" alt="带有深浅条纹的沉积型磷矿石示意">
+  <h2 id="ore-title">磷矿石</h2>
+  <p>顺着标本上的深浅条纹看，像一层层叠起的薄纸。有些沉积型磷矿石保留了这样的层理。矿石里的磷可以用来制造磷肥。</p>
+  <p class="ore-location">地点 · 四川省德阳市绵竹市清平镇盐井村</p>
+</dialog>
+<dialog id="mine-cinema" aria-label="从矿工到护山人">
+  <div id="cinema-screen"><video controls playsinline preload="none" id="mine-film" aria-label="从矿工到“护山人”：盐井村的共建共享之路"></video>
+    <button id="cinema-close">‹ 返回作品</button><p id="film-error" role="alert" hidden>影片暂时无法播放，请重新打开。</p>
+  </div>
+</dialog>
+<dialog id="dove-note" aria-labelledby="dove-note-title">
+  <form method="dialog"><button class="card-cross" aria-label="返回">×</button></form>
+  <h2 id="dove-note-title"></h2>
+  <p id="dove-note-text"></p>
+</dialog>
+<dialog id="album" aria-labelledby="album-title">
+  <button id="album-back" class="card-cross" aria-label="返回">×</button>
+  <h2 id="album-title"></h2>
+  <div class="album-tabs" aria-label="影像类型"><button id="photos" aria-pressed="true">照片</button><button id="video" aria-pressed="false">视频</button></div>
+  <div id="album-content"></div>
+</dialog>
+
+<dialog id="diary-photo" aria-labelledby="photo-title"><header><h2 id="photo-title"></h2><form method="dialog"><button class="card-cross" aria-label="返回">×</button></form></header><img alt=""></dialog>
+<dialog id="notes"><button id="dismiss" class="card-cross" aria-label="‹　返回展厅">×</button><h2>我的手记</h2><p id="status"></p><ul id="list"></ul></dialog><script src="panda-data.js"></script><script src="book-data.js?v=patrol1"></script><script src="park-hall.js?v=paperNav5"></script><script src="panda.js?v=stamp3"></script><script src="book.js?v=hall12"></script><script src="research-film.js"></script><script src="mine.js?v=sharedfilm1"></script><script src="bamboo.js?v=paper11"></script><script src="game-panel.js?v=cover2"></script></body></html>

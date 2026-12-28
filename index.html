@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>国家公园 · 手提箱快闪行动展览系列</title><link rel="stylesheet" href="research-album.css"><script src="research-album.js"></script><link rel="stylesheet" href="orientation.css"><script defer src="orientation.js"></script>
+<link rel="stylesheet" href="navigation.css?v=stamps1"><link rel="stylesheet" href="home.css?v=motion1">
+<link rel="stylesheet" href="contact.css?v=linen2">
+<link rel="stylesheet" href="packing.css?v=8"><body data-home><script src="packing.js?v=7"></script>
+<div class="home-frame"><main>
+<div id="scenes" aria-hidden="true"></div><div class="shade"></div>
+<header><button class="brand" id="home">手提箱快闪行动展览系列 <span>｜ 国家公园科普宣传推介活动</span></button>
+<nav aria-label="主导航"><button data-page="hall">线上展览</button><button data-page="events">线下快闪</button><button id="game">小游戏</button><button data-page="contact">联系我们</button></nav></header>
+<section class="hero"><h1 id="park">大熊猫国家公园</h1>
+<div class="intro"><p>2021年，我国正式设立首批五个国家公园：三江源、大熊猫、东北虎豹、海南热带雨林和武夷山。从雪域高原到热带雨林，它们守护着中国最具代表性的自然生态系统。</p>
+<p>值此首批国家公园设立5周年之际，由青年学子组成的探访队伍奔赴五座国家公园，开展实地调研。我们记录自然、聆听社区，探寻生态保护与地方发展的共生实践，并将所见所闻制成科普手提箱和微视频，让国家公园的故事走进校园与社区。</p>
+<p>愿这场跨越山海的探访，让更多人看见、了解国家公园，也让每一次相遇成为守护的开始。</p></div>
+<button id="invite" class="enter" data-page="hall">走进熊猫的家园！</button></section>
+<div class="dock" id="dock" role="group" aria-label="选择国家公园"></div><img class="rim" src="assets/rim.png" alt="">
+</main></div><dialog id="panel" aria-labelledby="heading"><button class="close" aria-label="关闭">×</button><h2 id="heading"></h2><div id="content"></div>
+</dialog>
+<dialog id="contact-menu" aria-labelledby="contact-title">
+ <section class="contact-sheet">
+  <button class="paper-close" aria-label="关闭联系我们"></button>
+  <h2 id="contact-title">联系我们</h2>
+  <h3>声音设置</h3>
+  <label>音乐音量<input type="range" id="music-volume" min="0" max="100" value="60"></label>
+  <label>音效大小<input type="range" id="fx-volume" min="0" max="100" value="35"></label>
+  <div class="paper-actions"><button data-open="thanks-window"><i class="fold-icon" aria-hidden="true"></i>特别鸣谢</button><button data-open="feedback-window"><i class="envelope-icon" aria-hidden="true"></i>意见反馈</button></div>
+ </section>
+ <div id="feedback-toast" role="status"></div>
+</dialog>
+<dialog class="contact-window" id="thanks-window" aria-labelledby="thanks-title">
+ <form method="dialog"><button class="paper-close" aria-label="返回菜单"></button></form>
+ <h2 id="thanks-title">特别鸣谢名单</h2><p>名单待补充</p>
+</dialog>
+<dialog class="contact-window" id="feedback-window" aria-labelledby="feedback-title">
+ <form method="dialog"><button class="paper-close" aria-label="返回菜单"></button></form>
+ <h2 id="feedback-title">意见反馈</h2>
+ <form id="feedback-form"><textarea id="feedback-text" aria-label="反馈内容" required maxlength="1500" placeholder="演示窗口，内容不会发送或保存"></textarea>
+ <p role="alert" id="feedback-error"></p><button class="send-feedback">点击发送</button></form>
+</dialog>
+<script src="panda-data.js"></script><script>
+const names=['三江源','大熊猫','东北虎豹','海南热带雨林','武夷山'];
+const invites=['看水从哪里来！','走进熊猫的家园！','去追一次虎踪！','到雨林中去！','探秘武夷山！'];
+const works=[
+['多彩三江源','镜头里的三江源','雪豹秘境','牧民的一天','三江源奇遇记'],
+pandaWorks.map(work=>work.title),
+['打开，遇见森林精灵','虎豹与家园','药香里的社区','我们去找虎豹了','手提箱里的人虎安全课'],
+['雨林秘语','巡护员背包','一滴雨到一杯茶','雨林守护者大冒险','雨林科考——我的实践日记'],
+['青春探武夷','折入武夷，山林探索','游客山水间','武夷园境，斗茶寻香','一座山的守护']];
+
+const $=id=>document.getElementById(id);
+const keys=['sanjiangyuan','panda','tiger','hainan','wuyi'];
+const initial=keys.indexOf(location.hash.slice(1));
+let selected=initial<0?1:initial;
+const scenes=[],tabs=[],caseIcons=[];
+function showCase(i){
+ const tab=tabs[i];
+ const pair=caseIcons[i];
+ const wanted=i===selected?'open':'closed';
+ const other=wanted==='open'?'closed':'open';
+ const icon=pair[wanted].naturalWidth?pair[wanted]:pair[other];
+ if(!icon.naturalWidth || tab.firstElementChild===icon) return;
+ const current=tab.querySelector('img');
+ if(current) current.replaceWith(icon);
+ else tab.prepend(icon);
+}
+function select(i){
+ selected=i;
+ document.body.style.setProperty('--park-scenery','url("'+scenes[i].querySelector('img').src+'")');
+ $('park').textContent=names[i]+'国家公园';
+ $('invite').textContent=invites[i];
+ $('invite').setAttribute('aria-label',invites[i]+'进入'+names[i]+'国家公园展厅');
+ tabs.forEach((tab,j)=>{
+   const active=i===j;
+   scenes[j].classList.toggle('on',active);
+   tab.setAttribute('aria-pressed',active);
+   showCase(j);
+ });
+}
+names.forEach((name,i)=>{
+ const scene=document.createElement('div');
+ scene.className='scene';
+ scene.dataset.park=keys[i];
+ const art=new Image();
+ art.alt='';
+ art.src=i===0?'assets/park0-river.png':'assets/park'+i+'.jpg'+(['','?v=bamboo-pose','','?v=crown','?v=wuyi-goldwing'][i]);
+ scene.append(art);$('scenes').append(scene);scenes.push(scene);
+ const tab=document.createElement('button');tab.className='tab';
+
+ const label=document.createElement('span');const suffix=document.createElement('b');suffix.textContent='国家公园';label.append(name,suffix);tab.append(label);
+ tab.onclick=()=>{if(i===selected)show('hall');else select(i)};
+ $('dock').append(tab);tabs.push(tab);
+ const pair={closed:new Image(),open:new Image()};
+ caseIcons.push(pair);
+ for(const state of ['closed','open']){
+   const icon=pair[state];
+   icon.alt='';
+   icon.fetchPriority=state===(i===selected?'open':'closed')?'high':'low';
+   icon.onload=()=>showCase(i);
+   icon.src='assets/cases/'+i+'-'+state+'.png'+(i===0?'?v=trim2':i===1 && state==='open'?'?v=whole-panda':'');
+ }
+});
+select(selected);
+
+// Give readers another full interval after each interaction or dialog.
+const idleDelay = 18000;
+let rotation;
+function scheduleRotation(){
+ clearTimeout(rotation);
+ if(document.hidden || document.getElementById("packing") || document.querySelector('dialog[open]')) return;
+ rotation=setTimeout(()=>{
+   if(!document.hidden && !document.querySelector('dialog[open]')) select((selected+1)%names.length);
+   scheduleRotation();
+ },idleDelay);
+}
+for(const event of ['pointerdown','pointerup','keydown','click','close']){
+ document.addEventListener(event,scheduleRotation,true);
+}
+document.addEventListener('visibilitychange',scheduleRotation);
+window.addEventListener('pageshow',scheduleRotation);
+window.addEventListener("packed",scheduleRotation);
+window.addEventListener('pagehide',()=>clearTimeout(rotation));
+scheduleRotation();
+function show(page){
+ if(page==='events'){location.assign('events.html#'+keys[selected]);return}
+ if(page==='hall'){try{const seen=new Set(JSON.parse(localStorage.getItem('parkVisits')||'[]'));seen.add(selected);localStorage.setItem('parkVisits',JSON.stringify([...seen]))}catch{}}
+ if(page==='hall' && selected===0){location.href='sanjiangyuan.html';return}
+ if(page==='hall' && selected===1){location.href='panda.html?v=tour2';return}
+ if(page==='hall' && keys[selected]==='hainan'){location.href='hainan.html';return}
+ if(page==='hall' && keys[selected]==='wuyi'){location.href='wuyi.html';return}
+ if(page==='contact'){ $('contact-menu').showModal(); return; }
+ $('heading').textContent=names[selected]+'国家公园';
+ $('content').replaceChildren();
+ if(page==='hall'){
+  const list=document.createElement('ol');works[selected].forEach(w=>{const li=document.createElement('li');li.textContent=w;list.append(li)});$('content').append(list)
+  const photos=document.createElement('button');
+  photos.textContent='实践调研照片';
+  photos.setAttribute('aria-haspopup','dialog');
+  photos.onclick=()=>openResearchAlbum(keys[selected],names[selected]+'国家公园');
+  $('content').append(photos);
+
+ }
+ $('panel').showModal();
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));
+const panelName = new URLSearchParams(location.search).get('panel');
+if (panelName==='events') location.replace('events.html'+location.hash);
+if (panelName==='contact') show(panelName);
+$('home').onclick=()=>select(1);
+document.querySelector('.close').onclick=()=>$('panel').close();
+</script><script src="game-panel.js?v=cover2"></script><script src="contact.js?v=linen2"></script><script src="games/panda/panda-motion.js?v=home1"></script><script src="home-chiru.js?v=river2"></script><script src="home-wildlife.js?v=goldwing6"></script></html>

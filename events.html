@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>线下快闪 · 国家公园手提箱展览</title>
+  <link rel="stylesheet" href="navigation.css?v=stamps1">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="orientation.css">
+  <link rel="stylesheet" href="events.css">
+  <script defer src="orientation.js"></script>
+  <script defer src="events-data.js"></script>
+  <script defer src="events.js"></script>
+  <script defer src="game-panel.js?v=cover2"></script>
+</head>
+<body>
+<div class="home-frame"><main class="album">
+  <div class="butterfly" aria-hidden="true"></div>
+  <header>
+    <button class="brand" id="home">手提箱快闪行动展览系列 <span>｜ 国家公园科普宣传推介活动</span></button>
+    <nav aria-label="主导航">
+      <button id="online">线上展览</button><button aria-current="page">线下快闪</button>
+      <button id="game">小游戏</button><button id="contact">联系我们</button>
+    </nav>
+  </header>
+  <section class="leaf" aria-label="站点相册">
+    <h1 class="station" aria-live="polite"></h1>
+    <div class="photos"></div>
+  </section>
+  <div class="steps">
+    <button id="prev">上一站</button>
+    <div id="groups" hidden>
+      <button id="older">上一组</button><span id="counter" aria-live="polite"></span><button id="newer">下一组</button>
+    </div>
+    <button id="next">下一站</button>
+  </div>
+  <aside aria-label="地点目录">
+    <div class="directory">
+      <h2>地点目录</h2>
+      <div class="filter" role="group" aria-label="地点类型">
+        <button aria-pressed="true">全部</button><button aria-pressed="false">高校</button><button aria-pressed="false">社区</button>
+      </div>
+    </div>
+    <div class="places">
+      <details data-kind="校园"><summary>高校站</summary><div class="choices"></div></details>
+      <details data-kind="社区"><summary>社区站</summary><div class="choices"></div></details>
+    </div>
+  </aside>
+</main></div>
+</body></html>

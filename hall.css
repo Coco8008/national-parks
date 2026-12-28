@@ -1,0 +1,171 @@
+#book { width:min(100vw,177.77778dvh); --art-height:min(56.25vw,100dvh) }
+#book .turn-bar {display:none}
+#dove-photo {top:48%; height:38%}
+
+.page-edge .paper-tip, #edge-hint {display:none}
+#mine-scene {background-image:url(assets/book/mine-track.png)}
+#mine-camera {inset:1% 7% auto auto; width:17%; height:11%; opacity:0}
+#ore-open {inset:auto auto 3% 1%; width:16%;height:21%;opacity:0}
+#mine-cart {top:55.2604%;width:10.1675%;aspect-ratio:170/165;background:url(assets/book/mine-cart-paper.png) center/100% 100%}
+#mine-scene:not(.cart-moving)::after {
+  content:"";position:absolute;left:29.5455%;top:54.6227%;width:10.1077%;height:11.0521%;
+  background:url(assets/book/mine-drag-tag.png) center/100% 100%;
+  clip-path:polygon(0 7%,17% 0,24% 12%,90% 2%,98% 7%,100% 43%,84% 51%,62% 54%,56% 80%,39% 99%,15% 94%,22% 67%,37% 58%,22% 56%,16% 36%,1% 34%);
+  pointer-events:none;
+}
+#mine-scene .drag-tag {display:none}
+#patrol-observe {left:24%;top:58.4%;width:30%;height:31.5%}
+#patrol-film-open {right:1.2%;top:3.8%;width:13%;height:8.5%}
+.patrol-choice {left:66.5%;width:25%;height:7.9%}
+.patrol-choice:nth-child(1) {top:40.1520%}
+.patrol-choice:nth-child(2) {top:48.0691%}
+.patrol-choice:nth-child(3) {top:56.0925%}
+.patrol-choice[aria-pressed=true]::before {content:"";position:absolute;left:10.0766%;top:50%;transform:translate(-50%,-50%);width:.9cqw;height:.9cqw;border-radius:50%;background:#264b38}
+#patrol-feedback {position:absolute;left:66.8%;top:63%;margin:0;color:#234232;font-size:1.3cqw}
+#patrol-card {width:min(740px,86vw);padding:32px 16px 8px;text-align:center}
+#patrol-card img {display:block;max-height:68dvh}
+#patrol-card p {margin:.4em 0;font-size:.9em}
+/* 从原画标签内侧取一条纸纹盖住印刷字，前后均用同一行活字。 */
+#bamboo-take {--art:url(assets/book/bamboo-full.jpg);--x:75.15;--y:87.75;--w:8.8;--h:4.6}
+#dove-take {--art:url(assets/book/dove-forest.png);--x:86.2;--y:79.35;--w:7.7;--h:4}
+#map-take {--art:url(assets/book/map-field-tags.png);--x:89.05;--y:79.9;--w:7.85;--h:4.3}
+#patrol-take {--art:url(assets/book/patrol-quiz.png);--x:83.15;--y:84.05;--w:9.85;--h:4.15;--ink:#fff1cf}
+#mine-take {--art:url(assets/book/mine-full.jpg);--x:88.05;--y:87.85;--w:8.4;--h:4.8}
+#book :is(#bamboo-take,#dove-take,#map-take,#patrol-take,#mine-take) {
+  position:absolute;inset:calc(var(--y)*1%) auto auto calc(var(--x)*1%);
+  width:calc(var(--w)*1%);height:calc(var(--h)*1%);display:grid;place-items:center;
+  padding:0;border:0;box-shadow:none;opacity:1;white-space:nowrap;
+  color:var(--ink,#263b29);font:700 1.47cqw/1 "Songti SC","STSong",serif;
+  background:var(--art) no-repeat;
+  background-size:5000% 25000%;
+  background-position:calc((var(--x) + var(--w) / 2 - 1)*100% / 98) calc((var(--y) + var(--h) - .02)*100% / 99.6);
+  border-radius:.45cqw;
+}
+#book button[id$="-take"]:enabled::after {content:"";position:absolute;inset:-70% -12%}
+#book button[id$="-take"]:enabled::before{content:"";position:absolute;inset:var(--sticker-hit)}
+#bamboo-take{--sticker-hit:-330% -95% -50% 55%}
+#dove-take{--sticker-hit:-690% -35% 65% -45%}
+#map-take{--sticker-hit:-155% 100% -120% -235%}
+#patrol-take{--sticker-hit:-145% 100% -120% -125%}
+#mine-take{--sticker-hit:-125% 100% -80% -180%}
+#book button[id$="-take"]:disabled {cursor:default}
+#mine-cart {top:55.2604%;width:10.1675%;aspect-ratio:170/165;background:url(assets/book/mine-cart-paper.png) center/100% 100%}
+#mine-scene:not(.cart-moving)::after {
+  content:"";position:absolute;left:29.5455%;top:54.6227%;width:10.1077%;height:11.0521%;
+  background:url(assets/book/mine-drag-tag.png) center/100% 100%;
+  clip-path:polygon(0 7%,17% 0,24% 12%,90% 2%,98% 7%,100% 43%,84% 51%,62% 54%,56% 80%,39% 99%,15% 94%,22% 67%,37% 58%,22% 56%,16% 36%,1% 34%);
+  pointer-events:none;
+}
+#mine-scene .drag-tag {display:none}
+#patrol-observe {left:24%;top:58.4%;width:30%;height:31.5%}
+#patrol-film-open {right:1.2%;top:3.8%;width:13%;height:8.5%}
+.patrol-choice {left:66.5%;width:25%;height:7.9%}
+.patrol-choice:nth-child(1) {top:40.1520%}
+.patrol-choice:nth-child(2) {top:48.0691%}
+.patrol-choice:nth-child(3) {top:56.0925%}
+.patrol-choice[aria-pressed=true]::before {content:"";position:absolute;left:10.0766%;top:50%;transform:translate(-50%,-50%);width:.9cqw;height:.9cqw;border-radius:50%;background:#264b38}
+#patrol-feedback {position:absolute;left:66.8%;top:63%;margin:0;color:#234232;font-size:1.3cqw}
+#patrol-card {width:min(740px,86vw);padding:32px 16px 8px;text-align:center}
+#patrol-card img {display:block;max-height:68dvh}
+#patrol-card p {margin:.4em 0;font-size:.9em}
+#bamboo-take:disabled {left:75.478%;top:87.885%;width:8.373%;height:4.357%;background: url(assets/book/bamboo-saved.png) center/100% 100%;border:0;border-radius:0;font-size:0;opacity:1;box-shadow:none}
+#dove-take:disabled {left:86.483%;top:79.596%;width:7.117%;height:3.507%;background: url(assets/book/dove-saved.png) center/100% 100%;border:0;border-radius:0;font-size:0;opacity:1;box-shadow:none}
+#map-take:disabled {left:89.294%;top:80.021%;width:7.356%;height:4.038%;background: url(assets/book/map-saved.png) center/100% 100%;border:0;border-radius:0;font-size:0;opacity:1;box-shadow:none}
+#patrol-take:disabled {left:82.3%;top:84.2%;width:11.1%;height:4.3%;background:#8f4e2c;color:#fff0c8;border-radius:.6cqw;font-size:1.47cqw;opacity:1}
+#mine-take:disabled {left:88.278%;top:87.991%;width:7.955%;height:4.570%;background: url(assets/book/mine-saved.png) center/100% 100%;border:0;border-radius:0;font-size:0;opacity:1;box-shadow:none}
+
+#mine-cart {background:none}
+#mine-cart::before,#mine-cart::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url(assets/book/mine-cart-paper.png) center/100% 100%;
+}
+#mine-cart::before {clip-path:inset(0 0 50.8%);transform-origin:50% 49.2%;transform:scale(var(--ore-scale,1))}
+#mine-cart::after {clip-path:inset(49% 0 0)}
+
+#page-surface .page-edge {
+  top:32%;bottom:40%;width:clamp(36px,4%,60px);
+  display:grid;place-items:center;border:0;background:transparent;
+}
+.page-edge::after {
+  content:"";display:block;width:clamp(10px,1.15vw,19px);aspect-ratio:1;
+  border:solid #fff;border-width:0 3px 3px 0;
+  transform:rotate(-45deg);opacity:.67;
+  filter:drop-shadow(0 1px 2px #293320);
+}
+.previous.page-edge::after {transform:rotate(135deg)}
+@media(prefers-reduced-motion:no-preference) {
+  .hint-pages .page-edge::after {animation:page-pulse .9s ease-in-out 2}
+}
+@keyframes page-pulse {0%,100%{opacity:.67}50%{opacity:1}}
+#page-surface .page-edge {top:40%;bottom:32%}
+#flower-guide {position:absolute;inset:81% 44% 10% 3%;display:flex;flex-direction:column;justify-content:center;margin:0;font-weight:bold;text-align:left}
+.forest-copy {position:absolute;left:61%;right:4.5%;top:25%;color:#233c2a}
+.forest-copy h2 {font-size:2cqw;margin:0 0 .5cqw}
+.forest-copy p {text-indent:2em;font-size:1.5cqw;line-height:1.54;margin:0}
+.flower-part {border-radius:50%!important}
+.bract-upper {left:9%;top:13%;width:14%;height:14%;transform:rotate(24deg)}
+.bract-lower {left:23.4%;top:38%;width:10%;height:19%;transform:rotate(-28deg)}
+.flower-head {left:20.2%;top:25%;width:5.5%;height:10%}
+.flower-part.identified {box-shadow:0 0 0 .16cqw #e8b859,inset 0 0 1cqw #f4d06b80}
+#dove-spread .dove-album {left:62%;top:87%;width:17%;height:4.8%;font-size:1.35cqw;color:#25462e;text-decoration:underline;text-underline-offset:.2em}
+.map-art .diary-pin {padding:.24em .48em;background:#f5e3bd;color:#253c26;border-radius:.4em;box-shadow:0 .13em .22em #614e3370;font-size:1.85cqw;line-height:1.2;font-weight:bold}
+.research {left:18.6%;top:36.4%}.interview {left:35.3%;top:49.6%}.exhibition {left:55.3%;top:64%}
+#diary-photo {padding:1em;width:fit-content;max-width:93vw;max-height:94dvh}
+#diary-photo header {position:static;display:flex;align-items:center;justify-content:space-between;gap:2em;padding:0 0 .4em;background:none}
+#diary-photo h2 {font-size:clamp(14px,2.5vh,24px);margin:0}
+#diary-photo img {display:block;max-width:84vw;max-height:73dvh;object-fit:contain}
+#flower-callout {position:absolute;inset:0;pointer-events:none}
+#flower-callout svg {width:100%;height:100%;position:absolute;inset:0;filter:drop-shadow(0 1px 1px #243826)}
+#flower-callout polyline {stroke:#ffedb8;stroke-width:2.8;fill:none}
+#flower-callout circle {fill:none;stroke:#f3cd7b;stroke-width:2.5}
+#flower-callout aside {position:absolute;left:31%;top:63.3%;width:22.3%;padding:.7cqw 1cqw;background:#fff2d7 url(assets/book/paper.jpg) center/170%;border:.09cqw solid #bda67c;border-radius:.25cqw;box-shadow:0 .2cqw .35cqw #233f354d;color:#233e2c}
+#flower-callout strong {display:block;font-size:1.48cqw;margin-bottom:.2cqw}
+#flower-callout aside span {font-size:1.22cqw;line-height:1.4;display:block}
+
+#flower-guide {padding:0 1.5%;font-size:1.42cqw;line-height:1.5}
+.map-art .diary-pin {background:transparent;box-shadow:none;border:0;width:8.4%;height:5.8%;padding:0;font-size:1.69cqw}
+#dove-spread .flower-part:hover {background:none;box-shadow:none}
+
+/* The lens samples a larger view of the illustrated ridges on the same map. */
+.map-lens-detail {
+  position:absolute;
+  left:45.45%;
+  top:28.35%;
+  width:10.7%;
+  height:19.1%;
+  border-radius:50%;
+  background-image:url("assets/book/map-field-tags.png");
+  background-size:1475% 833%;
+  background-position:21% 26%;
+  box-shadow:inset .15cqw .25cqw .5cqw #4c391b66;
+  pointer-events:none;
+}
+
+.folded-bamboo-leaf {
+  position:absolute;
+  left:14%;
+  top:38%;
+  width:72%;
+  height:24%;
+  transform:rotate(-35deg);
+  filter:drop-shadow(.05cqw .16cqw .12cqw #403c2666);
+}
+.folded-bamboo-leaf::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 64%, 15% 39%, 36% 15%, 55% 9%, 78% 15%, 100% 0, 85% 38%, 66% 70%, 45% 88%, 24% 85%, 8% 70%);
+  background:linear-gradient(166deg,#a4ad61 8%,#91a451 45%,#768c43 46%,#567137 82%),url("assets/book/paper.jpg") center/210%;
+  background-blend-mode:multiply;
+}
+
+#flower-guide {left:5.2%;right:45.2%;padding:0 .4%;text-wrap:wrap}
+#flower-guide span {white-space:normal;text-wrap:wrap}
+dialog .card-cross {position:absolute;inset:4px 5px auto auto;margin:0;padding:0;width:34px;height:34px;border:0;clip-path:none;background:transparent;box-shadow:none;color:#33442f;font:24px/1 system-ui;text-align:center}
+dialog .card-cross:focus-visible {outline:1px dotted currentColor;outline-offset:-4px}
+#ore-note form {position:static}
+#ore-note {width:min(440px,90vw);padding:16px 24px;background-size:160px auto}
+#ore-note img {height:clamp(44px,21dvh,108px);width:auto;max-width:65%;object-fit:contain}
+#ore-note h2 {font-size:clamp(18px,5dvh,24px);margin:.25em 0}
+#ore-note p {font-size:clamp(13px,3.8dvh,16px);line-height:1.5}
+#ore-note .ore-location {font-size:clamp(12px,3.5dvh,15px);white-space:nowrap;margin-bottom:0}

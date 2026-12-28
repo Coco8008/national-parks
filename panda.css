@@ -1,0 +1,60 @@
+*{box-sizing:border-box}body{margin:0;background:#344f39;color:#193828;font-family:"Songti SC","STSong",serif}button,a{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0}a{text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #cb7121;outline-offset:-4px}main{max-width:2200px;margin:auto}.land{overflow:auto}.panorama{height:clamp(420px,72svh,950px);position:relative;background:url(assets/panda-stage.jpg) center/100% 100% no-repeat}.caption{position:absolute;top:4%;left:4%;padding:9px 20px;color:#153829;background:#f7efd8ed;border-left:4px solid #658056}.caption h1,.caption p{margin:0}.caption h1{font-size:clamp(22px,2.1vw,38px)}.caption p{margin-top:4px;font-size:14px;letter-spacing:.18em}#choices{position:absolute;inset:16% 0 6%;display:flex}.work{position:relative;flex:1;min-width:0;display:flex;align-items:end;justify-content:center;padding:0 .4%}.work .work-label{cursor:pointer;background:#f7ebcf;box-shadow:0 3px 4px #3334;padding:9px 10px;border-bottom:3px solid #b29d72;line-height:1.3;transition:transform .17s;max-width:100%;font-size:clamp(15px,1.25vw,24px);font-weight:bold}.work:hover .work-label{transform:translateY(-4px)}.work[aria-pressed=true] .work-label{background:#244c38;color:#fff1cc;border-color:#d7ae62}.sub{display:block;font-size:.7em;margin-top:.3em}.card,dialog{background:#f8efd6}.card{display:grid;grid-template-columns:1.2fr 1.55fr auto 1fr;align-items:center;gap:2vw;margin:1vw;padding:1.6vw 2vw;box-shadow:inset 0 0 0 6px #ebe0c0}.card h2,dialog h2{margin:0;font-size:clamp(22px,2.4vw,42px)}.card p{font-size:clamp(15px,1.18vw,20px);line-height:1.65;margin:0}.primary{padding:13px 18px;background:#264c37;color:#fff3d5;font-weight:bold}.collection{text-align:left;border-left:1px solid #a49672;padding-left:1vw}.collection span{display:block}#icons{display:flex;gap:3px;margin-top:8px}#icons img{width:18%;opacity:.48;filter:grayscale(1)}#icons img.saved{opacity:1;filter:none}dialog{color:#183b28;border:1px solid #cdbd92;padding:24px;width:min(950px,95vw);max-height:90svh}dialog::backdrop{background:#132719bf}dialog button{padding:9px}#spread{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin-top:15px;align-items:center}#art{min-height:320px;background-color:#294535;background-repeat:no-repeat}#description,#list{line-height:1.9}.eyebrow{letter-spacing:.18em;font-size:13px}footer{display:flex;justify-content:space-between;margin-top:20px;border-top:1px solid #c6ba9d}#list img{width:36px;vertical-align:middle;margin-right:.7em}#list{padding:0;list-style:none}#notes{max-width:570px}
+@media(max-width:760px){.panorama{min-width:810px;height:430px}.card{grid-template-columns:1fr 1fr;gap:13px;padding:20px}.card p{grid-column:1/-1;grid-row:2}.card .primary{grid-column:2;grid-row:1}.collection{grid-column:1/-1;border:0;padding:0}#icons img{width:36px}#spread{grid-template-columns:1fr}#art{min-height:175px}dialog{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.caption p{letter-spacing:0;text-align-last:justify}
+
+body{
+  position:relative;min-height:100svh;
+  background:#53745a url(assets/hall-green-paper.jpg) repeat;
+  background-size:310px auto;
+}
+.panorama{
+  clip-path:polygon(0 0,100% 0,100% 94%,90% 100%,80% 94%,70% 100%,60% 94%,50% 100%,40% 94%,30% 100%,20% 94%,10% 100%,0 94%);
+}
+.land{filter:drop-shadow(0 3px 2px #253e2c66)}
+header{position:absolute;inset:0 0 auto;z-index:3;align-items:center;gap:8px;padding:clamp(8px,1.1vw,18px) 3vw;color:#173c2c;background:linear-gradient(#faefd9f5,#faefd9bd,transparent)}
+header .brand,header nav{background:transparent;clip-path:none;padding:0}
+header nav{margin-left:auto}
+.caption{top:clamp(64px,6vw,105px);z-index:1}
+.card-wrap{position:relative;margin:0 auto;padding:0 clamp(12px,2vw,36px) 16px;background:transparent}
+.return-home{display:inline-flex;align-items:center;position:relative;margin:-10px 0 0 4px;z-index:1;padding:8px 24px 8px 16px;background:linear-gradient(135deg,#395d46,#214733);color:#fff4d7;font-size:15px;font-weight:700;clip-path:polygon(6% 0,100% 0,94% 50%,100% 100%,6% 100%,0 50%)}
+.return-home::after{content:"";position:absolute;right:0;top:0;border-top:10px solid #8fa588;border-left:14px solid transparent}
+.card{grid-template-columns:minmax(0,1fr) auto minmax(130px,18%);gap:clamp(16px,2vw,32px);margin:8px 0 0;padding:clamp(16px,1.6vw,28px) clamp(18px,2vw,36px)}
+.work-copy{min-width:0}
+#title,#full{font-size:clamp(24px,2.4vw,40px);font-weight:700;line-height:1.2;text-wrap:balance}
+#title .sub,#full .sub{font-size:clamp(15px,1.25vw,22px);line-height:1.4;font-weight:600}
+#intro{margin-top:8px;max-width:38em;text-wrap:balance}
+@media(max-width:760px){
+  header{align-items:center;flex-wrap:wrap;row-gap:2px}
+  .card{grid-template-columns:auto minmax(0,1fr);gap:14px}
+  .work-copy{grid-column:1/-1}
+  .card .primary,.collection{grid-row:2}
+  .card .primary{grid-column:1}
+  .collection{grid-column:2}
+  #icons img{width:min(16%,32px)}
+}
+.exhibit-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
+.exhibit-heading .caption{position:static;background:transparent;border:0;padding:0}
+.caption h1{font-size:clamp(18px,1.45vw,24px)}
+.caption p{font-size:12px;margin-top:2px}
+.exhibit-heading .return-home{flex:none;margin:0}
+.work-copy{container-type:inline-size}
+#title{font-size:min(32px,5cqw);line-height:1.35;white-space:nowrap}
+#intro{max-width:40em;margin:6px 0 0}
+
+.exhibit-heading .caption{color:#fff3d4;text-shadow:0 1px 2px #20302766}
+.card-wrap .card{
+  position:relative;isolation:isolate;background:transparent;box-shadow:none;
+  padding:clamp(24px,2.4vw,40px) clamp(20px,3vw,48px) clamp(28px,2.7vw,44px) clamp(35px,6vw,100px);
+}
+.card-wrap .card::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  border:solid transparent;border-width:21px 34px 25px clamp(44px,7vw,112px);
+  border-image:url(assets/hall-exhibit-paper.jpg) 50 72 52 160 fill / 1 / 0 stretch;
+}
+.card #open{clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+@media(max-width:760px){
+  .card-wrap .card{padding:25px 20px 30px 33px}
+  .card-wrap .card::before{border-width:15px 18px 20px 35px}
+}

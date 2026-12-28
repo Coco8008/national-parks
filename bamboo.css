@@ -1,0 +1,33 @@
+#book.bamboo-edition :is(#back,#spread){display:none}
+#bamboo-exhibit{position:absolute;inset:0;container-type:inline-size;background:url(assets/book/bamboo-full.jpg) center / 100% 100%}
+#bamboo-exhibit button{position:absolute;padding:0}
+#bamboo-back{left:2.5%;top:3%;width:14%;height:9%}
+#bamboo-video{right:2%;top:2%;width:18%;height:11%}
+#bamboo-holder{left:66.8%;top:19%;width:27%;height:26%}
+#bamboo-tea{left:66.8%;top:47%;width:28%;height:27%}
+#bamboo-take{left:74.4%;top:76%;width:20%;height:20%}
+#bamboo-take:disabled{left:74.6%;top:86.9%;width:10%;height:6.1%;background:#f5e4be;border-radius:1em;font-weight:bold;font-size:1.55cqw}
+#woven-strip{position:absolute;left:17%;top:65.15%;width:45%;height:5%;pointer-events:none;mask-image:linear-gradient(to right,#000 36.8%,transparent 36.8% 44.7%,#000 44.7% 63.9%,transparent 63.9% 72.4%,#000 72.4% 90.2%,transparent 90.2% 98.6%,#000 98.6%)}
+#woven-strip i{display:block;height:100%;width:var(--woven);background:url(assets/book/woven-paper.png) left center / auto 100% repeat-x;box-shadow:0 1px 2px #67512c55}
+#weave-handle{position:absolute;left:1%;top:62.6%;width:31.5%;height:11%;cursor:grab;touch-action:none;user-select:none;z-index:3}
+#weave-handle:active{cursor:grabbing}
+#weave-reset{left:3%;top:64.6%;width:12%;height:7%;z-index:4;background:#315338;color:#fff1cd;font-size:1.75cqw;font-weight:bold;border-radius:.4em}
+#bamboo-note{width:min(390px,92vw);background:#f9ecd3 url(assets/book/paper.jpg)}
+#bamboo-note h2{margin:.7em 0 .3em}#bamboo-note p{line-height:1.75;margin:0}
+
+
+/* Original die-cut tag; only the old ink is cleared beneath the live label. */
+#bamboo-exhibit::before {
+  content:""; position:absolute; left:4.1268%; top:64.8247%;
+  width:10.0478%; height:5.7386%; pointer-events:none;
+  background:url(assets/book/bamboo-tag-paper.png) center / 100% 100%;
+}
+.weave-caption,#bamboo-exhibit #weave-reset {
+  position:absolute;left:2.9cqw;top:63.8%;width:12.0cqw;height:8.2%;
+  padding:0;display:grid;place-items:center;
+  border:0;border-radius:0;box-shadow:none;background:transparent;
+  color:#fff1c8;font:700 2.1cqw/1 "Songti SC",serif;
+}
+#weave-handle .weave-caption {left:1.9cqw;top:10.91%;height:74.55%}
+#bamboo-exhibit:has(#weave-reset:not([hidden])) .weave-caption,
+#bamboo-exhibit #weave-reset[hidden] {display:none}

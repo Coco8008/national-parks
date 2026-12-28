@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" preserveAspectRatio="none">
+  <title>竹海层峦</title>
+  <defs>
+    <linearGradient id="warm" x2=".2" y2="1">
+      <stop stop-color="#e4ce93"/>
+      <stop offset=".45" stop-color="#f7e6bf"/>
+      <stop offset="1" stop-color="#e6c990"/>
+    </linearGradient>
+    <linearGradient id="far" x2=".17" y2=".98">
+      <stop stop-color="#9baea2"/><stop offset=".65" stop-color="#f2e6c5"/>
+    </linearGradient>
+    <linearGradient id="slope" x2="1" y2=".12">
+      <stop stop-color="#879979"/><stop offset=".38" stop-color="#cbc997"/>
+      <stop offset=".7" stop-color="#e1d6a8"/><stop offset="1" stop-color="#a2a470"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#91aba1"/><stop offset="1" stop-color="#64877c"/>
+    </linearGradient>
+    <filter id="cut" x="-15%" y="-50%" width="130%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="-3" stdDeviation="3" flood-color="#564522" flood-opacity=".29"/>
+    </filter>
+  </defs>
+  <rect width="520" height="400" fill="url(#warm)"/>
+  <g fill="none" stroke="#fff3cd" stroke-width="2" stroke-linejoin="round">
+    <path fill="#f5e4bf" filter="url(#cut)" d="M-12 28L39 38 83 22 134 30 191 14 280 36 336 19 412 37 468 28 532 8V415H-12Z"/>
+    <path fill="#e1d5a5" filter="url(#cut)" d="M-12 132L48 160 117 156 162 173 222 166 284 180 349 161 388 167 448 144 489 147 532 129V415H-12Z"/>
+    <path fill="#f2e1b8" filter="url(#cut)" d="M-12 166L61 181 110 202 179 189 253 205 289 191 368 204 435 171 474 179 532 152V415H-12Z"/>
+    <path fill="url(#far)" filter="url(#cut)" d="M-12 300L47 268 104 280 144 311 211 292 290 322 330 306 359 311 419 278 450 286 532 245V419H-12Z"/>
+    <path fill="url(#slope)" filter="url(#cut)" d="M-12 292L72 321 95 318 162 345 228 330 284 340 344 328 385 344 419 326 471 310 532 269V418H-12Z"/>
+    <path fill="url(#water)" filter="url(#cut)" d="M-12 318L54 340 86 339 169 365 217 351 296 370 345 362 404 373 475 333 532 313V418H-12Z"/>
+    <path fill="#98a16b" filter="url(#cut)" d="M-12 347Q58 346 157 390L209 380 320 404 405 376 430 378 532 341V418H-12Z"/>
+    <path fill="#516e52" filter="url(#cut)" d="M-12 367Q31 364 130 411H-12ZM360 411Q426 403 532 366V411Z"/>
+  </g>
+</svg>

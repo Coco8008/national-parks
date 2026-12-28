@@ -1,0 +1,15 @@
+#field-album{padding:0;width:min(940px,96vw);max-height:86svh;background:#f7edd8;color:#244232;overscroll-behavior:contain}
+.field-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;position:sticky;top:0;background:#f7edd8;z-index:1;border-bottom:1px solid #d2c6a8}
+.field-head h2{font-size:clamp(22px,2.4vw,32px)}
+.field-grid{padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.field-grid figure{margin:0;padding:5px;background:#fff;box-shadow:0 2px 6px #58482929}
+.field-grid figure img{display:block;width:100%;height:auto}
+
+#field-album{box-sizing:border-box;max-width:96vw;overflow:auto;border:1px solid #cdbd92;border-radius:8px}
+#field-album::backdrop{background:#182d22ce}
+#field-album .field-head{padding:8px 16px}
+#field-album h2{margin:0;font-size:clamp(18px,2.3vw,27px)}
+#field-album .field-head button{position:static;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;background:transparent;color:#244232;font:26px/1 system-ui}
+#field-album .field-grid img{aspect-ratio:3/2;object-fit:contain}
+.hall[data-park=hainan] #field-open span{opacity:1;min-width:72%;text-align:center;color:#2b3826;background:#f0e1c1}
+@media(max-width:590px){.field-grid{grid-template-columns:1fr;padding:12px;gap:12px}}

@@ -1,0 +1,159 @@
+/* 入口与对局共用安全区，旋转屏幕只触发布局调整。 */
+.round-title{display:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:1000px),(max-height:562px),(orientation:portrait) and (pointer:coarse){
+  .hall.game-page{
+    --top:env(safe-area-inset-top,0px);
+    --bottom:env(safe-area-inset-bottom,0px);
+    --side:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+    box-sizing:border-box;width:100%;min-height:100dvh;aspect-ratio:auto;
+    padding:calc(var(--top) + 10px) max(3vw,var(--side)) calc(var(--bottom) + 12px);
+    display:flex;flex-direction:column;gap:11px;background-size:310px;
+  }
+  .game-page header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .game-page :is(header,#welcome) :is(.hall-brand,nav){
+    position:static;width:auto;height:auto;gap:6px;flex-shrink:0;
+  }
+  .game-page .hall-brand,.game-page nav>*{
+    border-radius:24px;font-size:clamp(12px,1.62vw,16px);min-height:40px;padding:0 1.3vw;
+    background-size:240px;
+  }
+  .game-page .hall-brand{font-size:clamp(10px,1.45vw,15px)}
+  #welcome:not([hidden]){flex:1;display:flex;flex-direction:column;gap:11px}
+  .poster,.guide{position:relative;inset:auto}
+  .poster{flex:1;border-width:3px;border-radius:5px;min-height:216px;background-position:center 10%}
+  .copy{inset:0 auto 0 5%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+  .park{font-size:clamp(12px,1.55vw,16px)}
+  h1{font-size:clamp(30px,min(5vw,10dvh),50px);margin:1.5dvh 0}
+  .lead{font-size:clamp(12px,1.65vw,17px);line-height:1.45;margin:0 0 2dvh}
+  .game-page #start{font-size:16px;min-height:44px;padding:0 18px;border-radius:5px}
+  .guide{padding:6px 0;grid-template-columns:.85fr repeat(3,1.6fr)}
+  .guide h2{font-size:clamp(14px,2vw,20px);margin:0}
+  .guide div{gap:6px;padding-left:1vw}
+  .guide img{width:clamp(32px,5vw,48px);height:auto}
+  .guide b{font-size:clamp(13px,1.7vw,17px)}
+  .guide small{font-size:clamp(11px,1.38vw,14px);margin-top:2px}
+
+  /* 手机对局收起站点导航，返回后可再次访问。横屏给棋盘留足原有边长。 */
+  .game-page:has(#playing:not([hidden])){
+    height:100dvh;padding:var(--top) var(--side) var(--bottom);gap:0;
+  }
+  .game-page:has(#playing:not([hidden])) header{display:none}
+  #playing{
+    position:relative;inset:auto;width:min(94vw,940px,100%);height:100%;margin:auto;
+    border-radius:0;background-size:100% 100%;box-shadow:0 0 4px #473b2540;
+  }
+  .game-page #back{
+    left:1.1%;top:3px;height:38px;min-width:78px;padding:0 12px;
+    font-size:14px;border-radius:6px;
+  }
+  #back::before{content:"";position:absolute;inset:-3px 0}
+  #playing iframe{height:calc(100% - 44px)}
+  #playing.dialog-open .wildlife{background-size:100% 44px}
+  .tiger{width:clamp(50px,8%,73px);left:24%;top:12px}
+  .gibbon{top:0;left:max(106px,16%);width:30px}
+  .antelope{width:43px;top:2px;right:19%}
+  .butterfly{width:27px;bottom:auto;right:2%;top:8px}
+}
+
+@media (max-width:1000px) and (max-aspect-ratio:5/4),(max-width:480px),(orientation:portrait) and (pointer:coarse){
+  .game-page header{flex-direction:column;align-items:stretch;gap:8px}
+  .game-page .hall-brand{
+    white-space:normal;line-height:1.45;text-align:center;min-height:36px;
+    background:none;border:0;box-shadow:none;font-size:clamp(12px,3.43vw,16px);
+  }
+  .game-page nav>*{font-size:clamp(13px,3.45vw,16px);min-height:42px}
+  .poster{
+    flex:1 0 auto;min-height:clamp(336px,53dvh,610px);isolation:isolate;
+    background:#19392c;
+  }
+  .poster::before,.poster::after{content:"";position:absolute;inset:0;z-index:-1}
+  .poster::before{
+    background:url(assets/park1.jpg) 75% top/cover no-repeat;bottom:17%;
+    mask-image:linear-gradient(#000 71%,transparent 100%);
+    -webkit-mask-image:linear-gradient(#000 71%,transparent 100%);
+  }
+  .poster::after{
+    background:linear-gradient(55deg,#112f24f2 4%,#112f2499 33%,transparent 62%),
+      linear-gradient(180deg,transparent 48%,#1b3b2b4d 66%,#19392c 87%);
+  }
+  .copy{inset:auto 5% 5%;display:block}
+  .park{font-size:clamp(12px,3.5vw,18px);gap:9px}
+  .park:before{width:23px}
+  h1{font-size:clamp(38px,min(11.8vw,6.6dvh),72px);margin:10px 0 16px;text-shadow:0 2px 6px #10271980}
+  .lead{font-size:clamp(12px,3.32vw,18px);margin:0;line-height:1.7}
+  .game-page #start{position:absolute;bottom:0;right:0;padding:0 3vw;font-size:clamp(15px,4vw,20px);min-height:46px}
+  .guide{
+    grid-template-columns:repeat(3,1fr);row-gap:10px;align-items:start;
+    padding:10px 0 13px;text-align:center;
+  }
+  .guide h2{grid-column:1/-1;font-size:clamp(18px,4.8vw,24px);letter-spacing:.16em}
+  .guide div{flex-direction:column;gap:5px;padding:0 5px}
+  .guide div:first-of-type{border:0}
+  .guide img{width:clamp(44px,13vw,64px)}
+  .guide b{font-size:clamp(15px,4vw,18px)}
+  .guide small{font-size:clamp(12px,3.15vw,15px);line-height:1.45;text-wrap:balance}
+  .guide small span{display:block}
+  .round-title{
+    display:grid;place-items:center;height:44px;color:#213e2d;font-size:clamp(15px,4.2vw,22px);
+    letter-spacing:.05em;position:relative;text-shadow:0 1px 3px #fff3cf,0 0 7px #fff5d9;
+  }
+  #back span,.gibbon,.tiger{display:none}
+  .game-page #back{min-width:clamp(64px,19vw,86px);padding:0 7px}
+  .antelope{right:7%;width:40px}
+  .butterfly{right:18%;width:21px;top:6px}
+  #playing{
+    background:url(assets/bamboo-ridges.svg) center/cover no-repeat,#faedd5;
+  }
+}
+@media (max-width:360px){
+  .lead{font-size:11px}
+  .game-page #start{padding:0 8px}
+  .butterfly{display:none}
+}
+@media (min-width:481px) and (max-height:400px) and (min-aspect-ratio:5/4){
+  .hall.game-page{gap:6px;padding-block:calc(var(--top) + 4px) calc(var(--bottom) + 4px)}
+  #welcome:not([hidden]){gap:6px}
+  .poster{min-height:196px}
+  .lead{margin-bottom:5px}
+  .guide{padding:4px 0}
+  .game-page .hall-brand{font-size:1.38vw}
+  .game-page nav>*{padding:0 .95vw}
+  h1{margin:4px 0}
+}
+@media (max-width:600px) and (max-height:740px) and (max-aspect-ratio:5/4){
+  .hall.game-page{gap:7px;padding-block:calc(var(--top) + 4px) calc(var(--bottom) + 6px)}
+  .game-page header{gap:4px}
+  .game-page .hall-brand{min-height:28px}
+  #welcome:not([hidden]){gap:7px}
+  .poster{min-height:clamp(285px,51dvh,364px)}
+  .guide{padding:6px 0;row-gap:5px}
+  .guide img{width:38px}
+  .guide h2{font-size:16px}
+}
+@media (min-width:481px) and (max-height:345px){
+  .game-page .hall-brand{min-height:33px}
+  .game-page nav>*{min-height:35px}
+  .poster{min-height:175px}
+  .lead{line-height:1.28}
+  .guide img{width:32px}
+  .guide b{font-size:13px}
+  .guide small{font-size:11px}
+  .round-title{
+    display:grid;place-items:center;height:44px;position:relative;
+    font-size:18px;letter-spacing:.06em;text-shadow:0 1px 4px #fff3cf;
+  }
+}
+@media (min-width:481px) and (max-width:640px) and (min-aspect-ratio:5/4){
+  .hall.game-page{gap:5px}
+  .game-page .hall-brand{font-size:10px;white-space:normal;line-height:1.2;text-align:center}
+  .game-page header .hall-brand{flex:1;min-width:0}
+  .game-page nav>*{font-size:12px}
+  .game-page #back{min-width:68px}
+  #back span{display:none}
+  .gibbon{left:16%}
+  .guide{grid-template-columns:repeat(3,1fr)}
+  .guide h2{display:none}
+  .guide div:first-of-type{border:0}
+  .guide div{gap:4px;padding-left:4px}
+}

@@ -1,0 +1,79 @@
+/* 从同一张三联画取景。左侧留给实时数据与当前规则。 */
+#play {--banners:url(assets/paper-banners.png)}
+#play .cover {background:linear-gradient(90deg,#103d32 41%,transparent 48%),var(--banners) center 2.5%/102% 345% no-repeat;border:2px solid #d4af61}
+#play .cover h2 {font-size:2.25vw;letter-spacing:0}
+#play .cover::before,#play .log-head::before,#play .guide-head::before,
+#play .log-head::after,#play .guide-head::after {content:none}
+#play .log-head,#play .guide-head {
+  --shade:linear-gradient(90deg,#103d32 39%,#103d32f7 47%,transparent 57%);
+  background:var(--shade),var(--banners) center 41.9%/103% 451% no-repeat;
+  box-shadow:inset 0 0 0 1px #e7bd62;
+  padding-left:4%;color:#fff1cf;
+}
+#play .guide-head {
+  --shade:linear-gradient(90deg,#103d32 51%,#103d32fa 56%,transparent 63%);
+  background:var(--shade),var(--banners) 24% 95.7%/115% 365% no-repeat;
+}
+#play .guide-head h3:after {display:none}
+#play .guide-head p {font-size:1.06vw;line-height:1.45}
+#play .log-head .flag-count {background:none}
+#grid {touch-action:none;user-select:none;-webkit-touch-callout:none}
+#scanBtn {container-type:inline-size;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;line-height:1.05}
+#scanBtn small {display:block;font:600 min(9.5cqw,1.05vw,2.45dvh)/1.1 "Songti SC","STSong",serif;letter-spacing:0}
+#settlement {--size:min(53vw,54dvh);--plants:url(assets/paper-plants.png)}
+#settlement .instrument {top:51%}
+#settlement .grove-art,#settlement .blossom {
+  background:var(--plants) left center/200% 100% no-repeat;
+  inset:-12% auto auto -38%;width:68%;height:80%;transform-origin:85% 92%;
+  animation:paper-open 1.05s .26s both;filter:drop-shadow(0 3px 3px #15200e60)
+}
+#settlement .blossom {background-position:right center;inset:-9% -29% auto auto;width:45%;height:49%;transform-origin:60% 30%;animation-delay:.53s}
+#settlement .score-panda {
+  background:#d69d3f;
+  border-radius:50%;width:44%;right:-24%;bottom:-7%;
+  animation:paper-open .76s 1s both;
+}
+#settlement .footprints {left:-20%;bottom:-1%;width:32%;height:15%;transform:none}
+#settlement .footprints svg {width:40%;left:0;bottom:22%;transform:rotate(-20deg);animation:arrive .36s .72s both}
+#settlement .footprints svg+svg {left:56%;bottom:0;transform:rotate(14deg);animation-delay:1.05s}
+#settlement .readout {animation:arrive .4s .25s both;color:#14392d;line-height:1.12}
+#settlement .readout>span,#settlement .readout small {font-size:calc(var(--size)*.055);letter-spacing:0;color:inherit;font-weight:bold}
+#settlement #totalScore {height:auto;font:700 calc(var(--size)*.16)/1.1 Georgia,serif}
+#scoreDial text {font-size:16px;fill:#153b2e}
+@keyframes paper-open {from {opacity:0;transform:scale(.32) rotate(-14deg)}to {opacity:1;transform:none}}
+@media(max-width:940px) {
+  #play .cover h2 {font-size:2.25vw}
+  #play .guide-head p {font-size:clamp(10px,1.25vw,13px);line-height:1.28}
+  #play .guide-head {background-size:100% 100%,93% 365%;background-position:center, 133% 95.7%;background-color:#103d32;--shade:linear-gradient(90deg,#103d32 57%,transparent 67%)}
+  #play .log-head {grid-template-columns:auto 1fr;gap:1px 3px}
+  #play .log-head p,#play .log-head .flag-count {font-size:clamp(10px,1.33vw,13px)}
+  #play .log-head .flag-count {font-size:0;width:auto;padding:0}
+  #play .log-head .flag-count b {font-size:12px}
+  #scanBtn small {font-size:min(9.7cqw,12px,3.2dvh)}
+  #settlement {--size:min(53vw,51dvh)}
+}
+@media(max-width:940px) and (max-aspect-ratio:13/10) {
+  #play .log-head,#play .guide-head {
+    display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:2vw;
+    background-size:100% 100%,55% 451%;background-position:center,right 41.9%;background-color:#103d32;
+    --shade:linear-gradient(90deg,#103d32 72%,transparent 81%)
+  }
+  #play .guide-head {background-size:100% 100%,54% 365%;background-position:center,103% 95.7%}
+  #play .guide-head p {font-size:clamp(10px,2.85vw,14px)}
+  #play .log-head p {font-size:clamp(12px,3.45vw,16px)}
+  #play .log-head .flag-count b {font-size:14px}
+}
+@media(max-width:670px) and (min-aspect-ratio:13/10){
+  #play .guide-head {--shade:linear-gradient(90deg,#103d32 63%,transparent 75%);background-size:100% 100%,82% 365%;background-position:center,111%}
+  #play .log-head {background-size:100% 100%,128% 451%;background-position:center,68% 41.9%}
+}
+@media(prefers-reduced-motion:reduce){#settlement *{animation:none!important}}
+
+#settlement .score-panda .medallion {
+  border:calc(var(--size)*.011) solid #f2c66e;
+  box-shadow:0 0 0 1px #865421,inset 0 0 0 2px #163d32;
+  animation:bite 1.65s steps(1,end) 1s infinite both;
+}
+@media(prefers-reduced-motion:reduce){
+  #settlement .score-panda .medallion{background-position:100% 100%}
+}

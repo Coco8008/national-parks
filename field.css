@@ -1,0 +1,18 @@
+.work{touch-action:manipulation}
+.flower-source,.flower-destination{
+  pointer-events:none;position:absolute;view-transition-name:dove-flower;
+  mask-image:radial-gradient(ellipse,#000 42%,transparent 72%);
+}
+.flower-source{
+  left:24%;top:43%;width:10%;height:33%;
+  background:url(assets/hall-cases.png) 26.667% 64.179% / 1000% 303.03%;
+}
+.flower-destination{
+  left:13%;top:18%;width:24%;height:63%;
+  background:url(assets/book/dove-paper.png) 17.105% 48.649% / 416.667% 158.73%;
+}
+::view-transition-group(dove-flower){animation-duration:700ms;animation-timing-function:cubic-bezier(.21,.7,.25,1)}
+::view-transition-old(dove-flower),::view-transition-new(dove-flower){height:100%;width:100%;animation-duration:700ms}
+#field-open{display:inline-grid;justify-items:center;align-self:center;gap:2px;margin-left:auto;margin-right:8px;
+  padding:4px 5px;background:#fff7e5;border:1px solid #cbbda1;transform:rotate(-4deg);box-shadow:1px 2px 4px #564a303d;font-weight:bold;font-size:13px}
+#field-open img{width:55px;height:28px;object-fit:cover;object-position:center 30%}

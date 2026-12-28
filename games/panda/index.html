@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><script src="../../game-panel.js?v=stamps1" data-park="panda"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>熊猫家园排雷行动 · 国家公园快闪</title>
+<link rel="stylesheet" href="park-hall.css"><link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="mobile-hall.css">
+<script defer src="games.js?v=guide1"></script><style>.game-page header{justify-content:center}.game-page header .hall-brand{left:50%;transform:translateX(-50%)}@media(max-width:1000px),(max-height:562px),(orientation:portrait) and (pointer:coarse){.game-page header .hall-brand{transform:none}}</style><link rel="stylesheet" href="cover.css?v=guide1"><script defer src="panda-motion.js?v=softblink10"></script><link rel="stylesheet" href="../exhibit-cover.css">
+<script defer src="../exhibit-cover.js"></script>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="cub-edge" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius=".036" result="edge"/>
+      <feGaussianBlur in="edge" stdDeviation=".006" result="smooth"/>
+      <feFlood flood-color="#315c3c"/>
+      <feComposite in2="smooth" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <symbol id="stamp-bamboo" viewBox="0 0 65 70">
+      <use href="#stamp-base" color="#c0d295"/>
+      <image href="assets/stamp0.png" width="65" height="70" clip-path="url(#shoot)"/>
+    </symbol>
+    <symbol id="stamp-dove" viewBox="0 0 65 70">
+      <use href="#stamp-base" color="#dfc8d9"/>
+      <image href="assets/stamp1.png" width="65" height="70" clip-path="url(#flower)"/>
+    </symbol>
+    <!-- 三种道具的纸层、色板和插图同时用于票面与放大动画。 -->
+    <linearGradient id="brass" x2=".38" y2="1">
+      <stop stop-color="#ffe29a"/><stop offset=".38" stop-color="#c48437"/>
+      <stop offset=".68" stop-color="#ffe19a"/><stop offset="1" stop-color="#995621"/>
+    </linearGradient>
+    <pattern id="fibres" patternUnits="userSpaceOnUse" width="48" height="48">
+      <image href="assets/book/paper.jpg" width="48" height="48" preserveAspectRatio="xMidYMid slice"/>
+    </pattern>
+    <g id="compass-art">
+      <circle cy="1" r="24" fill="#623c1f"/>
+      <circle r="23.5" fill="url(#brass)" stroke="#83512b"/>
+      <circle r="20.7" fill="#244538" stroke="#fff2b1" stroke-width=".8"/>
+      <circle r="19.2" fill="none" stroke="#fdd987" stroke-dasharray="1 2.01" stroke-width="1.5"/>
+      <circle r="17.3" fill="#fff0bd" stroke="#dfa653"/>
+      <path fill="#a6ae83" d="M0-17 3-6 11-11 6-3 17 0 6 3 11 11 3 6 0 17-3 6-11 11-6 3-17 0-6-3-11-11-3-6Z"/>
+      <circle r="9" fill="#f6dc99" stroke="#a98149" stroke-width=".65"/>
+      <g transform="rotate(33)">
+        <path d="M-5 1 1-18 7 1 1 20Z" fill="#653817" opacity=".45"/>
+        <path d="M-6 0 0-19 6 0Z" fill="#ee5929"/>
+        <path d="M0-19 6 0H0Z" fill="#a82e1b"/>
+        <path d="M-6 0 0 19 6 0Z" fill="#225749"/>
+        <path d="M0 19 6 0H0Z" fill="#102f2a"/>
+      </g>
+      <circle r="3.1" fill="url(#brass)" stroke="#603718"/>
+      <circle r="23" fill="url(#fibres)" style="mix-blend-mode:multiply" opacity=".67"/>
+    </g>
+    <symbol id="stamp-compass" viewBox="0 0 65 70">
+      <use href="#stamp-base" color="#9cc8bd"/>
+      <circle cx="30" cy="36" r="22" fill="#526653"/>
+<circle cx="30" cy="35" r="20" fill="#d6af64"/>
+<circle cx="30" cy="35" r="17" fill="#fff0cb"/>
+<path fill="#a6ab83" d="M30 19l3 13 13 3-13 3-3 13-3-13-13-3 13-3Z"/>
+<path fill="#af5132" d="M42 21l-8 18-8-8Z"/><path fill="#dd8350" d="M42 21L30 35l-4-4Z"/>
+<path fill="#2b5244" d="M18 49l8-18 8 8Z"/><path fill="#708158" d="M18 49l12-14-4-4Z"/>
+<circle cx="30" cy="35" r="2.7" fill="#efd494"/>
+    </symbol>
+    <!-- 沿入口邮票的插画轮廓取景，保留原稿，不把原来的白底带入游戏。 -->
+    <clipPath id="shoot"><path d="M13 62V38L19 41 27 18 30 20 37 7 39 24 41 34 46 62Z"/></clipPath>
+    <clipPath id="flower"><path d="M3 29Q12 11 25 15L30 6 32 15Q48 9 56 35L49 30 51 54 40 35 38 44 28 65 20 49 19 31 5 57Q4 35 20 23Z"/></clipPath>
+    <!-- 纸票齿孔 -->
+    <mask id="perforation" maskUnits="userSpaceOnUse" x="0" y="0" width="65" height="70">
+      <rect x="1" y="2" width="58" height="67" fill="white" stroke="black"
+            stroke-width="3.5" stroke-linecap="round" stroke-dasharray=".1 5.85"/>
+    </mask>
+    <linearGradient id="paper-wash" x2=".6" y2="1">
+      <stop stop-color="#fffdf3" stop-opacity=".48"/>
+      <stop offset=".55" stop-color="#fffdf3" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#6a5528" stop-opacity=".12"/>
+    </linearGradient>
+    <g id="stamp-base">
+      <rect mask="url(#perforation)" transform="translate(2 1)" width="60" height="70" fill="#553816" opacity=".3"/>
+      <g mask="url(#perforation)">
+        <rect width="60" height="70" fill="currentColor"/>
+        <image href="assets/book/paper.jpg" width="60" height="70" preserveAspectRatio="xMidYMid slice" style="mix-blend-mode:multiply" opacity=".7"/>
+        <rect width="60" height="70" fill="url(#paper-wash)"/>
+        <image href="assets/contours.svg" width="60" height="70" preserveAspectRatio="none"/>
+        <rect x="4" y="5" width="52" height="61" fill="none" stroke="#fff5d8" stroke-width="1.4"/>
+      </g>
+    </g>
+    <!-- 五趾沿浅弧排列。邮票、放大镜、落印和结算共用这个轮廓。 -->
+    <g id="panda-toe" fill="#9b4229">
+      <path d="M-1.6-6.8Q-1.3-10 0-10.5Q1.3-10 1.6-6.8Q0-7.5-1.6-6.8"/>
+      <ellipse rx="4.25" ry="5.55"/>
+      <path fill="#c86b40" d="M-4.25 0C-4.25-4.6-.7-7.2 2.2-4.7Q-1.5-3.8-4.1 1.5Z"/>
+    </g>
+    <g id="paw-art" transform="rotate(-6 30 35)">
+      <use href="#panda-toe" transform="translate(9.8 32) rotate(-29) scale(.86)"/>
+      <use href="#panda-toe" transform="translate(19.1 24.7) rotate(-14)"/>
+      <use href="#panda-toe" transform="translate(30 22) scale(1.04)"/>
+      <use href="#panda-toe" transform="translate(40.9 24.7) rotate(14)"/>
+      <use href="#panda-toe" transform="translate(50.2 32) rotate(29) scale(.86)"/>
+      <path fill="#9b4229" d="M30 32C35 32 38 35.6 44 38.2C54 42.5 51 55 42.6 54C38 53.5 35 50.3 30 50.3S22 53.5 17.4 54C9 55 6 42.5 16 38.2C22 35.6 25 32 30 32Z"/>
+      <path fill="#c86b40" d="M10 47Q9.8 41 16 38.2C22 35.6 25 32 30 32Q34 32 38 35.1C27 34 19 43 10 47Z"/>
+    </g>
+    <symbol id="stamp-paw" viewBox="0 0 65 70">
+      <use href="#stamp-base" color="#f1b695"/>
+      <use href="#paw-art" transform="translate(4.2 6.6) scale(.86)"/>
+    </symbol>
+    <linearGradient id="silk">
+      <stop stop-color="#9f4117"/><stop offset=".12" stop-color="#eb8a1f"/>
+      <stop offset=".42" stop-color="#ffc84e"/><stop offset=".44" stop-color="#dd7820"/>
+      <stop offset=".64" stop-color="#b14a16"/><stop offset=".66" stop-color="#f19423"/>
+      <stop offset="1" stop-color="#db691b"/>
+    </linearGradient>
+    <g id="flag-pole">
+      <path d="M34 19V72" stroke="#51381e" stroke-width="4.6"/>
+      <path d="M33 19V71" stroke="#e0ac5a" stroke-width="1.5"/>
+      <circle cx="34" cy="18" r="3.6" fill="url(#brass)" stroke="#794728"/>
+    </g>
+    <g id="flag-leaf">
+      <path fill="#814619" d="M41 43Q40 26 66 26Q63 45 47 43L59 30Z"/>
+      <path fill="#fff9d9" d="M41 42Q40 25 66 25Q63 43 47 41L59 30Z"/>
+      <path fill="#ffe196" d="M47 41 66 25Q64 42 47 41"/>
+    </g>
+    <symbol id="stamp-restore" viewBox="0 0 65 70">
+      <use href="#stamp-base" color="#f4d28b"/>
+      <path fill="#735032" d="M15 12h4v45h-4z"/><path fill="#dfaf5d" d="M15 12h2v45h-2z"/>
+<path fill="#b55732" d="M19 15L35 18 50 14 45 25 50 34 35 38 19 35Z"/>
+<path fill="#df8541" d="M19 15L35 18V38L19 35Z"/><path fill="#f6b457" d="M19 15L35 18 19 32Z"/>
+<path fill="#607535" d="M9 57L20 51 29 53 26 44 36 50 47 43 40 54 51 58H9Z"/><path fill="#9ca444" d="M36 50L47 43 33 57Z"/>
+    </symbol>
+    <g id="s" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></g>
+
+    </defs></svg><main class="hall game-page">
+<header><a class="hall-brand" href="./">手提箱快闪行动展览系列｜国家公园科普宣传推介活动</a>
+</header>
+<section id="welcome" aria-labelledby="game-name">
+<div class="poster"><img class="sample" src="assets/paper-board.png" alt="" aria-hidden="true">
+<div class="copy"><p class="park">大熊猫国家公园</p>
+<h1 id="game-name">熊猫家园<br>排雷行动</h1>
+<p class="lead">数字代表周围八格中的爪印数。<br>翻完安全格，标出所有爪印！</p>
+<div class="launch"><button id="start" type="button">开始游戏</button>
+</div>
+</div></div>
+<section class="manual" aria-labelledby="guide-title">
+<div class="book-title"><h2 id="guide-title"><button id="openGuide" type="button" aria-haspopup="dialog" aria-controls="pandaGuide">玩法手记</button></h2><p>轻触翻格 · 长按标记</p></div>
+<div class="note"><svg class="seal" viewBox="0 0 65 70" aria-hidden="true"><use href="#stamp-bamboo"/></svg><p><b>竹林</b><small>自动展开<span>安全格</span></small></p></div>
+<div class="note"><svg class="seal" viewBox="0 0 65 70" aria-hidden="true"><use href="#stamp-dove"/></svg><p><b>珙桐</b><small>发现加4分<span>保育加1分</span></small></p></div>
+<div class="note"><svg class="seal" viewBox="0 0 65 70" aria-hidden="true"><use href="#stamp-compass"/></svg><p><b>罗盘</b><small>获得一次<span>科考扫描</span></small></p></div>
+<div class="note"><svg class="seal" viewBox="0 0 65 70" aria-hidden="true"><use href="#stamp-paw"/></svg><p><b>爪印</b><small>触碰爪印<span>立即结算</span></small></p></div>
+<div class="note"><svg class="seal" viewBox="0 0 65 70" aria-hidden="true"><use href="#stamp-restore"/></svg><p><b>修复标记</b><small>长按插旗<span>再长按撤旗</span></small></p></div></section>
+</section><section id="playing" hidden aria-label="熊猫家园排雷行动">
+  <button type="button" id="back">‹ 返回<span>小游戏</span></button>
+  <strong class="round-title">熊猫家园排雷行动</strong>
+  <iframe title="熊猫家园排雷棋盘"></iframe>
+
+</section>
+</main>
+<dialog id="pandaGuide" aria-labelledby="guideHeading">
+  <div>大熊猫国家公园 · 家园巡护</div>
+  <h2 id="guideHeading">玩法手记</h2>
+  <p>翻开所有安全格，给熊猫爪印插旗，完成巡护任务。</p>
+  <p><b>轻触翻格</b>　数字表示周围上下左右以及斜角的八格中的爪印总数。翻到爪印即任务失败，本局结束。</p>
+  <p><b>长按标记</b>　长按未翻开的格子插旗，再长按一次撤旗。</p>
+  <p><b>科考扫描</b>　找到罗盘后，点击「科考扫描」可自动探索所选格并标记是否有爪印。</p>
+  <form method="dialog"><button value="play">开始游戏</button><button value="back">返回封面</button></form>
+</dialog></body></html>
+

@@ -1,0 +1,143 @@
+/* 嵌入时由外层承载整幅山景，棋盘与两栏沿同一条上下边线排版。 */
+html.embedded-game body,#play{background:transparent}
+html:not(.embedded-game) body{
+  background:#faedd5 url(assets/bamboo-ridges.svg) center/100% 100% no-repeat;
+}
+#play{
+  --forest:url(assets/park1.jpg);
+  --page:linear-gradient(140deg,#fff5dc9a,#fff6dd61 65%,#eddfb969),var(--paper) center/22vw;
+  --valley:url(assets/paper-valley.svg);
+}
+.journal,.guide{height:100%}
+.cover{
+  height:26%;position:relative;isolation:isolate;
+  background:var(--art) top right/100% 202% no-repeat;
+  box-shadow:0 .16vw .34vw #382c1b66,0 0 0 .07vw #ab8b57;
+}
+.cover::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#102e23bd,#102e2340 56%,transparent),var(--forest) left 46%/116% auto;
+  mask-image:linear-gradient(108deg,black 35%,transparent 69%);
+}
+.cover h2{font-size:2.32vw;letter-spacing:.075em}
+.stats{
+  border-color:#9b8659;isolation:isolate;
+  background:var(--page);
+  box-shadow:inset 0 0 0 .18vw #fff5d7,0 .15vw .36vw #3b372a38;
+}
+.stats::before,.legend::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  background:var(--valley) center/100% 100% no-repeat;
+  mix-blend-mode:multiply;
+}
+.stats::before,.stats > .stat:first-of-type::before{inset:31% .12vw .12vw}
+.stats::before{
+  mask-image:linear-gradient(#0009,#0004 21%,#0005 35%,#0009 49%,#0004 63%,#0005 76%,#000c 100%);
+}
+/* 锚定两行数据的交点，不占用网格空间。取图集下排左侧的熊猫。 */
+.stats::after{
+  content:"";position:absolute;grid-area:2/1/4/3;inset:0;margin:auto;
+  width:4.9vw;aspect-ratio:466/433;pointer-events:none;
+  background:url(assets/patrol-wildlife.png) calc(14 / 1070 * 100%) calc(575 / 591 * 100%) / calc(1536 / 466 * 100%) auto no-repeat;
+  filter:url(#cub-edge) drop-shadow(0 .13vw .12vw #382b1655);
+}
+.stat,.legend div{color:#193e30;text-shadow:0 .05vw .08vw #fff7da}
+.log-head{
+  background:linear-gradient(90deg,#254a37,#3d6046ed 32%,#e7d29a44 61%,#ffde950d),
+    var(--forest) left 28%/174% auto;
+  isolation:isolate;
+}
+.log-head::before{
+  background:radial-gradient(ellipse at 76% 72%,#fff2cf 7%,#ffedcacc 20%,transparent 46%);
+  opacity:1;mix-blend-mode:normal;z-index:-1;
+}
+.log-head:after{width:52%;right:.05vw}
+.log-head h3{font-size:1.84vw}
+.log-head p{line-height:1.2;margin-top:.2vw}
+.log-head .flag-count{display:flex;align-items:center;gap:.28vw;font-size:1.11vw}
+.flag-count .icon{width:1.55vw;height:1.67vw}
+.flag-count b{font-size:1.24vw}
+.stat{padding-inline:.32vw 0;column-gap:.34vw}
+.stat:nth-child(odd){padding-left:.56vw}
+.stat b{font-size:2vw}
+#timeStat b{display:flex;align-items:baseline;white-space:nowrap;font-size:1.85vw}
+#timeStat small{font-size:1vw;letter-spacing:-.03em;word-spacing:-.22em}
+/* 三个操作键共用压纹纸、铜金边和四角铆点。 */
+#rulesBtn,#restartBtn,#scanBtn{
+  --face:#1b3c2c;
+  position:relative;color:#fff3d2;border:1px solid #816831;
+  background-color:var(--face);
+  background-image:linear-gradient(163deg,#fff0b62b,transparent 48%,#172c1f36),var(--contours),var(--paper);
+  background-size:100% 100%,100% 100%,12vw auto;
+  background-blend-mode:normal,screen,soft-light;
+  box-shadow:0 .14vw .23vw #39261154,inset 0 0 0 .1vw #ead196bc,inset 0 0 .6vw #18291555;
+  text-shadow:0 .08vw .12vw #172c21;
+}
+:is(#rulesBtn,#restartBtn,#scanBtn)::after{
+  content:"";position:absolute;inset:.29vw;pointer-events:none;
+  border:1px solid #eed49c99;border-radius:.16vw;
+  --stud:radial-gradient(circle,#f5dda5 32%,#886e35 42%,transparent 55%);
+  background:var(--stud) left top,var(--stud) right top,var(--stud) left bottom,var(--stud) right bottom;
+  background-size:.55vw .55vw;background-repeat:no-repeat;
+}
+#rulesBtn{padding:.7vw .84vw;font-size:1.23vw}
+#scanBtn{
+  --face:#a5b17a;color:#1d3928;text-shadow:0 .07vw .11vw #fff3ca;
+  background-blend-mode:normal,multiply,soft-light;
+}
+#scanBtn:disabled{color:#485339}
+#scanBtn:enabled{box-shadow:0 .14vw .23vw #39261154,inset 0 0 0 .22vw #426541}
+#scanBtn:enabled:hover{--face:#d2d694}
+#restartBtn:hover,#rulesBtn:hover{--face:#10291f}
+:is(#rulesBtn,#restartBtn,#scanBtn):enabled:active{transform:translateY(.08vw)}
+#grid{
+  background:#264233 var(--contours) center/65%;
+  box-shadow:0 0 0 .12vw #c7a063,0 0 0 .34vw #fff3d4,0 .4vw .85vw #392a18a3;
+}
+.cell:not(.rev,.flag){
+  background:linear-gradient(146deg,#afbe95ed,#849f78ee),var(--paper) center/8vw;
+}
+.cell:not(.rev,.flag):hover{background:#cadba9}
+.cell.rev:not([data-effect]){background:linear-gradient(#fff7e0ad,#f8edcf99),var(--paper) center/10vw}
+
+/* 手记顶部与封面同高，图例占满中段，操作说明与左栏按钮对齐。 */
+.guide{
+  background:var(--page);border:1px solid #c3ae80;
+  box-shadow:inset 0 0 0 .18vw #fff7e1,0 .21vw .36vw #3b372a36;
+  padding:0 1vw;position:relative;
+}
+.guide-head{
+  margin:0 -1vw;padding:0 0 0 1vw;
+  color:#fff9de;isolation:isolate;border-color:#657256;
+  background:linear-gradient(94deg,#52745a 0%,#577459fa 37%,#536e51e0 55%,#d9d39255 78%),
+    var(--forest) left 28%/175% auto;
+  box-shadow:inset 0 0 0 .16vw #fff0bf99;
+}
+.guide-head::before{
+  background:radial-gradient(ellipse 33% 66% at 85% 52%,#fff3ce 7%,#fce6b7ca 42%,transparent 86%);
+  mask-image:none;mix-blend-mode:normal;opacity:1;z-index:-1;
+}
+.guide-head:after{right:.25vw;bottom:0;height:93%}
+.guide-head p{font-size:1.17vw;line-height:1.6;text-shadow:0 .08vw .14vw #223e2e}
+.guide-head h3{font-size:2vw;color:#fff6d8;text-shadow:0 .08vw .12vw #254634}
+.guide-head h3:after{background:#f7d696}
+.legend{height:61%;position:relative;isolation:isolate;--paper-edge:-.45vw -.91vw}
+/* 左侧以 .stats 为定位基准，描边独立于纸纹遮罩，不占用数据格空间。 */
+.stats > .stat:first-of-type::before,.legend::after{
+  content:"";position:absolute;pointer-events:none;
+  border:max(1px,.18vw) solid #78936f;
+}
+.legend::after{inset:var(--paper-edge)}
+.legend::before{
+  inset:var(--paper-edge);transform:scaleX(-1);
+  /* 横向翻转后，山脊在邮票下方最深；文字行只保留浅纸纹。 */
+  mask-image:linear-gradient(90deg,#000b,#0003 16%,#0002 70%,#0009 86%,#000c),
+    linear-gradient(#0004,#0001 57%,transparent 93%,#0009);
+}
+.legend div{font-size:1.51vw;gap:.7vw;line-height:1.32}
+.legend div+div{border-top:1px dotted #aa905957}
+.legend .icon{width:4.13vw;height:4.55vw;filter:drop-shadow(0 .09vw .07vw #643b2033)}
+.legend small{font-size:1.23vw;color:#36422e;margin-top:.09vw}
+.controls{height:11%;padding:0}
+.controls p{font-size:1.18vw}
+.controls b{margin-right:.44vw}

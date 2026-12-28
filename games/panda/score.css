@@ -1,0 +1,109 @@
+.controls{display:flex;justify-content:space-between;align-items:center}
+.controls p{font-size:1.23vw}
+.controls b{margin-right:.55vw}
+#timeStat.urgent{color:#a23a1c}
+#timeStat.urgent .icon{color:inherit}
+#rulesBtn,.result-buttons button,#rulesClose{
+  cursor:pointer;border-radius:.35vw;font:700 1.38vw/1.35 "Songti SC","STSong","SimSun",serif;
+  color:#274635;background:#f8ebc8;border:1px solid #aa8a51;padding:.73vw 1.55vw;
+  box-shadow:0 .18vw .3vw #38241230;
+}
+#rulesBtn{font-size:1.17vw;padding:.66vw .55vw}
+#settlement,#rules{color:var(--ink);box-sizing:border-box;padding:0}
+#settlement{
+  --size:calc(var(--board)*.55);
+  --plants:url(assets/score-plants.png);
+  width:100vw;height:100dvh;max-width:none;max-height:none;
+  margin:0;border:0;background:transparent;overflow:hidden;
+}
+#settlement::backdrop,#rules::backdrop{
+  background:rgba(34,37,36,.69);backdrop-filter:grayscale(.45) blur(.13vw);
+}
+#settlement::backdrop{animation:shade .35s both}
+@keyframes shade{from{opacity:0}to{opacity:1}}
+.headline,.instrument,.result-buttons{
+  position:absolute;left:50%;transform:translate(-50%,-50%);text-align:center;
+}
+.headline{top:11%;color:#fff2cd;text-shadow:0 .14vw .4vw #111;z-index:3}
+.headline h3{font-size:2.48vw;letter-spacing:.15em;margin:0 0 .2vw;line-height:1.25}
+.headline h3::before,.headline h3::after{
+  content:"";display:inline-block;width:3.3vw;vertical-align:middle;
+  border-top:1px solid #e4c47c;margin:0 1.05vw;
+}
+.headline p{margin:0;font-size:1.38vw;letter-spacing:.04em}
+.instrument{top:50%;width:var(--size);height:var(--size);isolation:isolate}
+.case{
+  position:absolute;inset:0;border-radius:50%;background:#533417;
+  box-shadow:0 .48vw 0 #57381a,0 .85vw 1.7vw #130d08a3;
+  animation:arrive .42s both;
+}
+@keyframes arrive{from{opacity:0;transform:translateY(6%) scale(.85)}}
+#scoreDial{width:100%;height:100%;display:block}
+#scoreDial text{font:bold 17px Georgia,serif;fill:#324a34;stroke:none;dominant-baseline:central;text-anchor:middle}
+.needle{transform:rotate(var(--angle));animation:point-score 1.7s .25s cubic-bezier(.36,.04,.13,1) both;filter:drop-shadow(1px 2px 1px #603c2480)}
+.rose{animation:spin-rose 1.7s .25s ease-out both}
+@keyframes spin-rose{from{transform:rotate(-360deg)}to{transform:rotate(0deg)}}
+@keyframes point-score{from{transform:rotate(-135deg)}to{transform:rotate(var(--angle))}}
+.readout{
+  position:absolute;inset:30%;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;animation:print-score .35s 1.95s both;
+}
+.readout>span{font-size:calc(var(--size)*.052);letter-spacing:.1em;font-weight:bold}
+.readout small{color:#765429;font-size:calc(var(--size)*.042)}
+#totalScore{display:flex;justify-content:center;width:84%;height:48%}
+#totalScore span{height:100%;width:45%;min-width:0}
+#totalScore .ink-number{width:100%;height:100%;color:#234335}
+@keyframes print-score{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:scale(1)}}
+.score-panda{
+  position:absolute;right:-30%;bottom:-15%;width:50%;aspect-ratio:1;
+  filter:drop-shadow(0 .35vw .5vw #121b15aa);
+  animation:arrive .35s 2.3s both;
+}
+.score-panda.fx-bamboo .medallion{animation-delay:2.3s;animation-fill-mode:both}
+.grove-art{position:absolute;inset:0;z-index:-1}
+.grove-art i,.blossom{
+  position:absolute;background:var(--plants) no-repeat left center/200% 100%;
+  filter:drop-shadow(0 .24vw .32vw #22251d70);
+}
+/* 咬合在 2.3 + 1.1 × 55% 秒，第一株竹子同时破土。 */
+.grove-art i{
+  width:66%;height:98%;left:-35%;bottom:29%;
+  transform-origin:72% 100%;transform:rotate(-8deg);
+  animation:sprout .8s 2.905s cubic-bezier(.18,.75,.29,1.07) both;
+}
+.grove-art i:nth-child(2){left:-23%;height:119%;bottom:20%;transform:rotate(-10deg);animation-delay:3.03s}
+.grove-art i:nth-child(3){left:-33%;bottom:28%;width:54%;height:71%;transform:rotate(-24deg);animation-delay:3.16s}
+@keyframes sprout{from{opacity:0;transform:scale(.28,.01)}25%{opacity:1}}
+.blossom{
+  width:38%;height:50.6%;top:-15%;right:-21%;background-position:right center;
+  transform-origin:78% 15%;transform:rotate(8deg);animation:arrive .75s 3.12s both;
+}
+.footprints{position:absolute;left:-46%;bottom:-8%;width:46%;height:30%;transform:rotate(-34deg)}
+.footprints svg{
+  position:absolute;width:28%;bottom:0;left:0;transform:rotate(64deg);
+  animation:print-score .24s 3.2s both;filter:brightness(1.7) saturate(.8) drop-shadow(0 1px 1px #382918);
+}
+.footprints svg:nth-child(2){bottom:42%;left:28%;animation-delay:3.32s}
+.footprints svg:nth-child(3){left:60%;animation-delay:3.44s}
+.result-buttons{top:91%;display:flex;gap:1.15vw}
+.result-buttons button{font-size:1.5vw;padding:.76vw 2.25vw}
+#againBtn,#rulesClose{background:#2d513b;color:#fff3d5;border-color:#bfa667}
+#rulesBtn:hover,.result-buttons button:hover,#rulesClose:hover{filter:brightness(1.13)}
+#rules{
+  width:55vw;max-height:96dvh;padding:1.45vw 2.3vw;
+  background:#f6edd9 url(assets/book/paper.jpg) center/28vw;
+  border:.32vw double #977037;box-shadow:0 1vw 4vw #17271880;text-align:center;
+}
+#rules h3{margin:0;font-size:2vw;letter-spacing:.08em}
+#rules p{font-size:1.25vw;line-height:1.55;margin:.8vw auto}
+#breakdown{border-top:1px solid #bfa880;background:#fffaec69}
+#breakdown div{
+  display:grid;grid-template-columns:1fr 3.2fr .95fr;align-items:center;
+  padding:.65vw .72vw;border-bottom:1px solid #cbbb9d;font-size:1.32vw;
+}
+#breakdown span{text-align:left;color:#494a33;font-size:1.23vw}
+#breakdown strong{text-align:right;color:#85461c}
+#rulesClose{padding:.6vw 2vw}
+@media(prefers-reduced-motion:reduce){
+  #settlement *,#settlement::backdrop{animation:none!important}
+}
