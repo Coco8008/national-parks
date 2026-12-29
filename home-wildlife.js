@@ -87,8 +87,8 @@
    const face=layer(head,3),ears=layer(ear,1.1),far=layer('M287 126 Q320 102 327 131 L320 145Z');
    const rootFur=layer('M342 157L390 152L395 172L371 197L340 183Z',2);
    const whiskers=layer('M64 127 L141 144 L139 189 L117 236 L60 217Z M192 86H269L249 122L210 134Z',7);
-   const wing=layer('M89 99 L58 85 Q55 81 64 53 Q75 46 86 77Z M89 99 Q47 124 49 99 Q50 75 89 99Z',.45);
-   const insect=layer('M69 117L88 95Q98 93 96 102L87 106L74 119Z',.35);
+   const wing=layer('M90 98 Q48 118 44 97 Q43 85 63 82 Q51 78 61 50 Q68 37 83 63 Q90 75 90 98Z M90 98 Q102 79 126 76 Q128 86 96 101Z',.45);
+   const insect=layer('M68 119L90 90Q97 86 97 101L81 117L70 120Z',.35);
    // 蝴蝶后面是没有树枝的天空，取同高度相邻的天空作底。
    const sky=canvas(488,402);sky.drawImage(base,0,0);
    // 下颌运动时，防止远处残留一圈原图毛尖。
@@ -99,8 +99,8 @@
      }
    }
    sky.putImageData(chin,124,245);
-   const patch=canvas(488,402);patch.filter='blur(3px)';patch.fill(new Path2D('M41 82L59 41L82 44L96 69L127 65L132 94L90 123L67 126L40 114Z'));
-   patch.filter='none';patch.globalCompositeOperation='source-in';patch.drawImage(src.canvas,-86,11);
+   const patch=canvas(488,402);patch.filter='blur(3px)';patch.fill(new Path2D('M37 81L55 37L81 38L101 65L130 68L135 94L89 125L63 128L37 112Z'));
+   patch.filter='none';patch.globalCompositeOperation='source-in';patch.drawImage(src.canvas,134,0,18,132,32,0,108,132);
    sky.drawImage(patch.canvas,0,0);
    const tail=region(photo,out,1100,660,480,163);
    const tip=tail.layer('M47 95Q44 36 162 44L308 52L312 128L94 134Q47 133 47 95Z',3);
