@@ -1,6 +1,6 @@
 (() => {
-  const chiru = !!document.querySelector('#home .hall');
-  const park = chiru ? 'sanjiangyuan' : 'panda';
+  const park = document.querySelector('script[data-park]')?.dataset.park || (document.querySelector('#home .hall') ? 'sanjiangyuan' : 'panda');
+  const chiru = park === 'sanjiangyuan';
   const screen = document.querySelector(chiru ? '#home' : '#welcome');
   const embedded = window.parent !== window && new URLSearchParams(location.search).get('exhibit') === '1';
   const notify = parkCover => parent.postMessage({parkCover}, location.protocol === 'file:' || location.origin === 'null' ? '*' : location.origin);

@@ -37,7 +37,7 @@ dialog.park-game .game-list button {
 }
 .park-game [data-park=panda] {--cover:url(games/panda/assets/park1.jpg)}
 .park-game [data-park=sanjiangyuan] {--cover:url(games/chiru/cover.jpg)}
-.park-game [data-park=tiger] {--cover:url(assets/park2.jpg)}
+.park-game [data-park=tiger] {--cover:url(assets/park2-coat.webp?v=matte2b8daa)}
 .park-game [data-park=hainan] {--cover:url(assets/park3.jpg)}
 .park-game [data-park=wuyi] {--cover:url(assets/park4.jpg)}
 .park-game .game-list b {font-size:1.15em;line-height:1.2}
