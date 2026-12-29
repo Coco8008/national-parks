@@ -54,13 +54,11 @@ mineScene.querySelectorAll('.mine-stops button').forEach((stop, i) => {
 });
 moveCart(0);
 get('mine-back').onclick = () => book.close();
-get('mine-take').onclick = () => get('take').click();
 get('ore-open').onclick = () => get('ore-note').showModal();
 
 get('mine-camera').onclick = () => playResearchFilm(bookPages[4].video);
 get('map-back').onclick = () => book.close();
 get('map-film-open').onclick = () => playResearchFilm(bookPages[2].video);
-get('map-take').onclick = () => get('take').click();
 const photo = get('dove-photo');
 photo.ondblclick = () => playResearchFilm(bookPages[1].video);
 let lastTouch = 0;
@@ -125,4 +123,3 @@ new MutationObserver(() => {
 }).observe(patrolExhibit, {attributes:true, attributeFilter:['hidden']});
 get('patrol-back').onclick = () => book.close();
 get('patrol-observe').onclick = () => get('patrol-card').showModal();
-get('patrol-take').onclick = () => get('take').click();

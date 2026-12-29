@@ -82,7 +82,15 @@ function refresh(){
   get('take-label').textContent=collected.has(active)?'已收下贴纸':'收下贴纸';
   get('take').setAttribute('aria-label',get('take-label').textContent+'：'+stickerNames[active]);
 }
-get('take').onclick=()=>{collected.add(active);hintPageEdges();try{localStorage.setItem('pandaStickers',JSON.stringify([...collected]))}catch{}refresh()};
+function savePandaStamp(){
+  try{
+    const prior=JSON.parse(localStorage.getItem('pandaStickers')||'[]');
+    for(const n of prior)if(Number.isInteger(n)&&n>=0&&n<5)collected.add(n);
+  }catch{}
+  collected.add(active);
+  try{localStorage.setItem('pandaStickers',JSON.stringify([...collected]))}catch{}
+  refresh();
+}
 function notes(){get('status').textContent=collected.size===5?'大熊猫国家公园的五枚贴纸已集齐。':'已收集 '+collected.size+' / 5 枚大熊猫国家公园贴纸';get('list').replaceChildren();pandaWorks.forEach((w,i)=>{const li=document.createElement('li');const img=new Image();img.src='assets/stamp'+i+'.png';img.alt='';img.style.filter=collected.has(i)?'none':'grayscale(1)';li.append(img,document.createTextNode(w.title));get('list').append(li)});get('notes').showModal()}
 get('stamps').onclick=notes;get('dismiss').onclick=()=>get('notes').close();select(active);
 

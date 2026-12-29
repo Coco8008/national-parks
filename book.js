@@ -9,6 +9,7 @@ function hintPageEdges() {
 }
 function openExhibit() {
   if (!book.open) book.showModal();
+  savePandaStamp();
   prepareBook();
   book.scrollTop = 0;
 }
@@ -18,6 +19,7 @@ get('back').onclick = () => book.close();
 function turnPage(step) {
   if (!book.open) return;
   select((active + step + bookPages.length) % bookPages.length);
+  savePandaStamp();
   book.scrollTop = 0;
 }
 get('prev').onclick = () => turnPage(-1);
@@ -114,7 +116,6 @@ get('dove-spread').addEventListener('click', event => {
   }
   const action = event.target.closest('[data-dove]')?.dataset.dove;
   if (action === 'back') book.close();
-  if (action === 'take') get('take').click();
 });
 const diaryCaptions = {
   research: '实践调研 · 探访珙桐幽谷',

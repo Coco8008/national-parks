@@ -52,7 +52,6 @@ function showRainforestJournal(stage) {
   stage.querySelector('.make-note').onclick = () => {
     placeNote();
     try {localStorage.setItem(souvenirKey,JSON.stringify({shape,message}));} catch {}
-    document.querySelector('#collect').click();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
       result.animate([{opacity:.25,transform:'translateY(-6%)'},{opacity:1,transform:'translateY(0)'}],{duration:250});
   };

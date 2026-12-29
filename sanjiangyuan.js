@@ -369,27 +369,14 @@ function openWork(i) {
   const [name,,backX,backY]=works[i];
   work.setAttribute('aria-label',name+'作品预览');
   control(work,'返回展厅',backX,backY,i===4?21:16,13,()=>work.close());
-  const stamp=control(work,'收下贴纸',...stampPositions[i],()=>{
-    collected.add(i);
-    try{localStorage.setItem('sanjiangyuan-stamps',JSON.stringify([...collected]));}catch{}
-    drawStamps();
-    showSavedStamp();
-  });
+  const stamp=control(work,'已收下贴纸',...stampPositions[i],null);
+  stamp.disabled=true;
   stamp.classList.add(i===1?'folio-stamp':'paper-stamp');
   stamp.dataset.exhibit=String(i+1);
+  if(i>=2)stamp.classList.add('printed-stamp');
   const label=document.createElement('span');
-  if(i>=2){
-    stamp.classList.add('printed-stamp');
-    label.textContent='收下贴纸';
-    stamp.append(label);
-  }
-  function showSavedStamp(){
-    label.textContent='已收下贴纸';
-    if(!label.parentElement) stamp.append(label);
-    stamp.setAttribute('aria-label',label.textContent);
-    stamp.disabled=true;
-  }
-  if(collected.has(i)) showSavedStamp();
+  label.textContent='已收下贴纸';
+  stamp.append(label);
   if(i===3 || i===4) {
     const rect=i===3?[0,67,22,32]:[80,40,18,15];
     control(work,'调研视频',...rect,()=>playResearchFilm(researchFilms[i]));
@@ -408,9 +395,16 @@ function openWork(i) {
     work.append(button);
   }
   if(!work.open)work.showModal();
+  try{
+    const prior=JSON.parse(localStorage.getItem('sanjiangyuan-stamps')||'[]');
+    for(const n of prior)if(Number.isInteger(n)&&n>=0&&n<works.length)collected.add(n);
+  }catch{}
+  collected.add(i);
+  try{localStorage.setItem('sanjiangyuan-stamps',JSON.stringify([...collected]));}catch{}
+  drawStamps();
   prepareArtwork(work,[work,...work.querySelectorAll('img:not([hidden])')]);
 }
-document.querySelector('#stamps').onclick=()=>notice(collected.size?'已收集：'+[...collected].sort().map(i=>works[i][0]).join('、'):'打开作品，点击「收下贴纸」即可收藏。');
+document.querySelector('#stamps').onclick=()=>notice(collected.size?'已收集：'+[...collected].sort().map(i=>works[i][0]).join('、'):'打开作品后，会自动收下这一页的贴纸。');
 drawStamps();
 const requestedWork = new URLSearchParams(location.search).get('work');
 if (/^[1-5]$/.test(requestedWork)) openWork(Number(requestedWork)-1);

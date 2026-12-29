@@ -51,8 +51,8 @@ function openWork(i) {
   }
   document.querySelector('#work-title').textContent = item.title;
   document.querySelector('#work-intro').textContent = item.intro;
-  renderStamps();
   if (!work.open) work.showModal();
+  saveCurrentStamp();
   if(illustrated)prepareArtwork(work,[stage,...stage.querySelectorAll('img:not([hidden])')]);
 }
 function turn(step) { openWork((active + step + works.length) % works.length); }
@@ -80,12 +80,11 @@ if (parkKey === 'wuyi') {
   }, {passive:true});
   work.addEventListener('touchcancel', () => { start = null; });
 }
-collect.onclick = () => {
-  work.classList.add('hint-pages');
+function saveCurrentStamp() {
   stamps = new Set([...readStamps(), ...stamps, works[active].id]);
   try { localStorage.setItem(storageKey, JSON.stringify([...stamps])); } catch {}
   renderStamps();
-};
+}
 window.addEventListener('storage', event => {
   if (event.key === storageKey || event.key === null) {
     stamps = readStamps();
@@ -100,7 +99,7 @@ function showNotice(title, text) {
 }
 document.querySelector('#stamps').onclick = () => {
   const names = works.filter(w => stamps.has(w.id)).map(w => w.stamp);
-  showNotice('贴纸收集　' + stamps.size + ' / 5', names.length ? names.join('、') : '打开作品，点击「收下贴纸」即可收藏。');
+  showNotice('贴纸收集　' + stamps.size + ' / 5', names.length ? names.join('、') : '打开作品后，会自动收下这一页的贴纸。');
 };
 hall.select(0);
 renderStamps();

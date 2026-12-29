@@ -144,7 +144,7 @@ function cases(i=0){
 }
 function stamps(){
   show('贴纸收集','<section class="sheet booklet"><h2>贴纸收集　'+saved.size+' / 5</h2><div class="stickers"></div><p>'+
-    (volatile?'浏览器限制了本地存储，收藏仅在本次页面内有效。':saved.size===5?'五枚贴纸都收齐了！点击贴纸可以重访对应作品。':'点击图案进入对应作品，点「收下贴纸」点亮收藏。')+'</p></section>');
+    (volatile?'浏览器限制了本地存储，收藏仅在本次页面内有效。':saved.size===5?'五枚贴纸都收齐了！点击贴纸可以重访对应作品。':'点击图案进入对应作品，贴纸会自动收下。')+'</p></section>');
   items.forEach((item,i)=>{
     const b=btn('',()=>{detail.close();openWork(i)},saved.has(i)?'got':'',content.querySelector('.stickers'));
     b.innerHTML='<span class="stamp" data-icon="'+i+'"></span>'+item.stamp+'<small>'+(saved.has(i)?'已收下':'待收集')+'</small>';
@@ -187,20 +187,14 @@ function openWork(i){
   hit('返回展厅',[12,12,311,105],()=>work.close(),'hot back-home');
   if(i!==2)hit('调研视频',videoRects[i],film,'hot movie-link');
   [forest,habitat,village,safety,journal][i]();
-  const take=()=>{
-    save();
-    work.classList.add('hint-pages');
-    if(volatile)stamps();
-  };
-  hit('收下贴纸',stampRects[i],take,'hot collect');
-  if(i===2)hit('药香囊贴纸',[1012,665,242,250],take,'hot collect pouch');
+  hit('已收下贴纸',stampRects[i],null,'hot collect').disabled=true;
   for(const dir of [-1,1]){
     const edge=btn('',()=>turn(dir),'work-edge '+(dir<0?'previous':'next'),work);
     edge.setAttribute('aria-label',(dir<0?'上一件作品':'下一件作品')+'：'+items[(i+dir+5)%5].title);
   }
   if(!work.open)work.showModal();
   prepareArtwork(work,[work,...work.querySelectorAll('.field-photo img')]);
-  updateLabel();
+  save();
 }
 function turn(d){
   openWork((current+d+5)%5);

@@ -1,7 +1,6 @@
 const bamboo = get('bamboo-exhibit');
 get('bamboo-back').onclick = () => book.close();
 get('bamboo-video').onclick = () => playResearchFilm(bookPages[0].video);
-get('bamboo-take').onclick = () => get('take').click();
 function bambooNote(title, copy) {
   get('bamboo-note-title').textContent = title;
   get('bamboo-note-copy').textContent = copy;
