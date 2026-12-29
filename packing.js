@@ -8,9 +8,9 @@
   root.setAttribute('role','status');
   root.setAttribute('aria-label','展览加载中');
   root.innerHTML = `<div class="layout" aria-hidden="true">
-    <div class="valley"></div><div class="ground"></div>
+    <canvas class="valley"></canvas><div class="ground"></div>
     <div class="box"><div class="base"></div>
-      <div class="hinge"><div class="inside"></div><div class="shell"></div><div class="lip"></div></div>
+      <div class="hinge flat"><canvas class="inside" width="606" height="352"></canvas><div class="shell"></div><div class="lip"></div></div>
       <div class="drops"></div>
     </div><div class="count">0%</div></div>`;
   document.body.append(root);
@@ -20,7 +20,7 @@
   const portrait=matchMedia('(pointer: coarse) and (orientation: portrait)');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame, raf, finished=false, elapsed=0, last, ready=false, loaded=0;
-  const assets = ['hills-smooth','case-smooth','items','hills-soft'].map(name=>{
+  const assets = ['hills-layered','case-smooth','items'].map(name=>{
     const im=new Image();
     im.fetchPriority='high';
     im.src='assets/packing/'+name+'.webp';
@@ -83,12 +83,28 @@
     await Promise.all(assets.map(waitImage));
     if(finished)return;
     clearTimeout(timeout);
+    // Keep the hinge's entire texture in its own plane during the 3D turn.
+    const inner=find('inside').getContext('2d');
+    inner.translate(-530,-180);
+    inner.clip(new Path2D('M530 532L530 223L544 207L590 207L590 201L605 201L605 181L640 181L640 201L656 201L656 209L1014 209L1014 201L1030 201L1030 181L1064 181L1064 201L1079 201L1079 208L1120 208L1136 220L1136 532Z'));
+    inner.drawImage(assets[1],0,0);
     const layers=createLayers();
+    // Render to a single surface to avoid border-image seams at fractional zoom.
+    function paintValley(width,height){
+      const w=Math.ceil(width),h=Math.ceil(height);
+      if(valley.width===w && valley.height===h)return;
+      valley.width=w;valley.height=h;
+      const g=valley.getContext('2d');
+      const xs=[0,435,1235,1670],ys=[0,235,642,942];
+      const X=[0,435,w-435,w],Y=[0,235,h-300,h];
+      for(let i=0;i<3;i++)for(let j=0;j<3;j++)
+        g.drawImage(assets[0],xs[i],ys[j],xs[i+1]-xs[i],ys[j+1]-ys[j],X[i],Y[j],X[i+1]-X[i],Y[j+1]-Y[j]);
+    }
     // Keep packing while the home assets load, then let the last piece land.
-    const interval=240, flight=1120, closing=560, settle=390, hold=2500;
-    const opening=230, zoomDelay=125, zoomDuration=260;
-    const minItems=19, packingTime=(minItems-1)*interval+flight+40;
-    const sweepDuration=480;
+    const interval=210, flight=910, closing=480, settle=420;
+    const sweepDuration=560;
+    const opening=320, zoomDuration=450;
+    const minItems=17, packingTime=(minItems-1)*interval+flight+40;
     let next=0, serial=0, side=Math.random()<.5?1:-1, lastLanding=0;
     let closeAt=Infinity;
     const reflection=document.createElement('div');
@@ -104,7 +120,10 @@
       const w=root.clientWidth,h=root.clientHeight;
       const scale=Math.min(w/1670,h/942);
       layout.style.transform='scale('+scale+')';
-      valley.style.transform='scale('+Math.max(1,w/1670/scale)+','+Math.max(1,h/942/scale)+')';
+      // Keep the four botanical corners at the artwork's original aspect ratio.
+      paintValley(w/scale,h/scale);
+      valley.style.width=w/scale+'px';
+      valley.style.height=h/scale+'px';
       if(reduced){
         drops.hidden=true;
         count.textContent=Math.round(loaded/critical.length*100)+'%';
@@ -129,25 +148,30 @@
         const p=(time-start)/(duration||flight);
         piece.hidden=p<0||p>=1;
         if(piece.hidden)continue;
-        const y=-height-5+(height+651)*(.47*p+.53*p*p);
+        const extraTop=Math.max(0,(h/scale-942)/2)+30;
+        const y=-extraTop-height-5+(extraTop+height+651)*(.47*p+.53*p*p);
         const tilt=spin*(p-.55)+(i===0?12*Math.sin(p*7):0);
         piece.style.transform='translate3d('+x+'px,'+y+'px,0)';
         canvas.style.transform='rotate('+tilt+'deg)';
         piece.style.setProperty('--tail',(.4+.6*p)*(1-smooth((p-.87)/.13)));
         flash=Math.max(flash,smooth((p-.68)/.29));
       }
-      const closedAt=closeAt+closing, openAt=closedAt+settle+hold;
-      const close=smooth((time-closeAt)/closing), open=smooth((time-openAt)/opening);
-      const zoom=1-Math.pow(1-clamp((time-openAt-zoomDelay)/zoomDuration),2);
+      const closedAt=closeAt+closing, sweepAt=closedAt+settle;
+      const openAt=sweepAt+sweepDuration;
+      const closeProgress=clamp((time-closeAt)/closing);
+      const close=smooth(closeProgress), open=smooth((time-openAt)/opening);
+      const zoom=1-Math.pow(1-clamp((time-openAt)/zoomDuration),2);
       const bounce=clamp((time-closedAt)/settle);
-      reflection.style.opacity=(.66+.24*flash+.1*Math.sin(time/340))*(1-close+open)*(1-zoom);
-      box.style.setProperty('--sweep',clamp((time-openAt+80+sweepDuration)/sweepDuration));
+      reflection.style.opacity=(.66+.24*flash+.1*Math.sin(time/340))*(1-close)*(1-zoom);
+      box.style.setProperty('--sweep',clamp((time-sweepAt)/sweepDuration));
       const jump=Math.sin(Math.PI*bounce)*17;
+      lid.classList.toggle('flat',close===open);
       lid.style.transform='perspective(2440px) rotateX('+(-104.9*(close-open))+'deg)';
-      box.style.setProperty('--shade',1-.12*(close-open));
-      // Display packing progress, not network bytes. Hold only after reaching 100.
-      const percent=time<closeAt ? Math.min(90,Math.floor(90*time/packingTime))
-        : 90+Math.floor(10*clamp((time-closeAt)/closing));
+      // On a slow connection keep the lid open until the last item lands.
+      const percent=time<closeAt ? Math.min(90,Math.floor(91*time/Math.min(closeAt,packingTime)))
+        : time<closedAt ? 91+Math.floor(3*closeProgress)
+        : time<sweepAt ? 94+Math.floor(3*bounce)
+        : Math.min(100,97+Math.floor(4*(time-sweepAt)/sweepDuration));
       const waiting=time>=packingTime && !ready && !Number.isFinite(closeAt);
       count.textContent=waiting?'正在加载展览…':percent+'%';
       count.style.fontSize=waiting?'40px':'';
@@ -173,7 +197,7 @@
         frame.style.setProperty('--arrival',smooth((zoom-.76)/.24));
         root.style.opacity=1-smooth((zoom-.78)/.22);
       }
-      if(time>=openAt+zoomDelay+zoomDuration){frame.style.removeProperty('opacity');return finish()}
+      if(time>=openAt+zoomDuration){frame.style.removeProperty('opacity');return finish()}
       raf=requestAnimationFrame(draw);
     }
     raf=requestAnimationFrame(draw);

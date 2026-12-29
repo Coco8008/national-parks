@@ -16,12 +16,11 @@
 #mine-scene .drag-tag {display:none}
 #patrol-observe {left:24%;top:58.4%;width:30%;height:31.5%}
 #patrol-film-open {right:1.2%;top:3.8%;width:13%;height:8.5%}
-.patrol-choice {left:66.5%;width:25%;height:7.9%}
-.patrol-choice:nth-child(1) {top:40.1520%}
-.patrol-choice:nth-child(2) {top:48.0691%}
-.patrol-choice:nth-child(3) {top:56.0925%}
-.patrol-choice[aria-pressed=true]::before {content:"";position:absolute;left:10.0766%;top:50%;transform:translate(-50%,-50%);width:.9cqw;height:.9cqw;border-radius:50%;background:#264b38}
-#patrol-feedback {position:absolute;left:66.8%;top:63%;margin:0;color:#234232;font-size:1.3cqw}
+
+
+
+
+
 #patrol-card {width:min(740px,86vw);padding:32px 16px 8px;text-align:center}
 #patrol-card img {display:block;max-height:68dvh}
 #patrol-card p {margin:.4em 0;font-size:.9em}
@@ -59,12 +58,11 @@
 #mine-scene .drag-tag {display:none}
 #patrol-observe {left:24%;top:58.4%;width:30%;height:31.5%}
 #patrol-film-open {right:1.2%;top:3.8%;width:13%;height:8.5%}
-.patrol-choice {left:66.5%;width:25%;height:7.9%}
-.patrol-choice:nth-child(1) {top:40.1520%}
-.patrol-choice:nth-child(2) {top:48.0691%}
-.patrol-choice:nth-child(3) {top:56.0925%}
-.patrol-choice[aria-pressed=true]::before {content:"";position:absolute;left:10.0766%;top:50%;transform:translate(-50%,-50%);width:.9cqw;height:.9cqw;border-radius:50%;background:#264b38}
-#patrol-feedback {position:absolute;left:66.8%;top:63%;margin:0;color:#234232;font-size:1.3cqw}
+
+
+
+
+
 #patrol-card {width:min(740px,86vw);padding:32px 16px 8px;text-align:center}
 #patrol-card img {display:block;max-height:68dvh}
 #patrol-card p {margin:.4em 0;font-size:.9em}
@@ -169,3 +167,75 @@ dialog .card-cross:focus-visible {outline:1px dotted currentColor;outline-offset
 #ore-note h2 {font-size:clamp(18px,5dvh,24px);margin:.25em 0}
 #ore-note p {font-size:clamp(13px,3.8dvh,16px);line-height:1.5}
 #ore-note .ore-location {font-size:clamp(12px,3.5dvh,15px);white-space:nowrap;margin-bottom:0}
+
+/* 红外相机实拍记录 */
+#patrol-exhibit #patrol-observe{left:24.95%;top:59.65%;width:27.9%;height:28.35%;clip-path:polygon(7% 0,92% 0,100% 12%,100% 86%,92% 100%,8% 100%,0 87%,0 13%);background:#333}
+#patrol-observe img{width:100%;height:100%;display:block;object-fit:cover}
+#patrol-observe::after{content:"";position:absolute;bottom:5%;right:3%;width:3.6cqw;height:3.6cqw;border-radius:50%;background:#fff3d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' stroke='%2322352a' stroke-width='3' fill='none'%3E%3Ccircle cx='14' cy='14' r='8'/%3E%3Cpath d='M20 20L27 27'/%3E%3C/svg%3E") center/94% no-repeat;box-shadow:0 2px 4px #0008}
+#patrol-observe:focus-visible{filter:brightness(1.2)}
+/* Preserve the printed circles, dividers and foliage. Cover only the old names
+   with blank paper sampled from the same row of the board. */
+#patrol-exhibit{--field-text-left:68.36cqw}
+#field-question{
+  position:absolute;left:66%;width:26.5%;top:30.9%;height:8%;
+  display:grid;align-items:center;justify-items:start;isolation:isolate;
+  box-sizing:border-box;padding-left:calc(var(--field-text-left) - 66cqw);white-space:nowrap;
+  font:900 2.42cqw/1.1 "Songti SC","STSong",serif;color:#142b21;
+}
+#field-question::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:url(assets/book/patrol-quiz.png) -345cqw -95cqw / 420cqw auto no-repeat;
+  mask-image:linear-gradient(transparent,black 16% 87%,transparent);
+}
+#field-quiz{
+  position:absolute;left:66.5%;top:38.8%;width:25%;height:28.8%;
+  --answer-indent:19%;isolation:isolate;
+  display:grid;grid-template-rows:repeat(3,27.8%) 1fr;
+  color:#19392b;font:700 2.14cqw/1.1 "Songti SC","STSong",serif;
+}
+/* Move the printed circles and rules together with their answer rows. */
+#field-quiz::before{
+  content:"";position:absolute;z-index:-1;inset:0 -2% 14% -2%;
+  clip-path:polygon(0 0,100% 0,100% 70%,68% 70%,68% 100%,0 100%);
+  background:url(assets/book/patrol-quiz.png) -66cqw -22.57cqw / 100cqw auto no-repeat;
+  mask-image:linear-gradient(transparent,black 6% 96%,transparent);
+}
+#patrol-exhibit #field-quiz button{
+  position:relative;isolation:isolate;padding:0 0 0 var(--answer-indent);text-align:left;
+  color:inherit;font:inherit;border:0;background:none;
+}
+#field-quiz button:after{
+  position:absolute;content:"";inset:6% 32% 6% 15%;z-index:-1;
+  background:url(assets/book/patrol-quiz.png) -143.7cqw -40.85cqw / 176cqw auto no-repeat;
+  -webkit-mask-image:radial-gradient(ellipse 68% 65%, black 75%,transparent 98%);
+  mask-image:radial-gradient(ellipse 68% 65%, black 75%,transparent 98%);
+}
+#field-quiz button:nth-child(2):after{background-position-y:-48.87cqw}
+#field-quiz button:nth-child(3):after{background-position-y:-56.82cqw}
+#field-quiz button[aria-pressed=true]:before{
+  position:absolute;content:"";left:10.08%;top:50%;transform:translate(-50%,-50%);
+  width:1cqw;height:1cqw;border-radius:50%;background:#244d36;
+}
+#field-quiz #patrol-feedback{position:static;align-self:start;margin:0;padding-left:calc(var(--field-text-left) - 66.5cqw);text-align:left;font-size:1.42cqw;white-space:nowrap;color:#744321}
+#patrol-exhibit #field-switch{
+  position:absolute;left:18.9%;top:68.6%;width:40.1%;height:11%;
+  display:flex;align-items:center;justify-content:space-between;pointer-events:none;
+}
+#patrol-exhibit #field-switch button{
+  position:static;width:15%;height:100%;pointer-events:auto;
+  display:grid;place-items:center;border:0;background:none;
+}
+#field-switch button::before{
+  content:"";width:clamp(8px,1.35cqw,17px);aspect-ratio:1;
+  border:solid #fffdf5;border-width:0 clamp(2px,.32cqw,4px) clamp(2px,.32cqw,4px) 0;
+  transform:rotate(-45deg);opacity:.9;filter:drop-shadow(0 1px 2px #382815aa);
+}
+#field-switch #field-prev::before{transform:rotate(135deg)}
+#field-switch button:is(:hover,:focus-visible)::before{opacity:1}
+#field-count{position:absolute;top:213%;left:50%;transform:translateX(-50%);color:#634329;font:700 1.85cqw/1 "Songti SC",serif}
+#patrol-card{width:min(94vw,142dvh + 26px,1250px);max-height:98dvh;padding:34px 12px 4px}
+#patrol-card img{height:auto;max-height:calc(96dvh - 86px);object-fit:contain}
+#patrol-card .record-nav{display:flex;align-items:center;justify-content:space-evenly;font-size:clamp(13px,2.1vw,18px)}
+#patrol-card .record-nav button{font-weight:700;color:#244536;min-height:44px;padding:0 10px}
+#patrol-card .record-nav p{margin:0}
+#patrol-card .card-cross{top:0}

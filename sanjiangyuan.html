@@ -1,7 +1,11 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><meta charset="utf-8">
+<link rel="stylesheet" href="interaction.css?v=parks1229g"><script src="interaction.js?v=parks1229g"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="orientation.js?v=parks1229g"></script>
+<link rel="preload" as="image" href="assets/sanjiangyuan/herd.webp">
 <title>三江源国家公园 · 手提箱展厅</title>
-<link rel="stylesheet" href="research-album.css"><script src="research-album.js"></script><link rel="stylesheet" href="research-film.css"><link rel="stylesheet" href="orientation.css?v=rotate2"><link rel="stylesheet" href="navigation.css?v=stamps1">
+<link rel="stylesheet" href="research-album.css?v=parks1229g"><script src="research-album.js?v=parks1229g"></script><link rel="stylesheet" href="research-film.css?v=parks1229g"><link rel="stylesheet" href="navigation.css?v=parks1229g">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#223336;color:#15363c;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;display:grid;place-items:center;height:100dvh}button{font:inherit;color:inherit;cursor:pointer}
 .hot{position:absolute;background:none;border:0;border-radius:.8cqw}.hot:focus-visible,button:focus-visible{outline:3px solid #a75b16;outline-offset:1px}
@@ -15,7 +19,6 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 .original-card::before,.original-card::after,.original-card .species-picture{display:none}
 .species-caption{position:absolute;z-index:1;left:9%;right:2%;top:77.1%;height:12%;display:grid;place-items:center;color:#26382a;white-space:nowrap;font:700 2.42cqw/1 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.012em;transform:scaleX(.90)}
 #work .species-choice{border-radius:.65cqw}
-#work .species-choice[aria-pressed=true]{outline:.18cqw solid #d09b36;outline-offset:-.12cqw}
 #work .species-choice:focus-visible{outline:3px solid #734914}
 #work .species-browse{padding:0;color:#2a3628;font-weight:700;font-size:1.73cqw;letter-spacing:.015em;white-space:nowrap}
 #work :is(.species-caption,.species-browse){font-weight:800;-webkit-text-stroke:.025em currentColor;paint-order:stroke fill}
@@ -30,12 +33,11 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 #work .table-hint{left:23%;top:83%;width:28%;padding:.42cqw 1.6cqw .5cqw;text-align:center;
   font-size:clamp(16px,2.2cqw,44px);line-height:1.12;letter-spacing:.06em;color:#fff1cf;
   transform:rotate(-7deg);-webkit-text-stroke:clamp(.7px,.075cqw,1.4px) #4b301e;paint-order:stroke fill;filter:none}
-.object-name{transform:translate(-50%,-100%);padding:.5cqw 1.05cqw .95cqw;font-size:1.89cqw}
-.object-name::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff0cb url(assets/book/paper.jpg) center/12cqw}
-.object-name::before{clip-path:polygon(2% 4%,96% 0,100% 10%,98% 78%,58% 80%,50% 100%,47% 80%,0 82%)}
+.object-name{transform:translate(-50%,calc(-100% - .85cqw));padding:.44cqw 1cqw;font-size:1.89cqw;line-height:1.3;border-radius:.25cqw;background:#fff0cb url(assets/book/paper.jpg) center/12cqw}
+.object-name::after{content:"";position:absolute;left:50%;top:calc(100% - 1px);transform:translateX(-50%);border:.68cqw solid transparent;border-top-color:#faeace}
 .folio-title{position:absolute;top:3.4%;left:20%;right:20%;margin:0;text-align:center;color:#193c39;font:700 3.3cqw/1.18 "Songti SC","STSong",serif;letter-spacing:.035em}
 .folio-tab{position:absolute;display:grid;place-items:center;margin:0;isolation:isolate;pointer-events:none;color:#1f382d;font:700 1.95cqw/1 "Songti SC","STSong","Noto Serif CJK SC",serif}
-.folio-tab::before,.folio-stamp span::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/sanjiangyuan/folio-paper-grain.png) repeat center/.9cqw auto;mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 8% 92%,transparent);mask-composite:intersect}
+.folio-tab::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/sanjiangyuan/folio-paper-grain.png) repeat center/.9cqw auto;mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 8% 92%,transparent);mask-composite:intersect}
 .folio-tab.photography{left:15.75%;top:23.95%;width:9.8%;height:5.1%;transform:rotate(-2deg)}
 /* Follow the sloped print edges and the sticker notebook overlapping the lower left corner. */
 #work .folio-preview{padding:0;border-radius:0;clip-path:polygon(1.8% 1%,100% 0,99.8% 98.7%,23% 100%,21.8% 92.8%,20% 88.5%,18% 86.6%,15.8% 85%,13.6% 84.8%,0 88%)}
@@ -46,7 +48,11 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 #work .folio-envelope span{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);white-space:nowrap;color:#273b30;font-weight:700;font-size:1.75cqw;line-height:1}
 .folio-stamp{padding:0;transform:rotate(-6deg);display:grid;place-items:center}
 .folio-stamp span{position:relative;display:grid;place-items:center;isolation:isolate;width:74%;height:71%;color:#fff1cc;white-space:nowrap;font:700 1.44cqw/1 "Songti SC","STSong",serif}
-.folio-stamp span::before{background-image:url(assets/sanjiangyuan/folio-stamp-grain.png);background-size:.6cqw auto}
+.folio-stamp span{background:linear-gradient(#1b422d,#173b27);border-radius:1cqw;mask-image:radial-gradient(ellipse 73% 71%,black 74%,transparent)}
+#work .snow-film{background:url(assets/sanjiangyuan/03.jpg?v=ridge-final) 0% 15%/415% auto;transform:rotate(-7.5deg);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 19%,13% 0);display:grid;place-items:center}
+.snow-film::before{content:"";position:absolute;width:3.6cqw;aspect-ratio:1;background:#20395f9e;border:1px solid #fff9;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.snow-film::after{content:"";position:relative;margin-left:.24cqw;border-left:1.08cqw solid ivory;border-block:.7cqw solid transparent;filter:drop-shadow(0 0 .36cqw #172742)}
+
 #work .folio-film{padding:0;color:#fff1d1;background:transparent;filter:drop-shadow(.06cqw .17cqw .16cqw #47331e80)}
 .folio-film::before{content:"";position:absolute;inset:0;background:url(assets/sanjiangyuan/film-paper.png) center/100% 100%;clip-path:polygon(5% 2%,96% 0,99% 7%,99.5% 90%,97% 99%,4% 98%,0 90%,.5% 11%)}
 .folio-film span{position:absolute;left:42%;right:11%;top:28%;height:40%;display:grid;place-items:center;background:#324130 url(assets/sanjiangyuan/film-green.png) repeat-x center/auto 100%;font-size:1.65cqw;font-weight:bold;line-height:1;letter-spacing:.04em}
@@ -57,7 +63,7 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 #photo-view header{min-height:32px;padding-right:30px}
 #photo-view .card-cross{position:absolute;inset:4px 5px auto auto;margin:0;padding:0;width:34px;height:34px;border:0;background:transparent;color:#33442f;font:24px/1 system-ui;text-align:center}
 #photo-view .card-cross:focus-visible{outline:1px dotted currentColor;outline-offset:-4px}
-#photo-view>img{display:block;max-width:89vw;max-height:73dvh;object-fit:contain;margin:auto}
+.photo-mount{overflow:hidden;width:fit-content;margin:auto}.photo-mount img{display:block;max-width:89vw;max-height:73dvh;object-fit:contain;margin:auto}
 .photo-strip{display:flex;justify-content:center;gap:.5vw;margin-top:1vh}
 .photo-strip button{padding:2px;background:ivory;border:2px solid transparent}
 .photo-strip button[aria-pressed=true]{border-color:#a76e25}.photo-strip img{display:block;width:min(7vw,8vh);height:5vh;object-fit:cover}
@@ -75,7 +81,6 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 .rock-lens{position:absolute;left:79.13%;top:25.12%;width:14.02%;height:24.58%;border-radius:50%;background-position:center;background-size:cover;box-shadow:inset .06cqw .18cqw .37cqw #331e1540;pointer-events:none}
 .rock-lens[data-rock="01"]{filter:url(#granite-color)}
 .rock-lens[data-rock="03"]{filter:url(#gneiss-color)}
-.rock-choice[aria-pressed="true"]::after{content:"";position:absolute;left:20%;right:20%;top:71%;height:20%;border-radius:2cqw;box-shadow:0 0 .26cqw .14cqw #fff7d4,0 0 .58cqw .25cqw #e99e28;pointer-events:none}
 /* 图案与原按钮共用领取状态，定位相对于按钮。 */
 .hot[data-exhibit]:enabled::after{content:"";position:absolute;inset:var(--sticker-hit)}
 .hot[data-exhibit="1"]{--sticker-hit:-60% 100% -50% -80%}
@@ -83,7 +88,31 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 .hot[data-exhibit="3"]{--sticker-hit:-90% 100% -45% -76%}
 .hot[data-exhibit="4"]{--sticker-hit:-240% 0 100% 0}
 .hot[data-exhibit="5"]{--sticker-hit:-35% 100% -35% -75%}
-</style><link rel="stylesheet" href="park-hall.css?v=mobile-work1">
+
+/* The first layer continues the distant ridge above the new herd. */
+.hall[data-park=sanjiangyuan]::before,.hall[data-park=sanjiangyuan]::after{
+ content:"";position:absolute;pointer-events:none
+}
+.hall[data-park=sanjiangyuan]::before{
+ inset:0;background:var(--clean) 2.5cqw 0/100% 100% no-repeat;
+ mask-image:radial-gradient(ellipse 1.45% 1.65% at 66.49% 19.75%,#000 60%,transparent),
+ radial-gradient(ellipse 1.62% 1.54% at 72.53% 20.34%,#000 57%,transparent),
+ radial-gradient(ellipse 1.1% 1.2% at 77.1% 20.87%,#000 50%,transparent);
+}
+.hall[data-park=sanjiangyuan]::after{
+ left:60.8%;top:19.28%;width:17.8%;height:8.57%;
+ background:url(assets/sanjiangyuan/herd.webp) center/100% 100%;
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 9% 92%,transparent),linear-gradient(transparent,#000 17% 87%,transparent);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to right,transparent,#000 9% 92%,transparent),linear-gradient(transparent,#000 17% 87%,transparent);
+ mask-composite:intersect;filter:saturate(.92);
+}
+
+#work .rock-choice span{display:none;position:absolute;top:82.2%;transform:translate(-50%,-50%);width:36%;height:16%;border-radius:3cqw;background:#345964;color:#fff5d8;font:bold 1.85cqw/1 Georgia,serif}
+#work .rock-choice[aria-pressed=true] span{display:grid;place-items:center}
+#work .species-choice[aria-pressed=true]{border:solid #4c737e;border-width:.45cqw .4cqw 0;border-radius:1.22cqw 1.22cqw 0 0;mask-image:linear-gradient(black 75%,transparent)}
+#work .folio-stamp span{line-height:1;box-sizing:border-box;padding-bottom:.14cqw}
+</style><link rel="stylesheet" href="park-hall.css?v=parks1229g">
 <!-- GeoDIL specimen photographs: 21 (Dexter Perkins), 200 (Mike Davis),
      361 (Shannon Heinle), 509 (Nessa Eull). Source records: https://geodil.dperkins.org/h/{id}.html.
      All four are cropped; the granite and gneiss use display-only color corrections. -->
@@ -109,10 +138,10 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 </svg>
 <main class="panorama hall" id="hall" aria-label="三江源国家公园"></main>
 <dialog id="work" aria-label="作品预览"></dialog><dialog id="message"><p></p><form method="dialog"><button>关闭</button></form></dialog>
-<dialog id="photo-view" aria-labelledby="photo-caption"><header><h3 id="photo-caption"></h3><form method="dialog"><button class="card-cross" aria-label="关闭大图">×</button></form></header><img alt=""><div class="photo-strip"></div></dialog>
+<dialog id="photo-view" aria-labelledby="photo-caption"><header><h3 id="photo-caption"></h3><form method="dialog"><button class="card-cross" aria-label="关闭大图">×</button></form></header><div class="photo-mount"><img alt=""></div><div class="photo-strip"></div></dialog>
 <dialog id="mine-cinema" aria-label="调研视频">
   <div id="cinema-screen"><video controls playsinline preload="none" id="mine-film" aria-label="调研视频"></video>
     <button id="cinema-close">‹ 返回作品</button><p id="film-error" role="alert" hidden>影片暂时无法播放，请重新打开。</p>
   </div>
 </dialog>
-<script src="research-film.js"></script><script src="park-hall.js?v=paperNav5"></script><script src="sanjiangyuan.js?v=research"></script><script src="game-panel.js?v=cover2"></script><script defer src="orientation.js?v=rotate2"></script></html>
+<script src="research-film.js?v=parks1229g"></script><script src="park-hall.js?v=parks1229g"></script><script src="sanjiangyuan.js?v=parks1229g"></script><script src="game-panel.js?v=parks1229g"></script></html>

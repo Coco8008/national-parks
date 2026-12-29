@@ -28,12 +28,12 @@
 #mine-camera .camera::before { left:.8em; top:.13em; width:1.05em; height:1.05em }
 #mine-camera .camera::after { left:.2em; top:-.32em; width:.6em; height:.26em }
 #worker-quote {
-  position:absolute; bottom:51.7%; left:44%; width:23%; padding:.75em 1em;
+  position:absolute; bottom:55.4%; left:44%; width:23%; padding:.75em 1em;
   font-size:clamp(11px,1.3cqw,24px); line-height:1.55; border-radius:5% 3% 6% 3%; z-index:1;
 }
-#worker-quote.end { bottom:65.2%; left:58% }
+#worker-quote.end { bottom:72.5%; left:57% }
 #worker-quote::after { content:""; position:absolute; top:99%; left:47%; border:solid transparent; border-width:.85em .6em 0; border-top-color:#e9d9b9 }
-#worker-quote.end::after { left:36% }
+#worker-quote.end::after { left:52% }
 .mine-stops button { top:75.3%; height:6.5%; width:12%; background:transparent }
 .mine-stops button:nth-child(1) { left:22.5% }
 .mine-stops button:nth-child(2) { left:47.5% }
@@ -85,7 +85,8 @@ html[data-leaf-turn=back]::view-transition-new(paper-curl){ transform:scaleX(-1)
 @keyframes peel-left { from{clip-path:polygon(-25% 0,100% 0,100% 100%,-1% 100%)} to{clip-path:polygon(100% 0,100% 0,100% 100%,124% 100%)} }
 
 @media(max-width:600px){
-  #worker-quote,#worker-quote.end{left:37%;bottom:64%;width:45%;font-size:clamp(10px,2.65cqw,15px);line-height:1.35}
-  #worker-quote.end::after{left:64%}
+  #worker-quote,#worker-quote.end{left:37%;bottom:56%;width:37%;font-size:2cqw;line-height:1.32}
+  #worker-quote.end{left:47%;bottom:72.5%;width:36%}
+  #worker-quote.end::after{left:59%}
   #mine-camera{top:3%;right:3%}
 }

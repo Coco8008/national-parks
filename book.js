@@ -9,6 +9,7 @@ function hintPageEdges() {
 }
 function openExhibit() {
   if (!book.open) book.showModal();
+  prepareBook();
   book.scrollTop = 0;
 }
 get('open').onclick = openExhibit;
@@ -133,6 +134,4 @@ for (const button of document.querySelectorAll('[data-photo]')) {
 }
 
 // Allow a shared link to open the exhibition at the dove-tree spread.
-if (location.hash === '#map') select(2);
-if (['#dove', '#book'].includes(location.hash)) select(1);
-if (['#book', '#dove', '#map'].includes(location.hash)) book.showModal();
+if(initialExhibit!==undefined)openExhibit();

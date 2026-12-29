@@ -38,4 +38,3 @@ handle.onkeydown = e => {
   e.preventDefault();e.stopPropagation();weave(values[e.key]);
 };
 get('weave-reset').onclick = () => {weave(0);handle.focus()};
-if (location.hash === '#bamboo') {select(0);book.showModal()}

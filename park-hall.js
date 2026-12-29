@@ -1,6 +1,16 @@
 // Shared selector for the five-suitcase exhibitions.
 function createParkHall({root, key, items, exhibit, onSelect, onOpen, parkName=root.getAttribute('aria-label'), stampImages}) {
   root.dataset.park=key;
+  if(key==='sanjiangyuan'||key==='wuyi'){
+    const detail=new Image();
+    detail.src=key==='sanjiangyuan'?'assets/sanjiangyuan/herd.webp':'assets/wuyi/scroll-landscape.webp';
+    if(detail.decode){
+      root.classList.add('preparing-art');
+      const show=()=>root.classList.remove('preparing-art');
+      detail.decode().then(show,show);
+      setTimeout(show,3500);
+    }
+  }
   root.innerHTML = `
     <a class="hall-brand">手提箱快闪行动展览系列 ｜ 国家公园科普宣传推介活动</a>
     <a class="home-link" aria-label="返回首页"><span aria-hidden="true">‹</span></a>

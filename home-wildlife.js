@@ -130,98 +130,47 @@
  }
  function gibbon(photo,out){
    const {src,g,layer,commit}=region(photo,out,800,0,855,850);
-   const face='M292 363Q278 246 367 231Q468 222 488 349L476 398Q373 461 292 363Z';
-   const body='M262 372L470 365L521 463L513 559L462 742L404 778Q230 723 274 494Z';
-   const legs='M315 683Q323 598 501 533Q542 534 538 600Q608 515 644 581Q672 649 502 770L480 799Q354 793 315 683Z';
-   const base=backing(src,'M39 78L93 40Q114 66 129 125L189 244L282 314Q289 234 365 224Q461 218 497 330L592 250L683 103L744 23L795 15L780 58L740 179L686 315L621 415L522 508L522 532L548 582Q630 512 656 582Q679 677 499 781L461 801Q222 760 261 502L143 382L88 305L57 197Z',34);
-   const torso=layer(body,5),feet=layer(legs,3),head=layer(face,3);
+   // 同一张横版原画同时提供首帧、毛发和摆动露出的林冠。
+   const outline='M38 95L119 95L135 138L162 195L192 249L243 285L282 309Q298 223 368 223Q469 221 495 333L577 256L643 166L701 85L761 85L722 257L682 341L618 419L524 506L524 524Q549 534 546 579Q590 529 632 556Q681 590 621 701L589 734Q531 718 503 793L493 824L448 835L401 796Q301 769 272 682Q239 557 259 490L194 428L107 342L81 302L59 230Z';
+   const base=canvas(855,850);
+   base.drawImage(src.canvas,0,0);
+   const coat=canvas(855,850);
+   coat.fill(new Path2D(outline));coat.globalCompositeOperation='source-in';
+   coat.drawImage(src.canvas,0,0);
+   const pixels=coat.getImageData(0,0,855,850),d=pixels.data;
+   const clamp=v=>Math.max(0,Math.min(1,v));
+   for(let y=85;y<834;y++)for(let x=34;x<762;x++){
+     const k=(y*855+x)*4;
+     if(!d[k+3])continue;
+     // 保留深色面部、头顶冠斑和脚趾。
+     if((x>319&&x<410&&y>232&&y<395)||(y>742&&x>405&&x<497))continue;
+     d[k+3]*=clamp((d[k]-d[k+1]-2)/20)*clamp((d[k+1]-d[k+2]-3)/30);
+   }
+   coat.putImageData(pixels,0,0);
+   // 只在动物剪影下补林冠，保留横版原画的边界和固定枝叶。
+   const hidden=canvas(855,850);
+   hidden.filter='blur(9px)';
+   hidden.fill(new Path2D(outline));
+   hidden.filter='blur(2px)';
+   hidden.drawImage(coat.canvas,0,0);
+   hidden.filter='none';
+   hidden.globalCompositeOperation='source-in';
+   hidden.drawImage(grove,0,0);
+   base.drawImage(hidden.canvas,0,0);
+   function part(path,soft=3){
+     const cut=canvas(855,850);
+     cut.filter='blur('+soft+'px)';cut.fill(new Path2D(path));cut.filter='none';
+     cut.globalCompositeOperation='source-in';cut.drawImage(coat.canvas,0,0);
+     return ()=>g.drawImage(cut.canvas,0,0);
+   }
+   const head=part('M274 321L283 205H500V366Q394 475 282 365Z');
+   const torso=part('M239 382L459 359L540 467L521 566L393 740L334 787L226 665Z',5);
+   const feet=part('M316 740Q301 628 517 512L673 522V844H397Z');
    const foliage=layer('M484 73 Q475 108 507 168 Q554 121 500 79 Q515 123 591 140 Q564 76 495 71Z',1);
-   // 每行记录手臂两侧的毛根。外缘沿原画的色差找毛尖，内层保留完整毛发。
-   const profiles=[
-     [[73,42,106],[100,43,114],[120,48,122],[140,53,132],[160,57,145],
-      [180,58,158],[200,61,169],[220,65,178],[240,73,184],[260,80,201],
-      [280,86,222],[300,97,247],[320,110,277],[340,119,292],[360,139,304],
-      [380,156,315],[400,181,320],[420,205,324],[440,225,320],[460,246,318],[480,266,303],[505,274,299]],
-     [[49,730,770],[65,717,763],[80,709,757],[100,701,752],[120,692,749],
-      [140,674,742],[160,664,738],[180,647,735],[200,637,728],[220,624,724],
-      [240,614,717],[260,598,708],[280,579,701],[300,554,691],[320,532,679],
-      [340,503,667],[360,480,652],[380,470,640],[400,463,618],[420,463,598],
-      [440,462,576],[460,462,548],[480,469,530],[505,480,511]]
-   ];
-   const original=src.getImageData(0,0,855,850);
-   const bg=base.getContext('2d'),forest=bg.getImageData(0,0,855,850);
-   const clamp=v=>Math.min(1,Math.max(0,v)),pix=original.data;
-   function fur(rows,index){
-     const piece=canvas(855,850),cut=piece.createImageData(855,850);
-     const start=rows[0][0];
-     for(let i=1;i<rows.length;i++){
-       const [y0,a,b]=rows[i-1],[y1,c,d]=rows[i];
-       for(let y=y0;y<y1;y++){
-         const f=(y-y0)/(y1-y0),lo=a+f*(c-a),hi=b+f*(d-b);
-         const wrist=clamp((y-start)/25),shoulder=clamp((y-305)/40);
-         for(let x=Math.floor(lo)-34;x<=hi+34;x++){
-           const k=4*(y*855+x),left=x<(lo+hi)/2;
-           const inner=left===!!index;
-           const distance=left?x-lo:hi-x;
-           const [r,v,blue]=[pix[k],pix[k+1],pix[k+2]];
-           const gold=clamp((r-v-5)/19)*clamp((r-131)/76)*clamp((v-blue-4)/27);
-           const margin=5+10*wrist;
-           let alpha=Math.max(clamp((distance+1)/5),gold*clamp((distance+margin)/5));
-           if(inner)alpha=Math.max(alpha,shoulder*clamp((distance+9)/10));
-           for(let j=0;j<3;j++)cut.data[k+j]=pix[k+j];
-           cut.data[k+3]=255*alpha*clamp((y-start)/8)*clamp((505-y)/16);
-           // 从相同高度的树叶、枝干和山色续接遮挡区，保留纸纹。
-           const amount=clamp((distance+margin+2)/5)*wrist;
-           const sx=Math.round((left?lo:hi)+(left?-1:1)*(margin+3+Math.max(0,distance+margin)*.67));
-           const sample=4*(y*855+sx);
-           const mix=clamp((505-y)/38)*(inner?1-shoulder:1)*clamp((distance+34)/9);
-           for(let j=0;j<3;j++){
-             const value=pix[k+j]*(1-amount)+pix[sample+j]*amount;
-             forest.data[k+j]+=mix*(value-forest.data[k+j]);
-           }
-         }
-       }
-     }
-     piece.putImageData(cut,0,0);
-     if(!index)return ()=>g.drawImage(piece.canvas,0,0);
-     // 沿右臂中线收窄，腕根与肩部自然过渡，保留原画外侧的细毛。
-     const slim=canvas(855,850);
-     for(let i=1;i<rows.length;i++){
-       const [y0,a,b]=rows[i-1],[y1,c,d]=rows[i];
-       for(let y=y0;y<y1;y++){
-         const f=(y-y0)/(y1-y0),mid=(a+b+f*(c+d-a-b))/2;
-         const weight=clamp((y-78)/116)*clamp((467-y)/104);
-         const trim=.115*weight*weight*(3-2*weight);
-         slim.drawImage(piece.canvas,0,y,855,1,mid*trim,y,855*(1-trim),1);
-       }
-     }
-     return ()=>g.drawImage(slim.canvas,0,0);
-   }
-   const arms=profiles.map(fur);
-   // 树枝及腕根完全静止，过渡在原画手臂内部完成。
-   for(let y=0;y<110;y++){
-     for(let x=0;x<855;x++){
-       const amount=clamp(((x<400?89:67)-y)/13);
-       const k=(855*y+x)*4;
-       for(let j=0;j<3;j++)forest.data[k+j]+=amount*(pix[k+j]-forest.data[k+j]);
-     }
-   }
-   bg.putImageData(forest,0,0);
-   // 握枝处四指在前，树皮从食指背后延续到右侧。
-   const grip=canvas(855,850);
-   grip.drawImage(src.canvas,0,0);
-   grip.save();grip.clip(new Path2D('M85 12H115L113 47L78 42L81 28Z'));
-   grip.drawImage(src.canvas,112,18,36,35,80,10,36,35);grip.restore();
-   const still=canvas(855,850);
-   still.filter='blur(1px)';
-   still.fill(new Path2D('M17 6H114L115 47L98 47L80 73L28 74Z M661 0H854V95H655Z'));
-   still.filter='none';still.globalCompositeOperation='source-in';still.drawImage(grip.canvas,0,0);
-   // 手背、腕根、枝条共用完整原画，衔接区在前臂内部，避免横向硬切。
-   const joint=still.createLinearGradient(0,58,0,96);
-   joint.addColorStop(0,'#000');joint.addColorStop(1,'transparent');
-   still.globalCompositeOperation='destination-in';still.fillStyle=joint;
-   still.fillRect(0,0,855,850);
-   const hands=()=>g.drawImage(still.canvas,0,0);
+   const arms=[part('M10 76H210L289 327L300 484L246 514L20 304Z'),
+               part('M795 67H662L473 349L464 476L530 524L760 308Z')];
+   // 枝条、纸艺指节及腕根固定，原画叠到手臂上方。
+   const hands=layer('M0 0H160V111H0Z M646 0H855V101H646Z',3);
    // 手腕固定，按肩膀偏移重新解两段手臂的关节角度。
    function arm(segment,x,y,ex,ey,sx,sy,side){
      const a=Math.hypot(ex-x,ey-y),b=Math.hypot(sx-ex,sy-ey);
@@ -244,7 +193,7 @@
    const l=arm(arms[0],73,60,137,275,313,398,1),r=arm(arms[1],776,40,646,277,458,406,-1);
    return t=>{
      const phase=t*PI/3,dx=9*sin(phase)+3*sin(2*phase),dy=-.035*dx*dx;
-     g.drawImage(base,0,0);l(dx,dy);r(dx,dy);hands();
+     g.drawImage(base.canvas,0,0);l(dx,dy);r(dx,dy);hands();
      turn(g,492,78,.038*sin(phase*3)*pulse(t,4.2,2.8),foliage);
      g.save();g.translate(dx,dy);
      turn(g,390,389,-.02*sin(phase-.42),()=>{
@@ -346,6 +295,8 @@
      commit();
    };
  }
+ const grove=new Image();
+ grove.src='assets/grove-grip.webp';
  for(const [key,build] of Object.entries({tiger,hainan:gibbon,wuyi})){
    const scene=document.querySelector('.scene[data-park="'+key+'"]');
    if(!scene)continue;
@@ -367,6 +318,6 @@
    }
    new MutationObserver(sync).observe(scene,{attributes:true,attributeFilter:['class']});
    document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);
-   photo.decode().then(()=>{ready=true;sync()},()=>{});
+   Promise.all([photo.decode(),key==='hainan'?grove.decode():null]).then(()=>{ready=location.protocol!=="file:";sync()},()=>{});
  }
 })();

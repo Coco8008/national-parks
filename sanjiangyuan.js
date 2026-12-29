@@ -82,6 +82,8 @@ function mountExpeditionCards() {
   const buttons=cards.map(([name,,x,y,w,h],i)=>{
     const button=control(work,'查看'+name,x/8.76,y/4.92,w/8.76,h/4.92,()=>showCard(i));
     button.classList.add('species-choice');
+    const [cx,cy,angle]=[[601,240,-4],[763,261,-.6],[925,261,0],[1086,261,1.4],[602,440,-1],[763,440,0],[926,439,0],[1089,438,1]][i];
+    Object.assign(button.style,{left:cx/16.72+'%',top:cy/9.41+'%',width:'9.52%',height:(i<4?19.5:14.6)+'%',transform:'rotate('+angle+'deg)'});
     return button;
   });
   showCard(0);
@@ -131,6 +133,8 @@ const viewer=document.querySelector('#photo-view');
 function showPhotograph(index) {
   const source='assets/sanjiangyuan/photographs/'+(index+1)+'.jpg';
   const image=viewer.querySelector('img');
+  image.style.transform=index===10?'scale(1.16)':'';
+  image.style.transformOrigin='50% 0';
   image.src=source;
   image.alt=photoLabels[index];
   viewer.querySelector('h3').textContent=index<8 ? '摄影作品' : index<11 ? '镜头之外的更尕' : '人物资料';
@@ -253,6 +257,10 @@ function mountLeopard() {
   hint.hidden = true;
   tracks.setAttribute('aria-controls', hint.id);
   work.append(hint);
+  const cover=document.createElement('span');
+  cover.className='hot snow-film';
+  Object.assign(cover.style,{left:'3.53%',top:'75.43%',width:'14.42%',height:'15.92%',pointerEvents:'none'});
+  work.append(cover);
   control(work,'调研视频',1.6,73.1,17.3,24.2,()=>{
     stopLeopardCall();
     playResearchFilm(researchFilms[2]);
@@ -296,6 +304,10 @@ function mountRocks() {
       schedule(8000);
     });
     button.classList.add('rock-choice');
+    const tag=document.createElement('span');
+    tag.textContent='0'+(i+1);
+    tag.style.left=(([229,530,818,1104][i]/1672*100-x)/17*100)+'%';
+    button.append(tag);
     return button;
   });
   control(work,'调研视频',77.3,58.8,16.5,7.8,()=>{
@@ -341,7 +353,7 @@ work.addEventListener('touchend',event=>{
 // Bounds of the illustrated buttons, in percentages of the exhibit artwork.
 const stampPositions=[
   [85.85,80.53,13.35,8.11],
-  [8.9,86.7,10.9,5.7],
+  [8.9,86.42,10.9,5.7],
   [81.65,86.7,16,7.6],
   [77.97,81.95,18.04,8.92],
   [14.38,85.98,14.95,7.91]
@@ -396,8 +408,10 @@ function openWork(i) {
     work.append(button);
   }
   if(!work.open)work.showModal();
+  prepareArtwork(work,[work,...work.querySelectorAll('img:not([hidden])')]);
 }
 document.querySelector('#stamps').onclick=()=>notice(collected.size?'已收集：'+[...collected].sort().map(i=>works[i][0]).join('、'):'打开作品，点击「收下贴纸」即可收藏。');
-hallFrame.select(0);drawStamps();
+drawStamps();
 const requestedWork = new URLSearchParams(location.search).get('work');
 if (/^[1-5]$/.test(requestedWork)) openWork(Number(requestedWork)-1);
+else hallFrame.select(0);

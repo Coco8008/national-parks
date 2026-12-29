@@ -10,7 +10,7 @@ const bookPages = [
   },
   {
     art: 'dove', orientation: 'portrait', photos: [],
-    video: {src: 'assets/book/dove-film.mp4', title: '同守鸽子花，共筑万年家'},
+    video: {src: 'assets/book/dove-film.mp4?v=2', title: '同守鸽子花，共筑万年家'},
     views: [
       ['珙桐枝叶', '枝头垂落的白色苞片像一双展开的翅膀，“鸽子花”的名字就藏在这个轮廓里。'],
       ['苞片细部', '沿着白色苞片向内看，中央圆球状的部分才是花序。把这两处一起记进观察手账。']
@@ -31,13 +31,13 @@ const bookPages = [
     video: {src:'assets/book/patrol-film.mp4', title:'巡一山青绿，护万物生境'},
     views: [
       ['巡护现场示意', '顺着溪谷观察树干上的红外相机，再在林缘寻找动物的轮廓。'],
-      ['夜视线索示意', '对照羚牛的角形与体态，试着说明自己辨认动物的依据。此图为展览插画。']
+      ['红外相机观察', '观察三张红外相机照片的炭笔转绘图，从耳朵、角和毛色辨认动物。']
     ],
     text: '回龙沟的手提箱把巡护记录、生境科普卡和动植物展板放在一起。一次辨认可以从一个轮廓开始：在影像里找出特征，再回到图鉴核对。'
   },
   {
     art: 'mine', orientation: 'portrait', photos: [],
-    video: {src: 'assets/book/mine-film.mp4', title: '从矿工到“护山人”：盐井村的共建共享之路'},
+    video: {src: 'assets/book/mine-film.mp4?v=2', title: '从矿工到“护山人”：盐井村的共建共享之路'},
     views: [
       ['矿山记忆', '从矿灯照亮的洞口望向轨道，想一想，这些矿石曾怎样被运出山里。'],
       ['山地修复', '把视线移到坡面：整地、栽植、照料。两幅场景之间，藏着守山人日复一日的工作。']

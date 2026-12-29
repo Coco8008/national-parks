@@ -7,7 +7,8 @@
 #bamboo-tea{left:66.8%;top:47%;width:28%;height:27%}
 #bamboo-take{left:74.4%;top:76%;width:20%;height:20%}
 #bamboo-take:disabled{left:74.6%;top:86.9%;width:10%;height:6.1%;background:#f5e4be;border-radius:1em;font-weight:bold;font-size:1.55cqw}
-#woven-strip{position:absolute;left:17%;top:65.15%;width:45%;height:5%;pointer-events:none;mask-image:linear-gradient(to right,#000 36.8%,transparent 36.8% 44.7%,#000 44.7% 63.9%,transparent 63.9% 72.4%,#000 72.4% 90.2%,transparent 90.2% 98.6%,#000 98.6%)}
+/* Measured at both ends of the course in the 1672 x 941 artwork. */
+#woven-strip{position:absolute;left:17%;top:65.09%;width:45%;height:5.35%;pointer-events:none;clip-path:polygon(0 0,37.83% 0,37.83% 100%,45.72% 100%,45.72% 0,65.23% 0,65.50% 100%,73.28% 100%,73.01% 0,90.96% 0,91.36% 100%,0 100%)}
 #woven-strip i{display:block;height:100%;width:var(--woven);background:url(assets/book/woven-paper.png) left center / auto 100% repeat-x;box-shadow:0 1px 2px #67512c55}
 #weave-handle{position:absolute;left:1%;top:62.6%;width:31.5%;height:11%;cursor:grab;touch-action:none;user-select:none;z-index:3}
 #weave-handle:active{cursor:grabbing}

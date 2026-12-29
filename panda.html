@@ -1,4 +1,7 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大熊猫国家公园 · 五件手提箱作品</title><link rel="stylesheet" href="research-album.css"><script src="research-album.js"></script><link rel="stylesheet" href="orientation.css?v=rotate2"><script defer src="orientation.js?v=rotate2"></script><link rel="preload" as="image" href="assets/hall-stamps-paper.png" fetchpriority="high"><link rel="stylesheet" href="navigation.css?v=stamps1"><link rel="stylesheet" href="panda.css"><link rel="stylesheet" href="book.css?v=paper3"><link rel="stylesheet" href="field.css"><link rel="stylesheet" href="mine.css?v=paper3"><link rel="stylesheet" href="bamboo.css?v=paper11"><link rel="stylesheet" href="park-hall.css?v=paperNav5"><link rel="stylesheet" href="hall.css?v=stamp3"><link rel="stylesheet" href="research-film.css"></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<link rel="stylesheet" href="interaction.css?v=parks1229g"><script src="interaction.js?v=parks1229g"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="orientation.js?v=parks1229g"></script><title>大熊猫国家公园 · 五件手提箱作品</title><link rel="stylesheet" href="research-album.css?v=parks1229g"><script src="research-album.js?v=parks1229g"></script><link rel="preload" as="image" href="assets/hall-stamps-paper.png" fetchpriority="high"><link rel="stylesheet" href="navigation.css?v=parks1229g"><link rel="stylesheet" href="panda.css?v=parks1229g"><link rel="stylesheet" href="book.css?v=parks1229g"><link rel="stylesheet" href="field.css?v=parks1229g"><link rel="stylesheet" href="mine.css?v=parks1229g"><link rel="stylesheet" href="bamboo.css?v=parks1229g"><link rel="stylesheet" href="park-hall.css?v=parks1229g"><link rel="stylesheet" href="hall.css?v=parks1229g"><link rel="stylesheet" href="research-film.css?v=parks1229g"></head><body>
 <main class="panorama hall" id="hall" aria-label="大熊猫国家公园"></main>
 <dialog id="book" aria-labelledby="full">
   <div id="page-surface">
@@ -41,16 +44,16 @@
     </div>
   </section>
   <section id="patrol-exhibit" hidden aria-label="循迹回龙沟，万物共青山">
-    <img loading="lazy" src="assets/book/patrol-quiz.png" alt="循迹回龙沟，万物共青山。观察左下方的夜视示意图，辨认镜头里的动物。">
+    <img loading="lazy" src="assets/book/patrol-quiz.png" alt="循迹回龙沟，万物共青山。观察左下方的动物影像，辨认图片里的动物。">
     <button id="patrol-back" aria-label="返回展厅"></button>
-    <button id="patrol-observe" aria-label="放大查看夜视示意图" aria-haspopup="dialog"></button>
+    <button id="patrol-observe" aria-label="放大查看动物影像" aria-haspopup="dialog"><img alt=""></button>
+    <div id="field-switch"><button id="field-prev" aria-label="上一张"></button><span id="field-count" aria-live="polite"></span><button id="field-next" aria-label="下一张"></button></div>
     <button id="patrol-film-open" aria-label="播放调研视频《巡一山青绿，护万物生境》" aria-haspopup="dialog"></button>
-    <div role="group" aria-label="镜头里是哪种动物？">
-      <button class="patrol-choice" aria-label="川金丝猴" aria-pressed="false"></button>
-      <button class="patrol-choice" aria-label="羚牛" aria-pressed="false"></button>
-      <button class="patrol-choice" aria-label="野猪" aria-pressed="false"></button>
+    <div id="field-question" aria-hidden="true">图片里是哪种动物？</div>
+    <div id="field-quiz" role="group" aria-label="图片里是哪种动物？">
+      <button>中华鬣羚</button><button>大熊猫</button><button>扭角羚</button>
+      <p id="patrol-feedback" role="status"></p>
     </div>
-    <p id="patrol-feedback" role="status"></p>
     <button id="patrol-take" aria-label="收下林间红外相机贴纸"></button>
   </section>
   <section id="mine-scene" hidden aria-label="守山人的跨界 · 矿山记忆与熊猫新篇">
@@ -90,10 +93,14 @@
   <form method="dialog"><button class="card-cross" aria-label="‹ 返回作品">×</button></form>
   <h2 id="bamboo-note-title"></h2><p id="bamboo-note-copy"></p>
 </dialog>
-<dialog id="patrol-card" aria-label="放大查看夜视示意图">
+<dialog id="patrol-card" aria-label="放大查看动物影像">
   <form method="dialog"><button class="card-cross" aria-label="关闭大图">×</button></form>
-  <img loading="lazy" src="assets/book/patrol-clue.png" alt="林间动物的夜视示意图">
-  <p>展览示意图</p>
+  <img loading="lazy" alt="林间动物的动物影像">
+  <div class="record-nav">
+    <button id="record-prev">‹ 上一张</button>
+    <p aria-live="polite"></p>
+    <button id="record-next">下一张 ›</button>
+  </div>
 </dialog>
 <dialog id="ore-note" aria-labelledby="ore-title">
   <form method="dialog"><button class="card-cross" aria-label="关闭磷矿石卡片">×</button></form>
@@ -120,4 +127,4 @@
 </dialog>
 
 <dialog id="diary-photo" aria-labelledby="photo-title"><header><h2 id="photo-title"></h2><form method="dialog"><button class="card-cross" aria-label="返回">×</button></form></header><img alt=""></dialog>
-<dialog id="notes"><button id="dismiss" class="card-cross" aria-label="‹　返回展厅">×</button><h2>我的手记</h2><p id="status"></p><ul id="list"></ul></dialog><script src="panda-data.js"></script><script src="book-data.js?v=patrol1"></script><script src="park-hall.js?v=paperNav5"></script><script src="panda.js?v=stamp3"></script><script src="book.js?v=hall12"></script><script src="research-film.js"></script><script src="mine.js?v=sharedfilm1"></script><script src="bamboo.js?v=paper11"></script><script src="game-panel.js?v=cover2"></script></body></html>
+<dialog id="notes"><button id="dismiss" class="card-cross" aria-label="‹　返回展厅">×</button><h2>我的手记</h2><p id="status"></p><ul id="list"></ul></dialog><script src="panda-data.js?v=parks1229g"></script><script src="book-data.js?v=parks1229g"></script><script src="park-hall.js?v=parks1229g"></script><script src="panda.js?v=parks1229g"></script><script src="book.js?v=parks1229g"></script><script src="research-film.js?v=parks1229g"></script><script src="mine.js?v=parks1229g"></script><script src="bamboo.js?v=parks1229g"></script><script src="game-panel.js?v=parks1229g"></script></body></html>

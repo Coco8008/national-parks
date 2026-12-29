@@ -1,10 +1,35 @@
-#view-entry{position:fixed;inset:0;margin:auto;border:0;background:#faf1d9;color:#284431;padding:24px 36px;border-radius:9px;text-align:center;font:600 18px/1.4 "Songti SC",serif;width:max-content;max-width:90vw;height:max-content}
-#view-entry::backdrop{background:#1c3229de}
-#view-entry button{font:inherit;color:#fff5df;background:#32523c;padding:9px 20px;border:0;border-radius:5px}
-#view-entry p{margin:0}
-#view-entry p:not([hidden]){display:block;margin:0 0 15px}
-#view-entry button{min-height:44px;cursor:pointer}
-div#view-entry{z-index:2147483647;box-shadow:0 0 0 150vmax #1c3229fa}
-@media(orientation:portrait) and (pointer:coarse){
- #view-entry::backdrop{background:#233e30}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#18332b}
+#landscape-view{
+ position:fixed;top:50%;left:50%;border:0;display:block;
+ transform:translate(-50%,-50%);
+ width:min(100vw,177.77778vh);height:min(100vh,56.25vw);
+ width:min(100vw,177.77778dvh);height:min(100dvh,56.25vw);
+}
+/* 系统已转为横屏时，只缩放同一画布，不再次旋转或重载。 */
+@media (orientation:portrait){
+ #landscape-view{
+  width:min(100vh,177.77778vw);height:min(100vw,56.25vh);
+  width:min(100dvh,177.77778vw);height:min(100vw,56.25dvh);
+  transform:translate(-50%,-50%) rotate(90deg);
+ }
+}
+
+#rotation-note:not([hidden]){
+ position:fixed;left:50%;top:15%;transform:translate(-50%,-50%);
+ display:flex;align-items:center;gap:10px;padding:7px 19px 7px 7px;
+ background:rgba(20,30,27,.92);color:white;border:1px solid #ffffff30;
+ border-radius:40px;box-shadow:0 3px 14px #0003;
+ font:500 16px/1.5 system-ui,sans-serif;white-space:nowrap;
+ pointer-events:none;user-select:none;
+}
+/* 微信横屏两边空间足够时，把提示放在画外。 */
+@media (min-aspect-ratio: 43/20) and (min-height:380px), (min-aspect-ratio: 9/4) and (min-height:300px){
+ #rotation-note:not([hidden]){
+  top:50%;left:calc(75% + 44.444vh);left:calc(75% + 44.444dvh);
+  flex-direction:column;padding:14px 9px;border-radius:18px;font-size:14px;
+ }
+}
+@media (max-aspect-ratio: 8/3) and (min-aspect-ratio: 43/20) and (min-height:380px), (max-aspect-ratio: 8/3) and (min-aspect-ratio: 9/4) and (min-height:300px){
+ #rotation-note:not([hidden]){width:54px;padding:9px 4px;font-size:13px;text-align:center;white-space:normal;gap:4px}
+ #rotation-note svg{width:44px;height:44px}
 }

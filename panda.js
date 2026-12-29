@@ -7,7 +7,12 @@ const intros = [
   '沿巡护员的足迹，在红外影像里寻找林间动物。',
   '守山人在旧矿坡上栽下新苗，我们从这里追寻矿区复绿的足迹。'
 ];
-let active=0;
+const initialExhibit=new Map([['#bamboo',0],['#dove',1],['#book',1],['#map',2],['#patrol',3],['#mine',4]]).get(location.hash);
+let active=initialExhibit??0;
+function prepareBook(){
+  const surface=document.querySelector(['#bamboo-exhibit','#dove-spread img','#map-exhibit img','#patrol-exhibit img','#mine-scene'][active]);
+  prepareArtwork(get('book'),[surface]);
+}
 
 let collected=new Set();
 try{collected=new Set(JSON.parse(localStorage.getItem('pandaStickers')||'[]').filter(n=>Number.isInteger(n)&&n>=0&&n<5))}catch{}
@@ -39,6 +44,7 @@ function updateExhibit(i){
   get('dove-spread').hidden = !isDove;
   get('book').classList.toggle('dove-edition', isDove);
   get('book').setAttribute('aria-label', pandaWorks[i].title);
+  if(get("book").open)prepareBook();
   const work = pandaWorks[i];
   heading(get('full'), work.title);
   get('description').textContent = bookPages[i].text;

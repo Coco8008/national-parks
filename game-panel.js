@@ -4,8 +4,8 @@
   const parks = [
     {key:'sanjiangyuan', name:'三江源', storage:'sanjiangyuan-stamps', ids:numbered, game:'chiru', title:'藏羚羊迁徙之旅'},
     {key:'panda', name:'大熊猫', storage:'pandaStickers', ids:numbered, game:'panda', title:'熊猫家园排雷行动'},
-    {key:'tiger', name:'东北虎豹'},
-    {key:'hainan', name:'海南热带雨林', storage:'hainan-stamps', game:'hainan', title:'雨林躲猫猫', ids:['journal','wildlife','tea','adventure','ranger']},
+    {key:'tiger', name:'东北虎豹', storage:'tiger-stamps', ids:numbered},
+    {key:'hainan', name:'海南热带雨林', storage:'hainan-stamps', game:'hainan', title:'雨林摄影师', ids:['journal','wildlife','tea','adventure','ranger']},
     {key:'wuyi', name:'武夷山', storage:'wuyi-stamps', ids:['journal','forest','scroll','tea','ranger']}
   ];
   function count(park) {
@@ -60,8 +60,8 @@
         }
         const frame = document.createElement('iframe');
         frame.title = park.title;
-        const framed = ['chiru','panda'].includes(park.game);
-        frame.src = 'games/' + park.game + '/index.html' + (framed ? '?exhibit=1' : '');
+        const framed = ['chiru','panda','hainan'].includes(park.game);
+        frame.src = 'games/' + park.game + '/index.html?v=parks4' + (framed ? '&exhibit=1' : '');
         if (framed) frame.dataset.exhibit = park.key;
         frame.allowFullscreen = true;
         title.textContent = frame.title;

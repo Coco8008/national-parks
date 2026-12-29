@@ -1,18 +1,22 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>国家公园 · 手提箱快闪行动展览系列</title><link rel="stylesheet" href="research-album.css"><script src="research-album.js"></script><link rel="stylesheet" href="orientation.css?v=rotate2"><script defer src="orientation.js?v=rotate2"></script>
-<link rel="stylesheet" href="navigation.css?v=stamps1"><link rel="stylesheet" href="home.css?v=motion1">
-<link rel="stylesheet" href="contact.css?v=linen2">
-<link rel="stylesheet" href="packing.css?v=8"><body data-home><script src="packing.js?v=8"></script>
+<html lang="zh-CN"><meta charset="utf-8">
+<link rel="stylesheet" href="interaction.css?v=parks1229g"><script src="interaction.js?v=parks1229g"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="orientation.js?v=parks1229g"></script>
+<script>if(new URLSearchParams(location.search).get('panel')==='events'){document.documentElement.hidden=true;location.replace('events.html'+location.hash)}</script>
+<title>国家公园 · 手提箱快闪行动展览系列</title><link rel="stylesheet" href="research-album.css?v=parks1229g"><script src="research-album.js?v=parks1229g"></script>
+<link rel="stylesheet" href="navigation.css?v=parks1229g"><link rel="stylesheet" href="home.css?v=parks1229g">
+<link rel="stylesheet" href="contact.css?v=parks1229g">
+<link rel="stylesheet" href="packing.css?v=parks1229g"><body data-home><script src="packing.js?v=parks1229g"></script>
 <div class="home-frame"><main>
 <div id="scenes" aria-hidden="true"></div><div class="shade"></div>
 <header><button class="brand" id="home">手提箱快闪行动展览系列 <span>｜ 国家公园科普宣传推介活动</span></button>
 <nav aria-label="主导航"><button data-page="hall">线上展览</button><button data-page="events">线下快闪</button><button id="game">小游戏</button><button data-page="contact">联系我们</button></nav></header>
-<section class="hero"><h1 id="park">大熊猫国家公园</h1>
+<section class="hero"><h1 id="park">三江源国家公园</h1>
 <div class="intro"><p>2021年，我国正式设立首批五个国家公园：三江源、大熊猫、东北虎豹、海南热带雨林和武夷山。从雪域高原到热带雨林，它们守护着中国最具代表性的自然生态系统。</p>
 <p>值此首批国家公园设立5周年之际，由青年学子组成的探访队伍奔赴五座国家公园，开展实地调研。我们记录自然、聆听社区，探寻生态保护与地方发展的共生实践，并将所见所闻制成科普手提箱和微视频，让国家公园的故事走进校园与社区。</p>
 <p>愿这场跨越山海的探访，让更多人看见、了解国家公园，也让每一次相遇成为守护的开始。</p></div>
-<button id="invite" class="enter" data-page="hall">走进熊猫的家园！</button></section>
+<button id="invite" class="enter" data-page="hall">看水从哪里来！</button></section>
 <div class="dock" id="dock" role="group" aria-label="选择国家公园"></div><img class="rim" src="assets/rim.png" alt="">
 </main></div><dialog id="panel" aria-labelledby="heading"><button class="close" aria-label="关闭">×</button><h2 id="heading"></h2><div id="content"></div>
 </dialog>
@@ -37,7 +41,7 @@
  <form id="feedback-form"><textarea id="feedback-text" aria-label="反馈内容" required maxlength="1500" placeholder="演示窗口，内容不会发送或保存"></textarea>
  <p role="alert" id="feedback-error"></p><button class="send-feedback">点击发送</button></form>
 </dialog>
-<script src="panda-data.js"></script><script>
+<script src="panda-data.js?v=parks1229g"></script><script>
 const names=['三江源','大熊猫','东北虎豹','海南热带雨林','武夷山'];
 const invites=['看水从哪里来！','走进熊猫的家园！','去追一次虎踪！','到雨林中去！','探秘武夷山！'];
 const works=[
@@ -50,14 +54,13 @@ pandaWorks.map(work=>work.title),
 const $=id=>document.getElementById(id);
 const keys=['sanjiangyuan','panda','tiger','hainan','wuyi'];
 const initial=keys.indexOf(location.hash.slice(1));
-let selected=initial<0?1:initial;
+let selected=initial<0?0:initial;
 const scenes=[],tabs=[],caseIcons=[];
 function showCase(i){
  const tab=tabs[i];
  const pair=caseIcons[i];
  const wanted=i===selected?'open':'closed';
- const other=wanted==='open'?'closed':'open';
- const icon=pair[wanted].naturalWidth?pair[wanted]:pair[other];
+ const icon=pair[wanted];
  if(!icon.naturalWidth || tab.firstElementChild===icon) return;
  const current=tab.querySelector('img');
  if(current) current.replaceWith(icon);
@@ -81,8 +84,8 @@ names.forEach((name,i)=>{
  scene.className='scene';
  scene.dataset.park=keys[i];
  const art=new Image();
- art.alt='';
- art.src=i===0?'assets/park0-river.png':'assets/park'+i+'.jpg'+(['','?v=bamboo-pose','','?v=crown','?v=wuyi-goldwing'][i]);
+ art.alt='';art.fetchPriority=i===selected?'high':'low';
+ art.src=i===0?'assets/park0-river-fur.webp':i===2?'assets/park2-fur.webp':i===3?'assets/park3-grip.webp':i===4?'assets/park4-matte.webp':'assets/park1.jpg?v=bamboo-pose';
  scene.append(art);$('scenes').append(scene);scenes.push(scene);
  const tab=document.createElement('button');tab.className='tab';
 
@@ -96,7 +99,7 @@ names.forEach((name,i)=>{
    icon.alt='';
    icon.fetchPriority=state===(i===selected?'open':'closed')?'high':'low';
    icon.onload=()=>showCase(i);
-   icon.src='assets/cases/'+i+'-'+state+'.png'+(i===0?'?v=trim2':i===1 && state==='open'?'?v=whole-panda':'');
+   icon.src=i===3 && state==='open'?'assets/cases/3-open-honey.png':'assets/cases/'+i+'-'+state+'.png'+(i===0?'?v=trim2':i===1 && state==='open'?'?v=whole-panda':'');
  }
 });
 select(selected);
@@ -125,6 +128,7 @@ function show(page){
  if(page==='hall'){try{const seen=new Set(JSON.parse(localStorage.getItem('parkVisits')||'[]'));seen.add(selected);localStorage.setItem('parkVisits',JSON.stringify([...seen]))}catch{}}
  if(page==='hall' && selected===0){location.href='sanjiangyuan.html';return}
  if(page==='hall' && selected===1){location.href='panda.html?v=tour2';return}
+ if(page==='hall' && keys[selected]==='tiger'){location.href='tiger.html';return}
  if(page==='hall' && keys[selected]==='hainan'){location.href='hainan.html';return}
  if(page==='hall' && keys[selected]==='wuyi'){location.href='wuyi.html';return}
  if(page==='contact'){ $('contact-menu').showModal(); return; }
@@ -143,8 +147,8 @@ function show(page){
 }
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));
 const panelName = new URLSearchParams(location.search).get('panel');
-if (panelName==='events') location.replace('events.html'+location.hash);
+
 if (panelName==='contact') show(panelName);
-$('home').onclick=()=>select(1);
+$('home').onclick=()=>select(0);
 document.querySelector('.close').onclick=()=>$('panel').close();
-</script><script src="game-panel.js?v=cover2"></script><script src="contact.js?v=linen2"></script><script src="games/panda/panda-motion.js?v=home1"></script><script src="home-chiru.js?v=river2"></script><script src="home-wildlife.js?v=goldwing6"></script></html>
+</script><script src="game-panel.js?v=parks1229g"></script><script src="contact.js?v=parks1229g"></script><script src="games/panda/panda-motion.js?v=parks1229g"></script><script src="home-chiru.js?v=parks1229g"></script><script src="home-wildlife.js?v=parks1229g"></script></html>

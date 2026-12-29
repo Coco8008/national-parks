@@ -3,20 +3,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>国家公园 · 横屏展览</title>
-<style>
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#233e30}
-iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none;transform-origin:0 0}
-@media(orientation:portrait){
- iframe{width:100vh;width:100dvh;height:100vw;left:100%;transform:rotate(90deg)}
-}
-</style>
+<link rel="stylesheet" href="orientation.css?v=parks1229g">
 <body>
 <iframe title="国家公园线上展览" id="landscape-view" allowfullscreen></iframe>
+<div id="rotation-note" role="status" hidden>
+  <svg aria-hidden="true" viewBox="0 0 64 64" width="54" height="54">
+    <circle cx="32" cy="32" r="31" fill="#ffffff" fill-opacity=".13" stroke="#ffffff" stroke-opacity=".22"/>
+    <path d="M41 42a14 14 0 1 1 4.9-12" fill="none" stroke="#c5c7c6" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M41.8 29h8.4q1.2 0 .6 1l-4.1 5.7q-.7 1-1.4 0L41.2 30q-.6-1 .6-1" fill="#c5c7c6"/>
+    <path d="M28.5 33v-5a3.6 3.6 0 0 1 7.2 0v.6" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"/>
+    <rect x="26" y="32" width="12" height="7.5" rx="1.4" fill="white"/>
+  </svg>
+  <span>请锁定<span style="display:inline-block">屏幕旋转</span></span>
+</div>
 <script>
   let page = '';
   try { page = decodeURIComponent(location.hash.slice(1)); } catch {}
-  if (!/^(index|events|hainan|panda|panda-game|sanjiangyuan|wuyi)\.html([?#]|$)/.test(page)) page = 'index.html';
+  if (!/^(index|events|hainan|panda|panda-game|sanjiangyuan|tiger|wuyi)\.html([?#]|$)/.test(page)) page = 'index.html';
   document.getElementById('landscape-view').src = page;
+
+  // iOS 不公开方向锁状态，仅在视口由竖变横时提醒。
+  if (/iPhone/i.test(navigator.userAgent)) {
+    const landscape = matchMedia('(orientation: landscape)');
+    const note = document.getElementById('rotation-note');
+    let timer;
+    function updateNote() {
+      clearTimeout(timer);
+      note.hidden = !landscape.matches;
+      if (!note.hidden) timer = setTimeout(() => { note.hidden = true; }, 5000);
+    }
+    if (landscape.addEventListener) landscape.addEventListener('change', updateNote);
+    else landscape.addListener(updateNote);
+    addEventListener('pagehide', () => { clearTimeout(timer); note.hidden = true; });
+  }
 </script>
 </body>
 </html>

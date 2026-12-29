@@ -46,6 +46,9 @@
     m.fillStyle=blend;
     m.fillRect(0,0,mask.width,mask.height);
     c.drawImage(mask,0,0);
+    // The moving leaf layer ends above the gripping paw.
+    c.fillStyle='black';
+    c.fill(new Path2D('M64 414H210L246 444L268 550H64Z'));
     c.globalCompositeOperation='destination-in';
     for(const axis of ['x','y']){
       const horizontal=axis==='x';
@@ -202,6 +205,13 @@
     base.height=surface.height;
     back.setTransform(g.getTransform());
     back.drawImage(patch,932,0);
+    // Join the upper claw to the pad, keeping the small gap between digits.
+    back.save();
+    back.fillStyle='#352820';
+    back.fill(new Path2D('M1144 478Q1157 487 1154 503L1149 507Q1150 494 1141 487Z'));
+    back.fillStyle='#bc8e5e';
+    back.fill(new Path2D('M1144 480 Q1158 491 1152 503 Q1151 490 1144 480Z'));
+    back.restore();
     last=-1;
   }
   function pulse(t,start,width){

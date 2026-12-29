@@ -13,7 +13,7 @@ function showAdventure(stage) {
     <button class="task-answer choice-one"><span></span></button>
     <button class="task-answer choice-two"><span></span></button>
     <p class="task-result" role="status"></p>
-    <button class="forest-film" aria-haspopup="dialog" aria-label="播放普法视频《雨林Online》">▶ 普法视频</button>`;
+    <button class="forest-film" aria-haspopup="dialog" aria-label="播放普法视频《雨林Online》">普法视频</button>`;
   const answers = [...stage.querySelectorAll('.task-answer')];
   const result = stage.querySelector('.task-result');
   let index = 0;

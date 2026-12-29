@@ -77,20 +77,52 @@ for (const edge of document.querySelectorAll('.page-edge')) {
   edge.onclick = () => turnPage(edge.classList.contains('following') ? 1 : -1);
 }
 book.addEventListener('close', () => moveCart(0));
-if (location.hash === '#mine') { select(4); book.showModal() }
 
-if (location.hash === '#map') { select(2); book.showModal() }
 
 get('patrol-film-open').onclick = () => playResearchFilm(bookPages[3].video);
-const patrolChoices = document.querySelectorAll('.patrol-choice');
-for (const choice of patrolChoices) {
-  choice.onclick = () => {
-    for (const item of patrolChoices) item.setAttribute('aria-pressed', String(item === choice));
-    get('patrol-feedback').textContent = choice.getAttribute('aria-label') === '羚牛'
-      ? '答对了，是羚牛。' : '再看看头顶的角，试一次。';
-  };
+const records = [
+  ['大熊猫','圆耳朵，黑眼圈','看看黑眼圈'],
+  ['扭角羚','弯角，肩背隆起','留意弯曲的双角'],
+  ['中华鬣羚','短角，颈背有鬃毛','看看短角和鬃毛']
+];
+const choices = [...get('field-quiz').querySelectorAll('button')];
+const guesses = [];
+let recordIndex = 0;
+function showRecord(index) {
+  recordIndex = (index + records.length) % records.length;
+  const [name, fact, hint] = records[recordIndex];
+  const guess = guesses[recordIndex];
+  const number = recordIndex + 1;
+  const count = number + ' / ' + records.length;
+  const label = '炭笔转绘' + ' · ' + count;
+  get('field-count').textContent = count;
+  for (const img of document.querySelectorAll('#patrol-observe img,#patrol-card img')) {
+    const src = 'assets/book/field-record-' + number + '.jpg?v=charcoal2';
+    if (img.getAttribute('src') !== src) img.src = src;
+    img.alt = label;
+  }
+  get('patrol-card').querySelector('.record-nav p').textContent = count;
+  choices.forEach(btn => btn.setAttribute('aria-pressed',String(btn.textContent === guess)));
+  get('patrol-feedback').textContent = !guess ? '' : guess === name ? '答对了！' + fact : hint + '，再试试';
 }
+choices.forEach(btn => btn.onclick = () => {
+  guesses[recordIndex] = btn.textContent;
+  showRecord(recordIndex);
+});
+for (const prefix of ['field', 'record']) {
+  get(prefix + '-prev').onclick = () => showRecord(recordIndex - 1);
+  get(prefix + '-next').onclick = () => showRecord(recordIndex + 1);
+}
+function resetFieldQuiz() {
+  guesses.length = 0;
+  showRecord(0);
+}
+resetFieldQuiz();
+book.addEventListener('close', resetFieldQuiz);
+const patrolExhibit = get('patrol-exhibit');
+new MutationObserver(() => {
+  if (patrolExhibit.hidden && (guesses.length || recordIndex)) resetFieldQuiz();
+}).observe(patrolExhibit, {attributes:true, attributeFilter:['hidden']});
 get('patrol-back').onclick = () => book.close();
 get('patrol-observe').onclick = () => get('patrol-card').showModal();
 get('patrol-take').onclick = () => get('take').click();
-if (location.hash === '#patrol') { select(3); book.showModal() }

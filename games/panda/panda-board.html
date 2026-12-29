@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><script src="../../game-panel.js?v=stamps1" data-park="panda"></script>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../interaction.css?v=parks4"><script src="../../interaction.js?v=parks4"></script>
+<script src="../../game-panel.js?v=parks4" data-park="panda"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="image" href="assets/forest-frames.png">
 <link rel="preload" as="image" href="assets/patrol-scenes.png">
@@ -167,14 +169,14 @@ body > .wrap{max-width:none;padding:0}
 #toast{bottom:5%;background:#20302a;color:#fff;visibility:hidden;opacity:0;transition:.2s}
 #toast.on{opacity:1;visibility:visible}
 </style>
-<link rel="stylesheet" href="board-effects.css">
-<link rel="stylesheet" href="score.css">
-<link rel="stylesheet" href="fieldbook.css">
-<link rel="stylesheet" href="mobile-board.css">
+<link rel="stylesheet" href="board-effects.css?v=parks4">
+<link rel="stylesheet" href="score.css?v=parks4">
+<link rel="stylesheet" href="fieldbook.css?v=parks4">
+<link rel="stylesheet" href="mobile-board.css?v=parks4">
 <style>
  .actions button {line-height:1.2}
 #clock {font-variant-numeric:tabular-nums;letter-spacing:0}
-</style><link rel="stylesheet" href="paper-game.css?v=guide2"></head>
+</style><link rel="stylesheet" href="paper-game.css?v=parks4"></head>
 <body>
 
 <!-- 手记、巡护数据和棋盘共用同一套邮票。原型中的线稿保留供下载。 -->
@@ -496,9 +498,9 @@ body > .wrap{max-width:none;padding:0}
   </div>
   <button id="rulesClose">返回棋盘</button>
 </dialog>
-<script src="paper-effects.js"></script>
-<script src="board-effects.js"></script>
-<script src="score.js"></script>
+<script src="paper-effects.js?v=parks4"></script>
+<script src="board-effects.js?v=parks4"></script>
+<script src="score.js?v=parks4"></script>
 <script>
 document.addEventListener('toggle',function(event){
   if(window.parent!==window && event.target.tagName==='DIALOG'){

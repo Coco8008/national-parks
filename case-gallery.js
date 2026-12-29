@@ -53,6 +53,7 @@ function openWork(i) {
   document.querySelector('#work-intro').textContent = item.intro;
   renderStamps();
   if (!work.open) work.showModal();
+  if(illustrated)prepareArtwork(work,[stage,...stage.querySelectorAll('img:not([hidden])')]);
 }
 function turn(step) { openWork((active + step + works.length) % works.length); }
 work.querySelector('.previous').onclick = () => turn(-1);
