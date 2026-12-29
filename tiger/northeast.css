@@ -1,6 +1,6 @@
 
 *{box-sizing:border-box}
-body:has(.hall){font-family:"Songti SC","STSong",serif;--hall-scenery:url(../assets/park2-coat.webp?v=coatcb63d0);background-color:#173a38}
+body:has(.hall){font-family:"Songti SC","STSong",serif;--hall-scenery:url(../assets/park2-coat.webp?v=matte2b8daa);background-color:#173a38}
 .hall{background:url("media/hall.webp") center/100% 100% no-repeat;--accent:#204d40;--ink:#163c35;--name-ink:#3e311c;--name-paper:#f4cf88;--return-paper:#214d40;--hall-font:"Songti SC","Noto Serif CJK SC","SimSun","STSong",serif}
 .hall #icons span,.stamp{position:relative;background:#f5e5c9!important;overflow:hidden}
 .hall #icons span:before,.stamp:before{content:"";position:absolute;inset:0;margin:auto;width:96%;aspect-ratio:1;background:var(--art) var(--pos)/var(--size) auto no-repeat;clip-path:var(--cut)}
