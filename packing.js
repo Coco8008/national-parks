@@ -1,7 +1,7 @@
 (() => {
   const query = new URLSearchParams(location.search);
   const preview = query.get('intro') === '1';
-  if (top !== window || query.has('panel') || query.get('intro') === '0' ||
+  if ((top !== window && window.frameElement?.id !== 'landscape-view') || query.has('panel') || query.get('intro') === '0' ||
       (!preview && (location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward'))) return;
   const root = document.createElement('div');
   root.id = 'packing';
