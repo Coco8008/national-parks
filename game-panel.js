@@ -61,7 +61,7 @@
         const frame = document.createElement('iframe');
         frame.title = park.title;
         const framed = ['chiru','panda','hainan'].includes(park.game);
-        frame.src = 'games/' + park.game + '/index.html?v=parks4' + (framed ? '&exhibit=1' : '');
+        frame.src = 'games/' + park.game + '/index.html?v=fast45c' + (framed ? '&exhibit=1' : '');
         if (framed) frame.dataset.exhibit = park.key;
         frame.allowFullscreen = true;
         title.textContent = frame.title;

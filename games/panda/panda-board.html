@@ -5,8 +5,8 @@
 <link rel="stylesheet" href="../../interaction.css?v=parks4"><script src="../../interaction.js?v=parks4"></script>
 <script src="../../game-panel.js?v=parks4" data-park="panda"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preload" as="image" href="assets/forest-frames.png">
-<link rel="preload" as="image" href="assets/patrol-scenes.png">
+<link rel="preload" as="image" href="assets/forest-frames.webp">
+<link rel="preload" as="image" href="assets/patrol-scenes.webp">
 <title>熊猫家园排雷行动 · 大熊猫国家公园</title>
 <script>if(window.parent!==window)document.documentElement.classList.add('embedded-game');</script>
 <style>
@@ -55,9 +55,9 @@ body > .wrap{max-width:none;padding:0}
 .journal,.guide{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
 /* 同一张图集的上半幅是巡护地图，下方分别是行走和抱竹的熊猫。 */
 #play{
-  --art:url(assets/patrol-atlas.png);
+  --art:url(assets/patrol-atlas.webp);
   --paper:url(assets/book/paper.jpg);
-  --hills:url(assets/patrol-scenes.png);
+  --hills:url(assets/patrol-scenes.webp);
   --contours:url(assets/contours.svg);
 }
 .cover{
@@ -169,14 +169,14 @@ body > .wrap{max-width:none;padding:0}
 #toast{bottom:5%;background:#20302a;color:#fff;visibility:hidden;opacity:0;transition:.2s}
 #toast.on{opacity:1;visibility:visible}
 </style>
-<link rel="stylesheet" href="board-effects.css?v=parks4">
-<link rel="stylesheet" href="score.css?v=parks4">
-<link rel="stylesheet" href="fieldbook.css?v=parks4">
+<link rel="stylesheet" href="board-effects.css?v=fast45c">
+<link rel="stylesheet" href="score.css?v=fast45c">
+<link rel="stylesheet" href="fieldbook.css?v=fast45c">
 <link rel="stylesheet" href="mobile-board.css?v=parks4">
 <style>
  .actions button {line-height:1.2}
 #clock {font-variant-numeric:tabular-nums;letter-spacing:0}
-</style><link rel="stylesheet" href="paper-game.css?v=parks4"></head>
+</style><link rel="stylesheet" href="paper-game.css?v=fast45c"></head>
 <body>
 
 <!-- 手记、巡护数据和棋盘共用同一套邮票。原型中的线稿保留供下载。 -->
@@ -191,11 +191,11 @@ body > .wrap{max-width:none;padding:0}
     </filter>
     <symbol id="stamp-bamboo" viewBox="0 0 65 70">
       <use href="#stamp-base" color="#c0d295"/>
-      <image href="assets/stamp0.png" width="65" height="70" clip-path="url(#shoot)"/>
+      <image href="assets/stamp0.webp" width="65" height="70" clip-path="url(#shoot)"/>
     </symbol>
     <symbol id="stamp-dove" viewBox="0 0 65 70">
       <use href="#stamp-base" color="#dfc8d9"/>
-      <image href="assets/stamp1.png" width="65" height="70" clip-path="url(#flower)"/>
+      <image href="assets/stamp1.webp" width="65" height="70" clip-path="url(#flower)"/>
     </symbol>
     <!-- 三种道具的纸层、色板和插图同时用于票面与放大动画。 -->
     <linearGradient id="brass" x2=".38" y2="1">

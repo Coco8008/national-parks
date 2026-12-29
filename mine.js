@@ -97,7 +97,7 @@ function showRecord(index) {
   const label = '炭笔转绘' + ' · ' + count;
   get('field-count').textContent = count;
   for (const img of document.querySelectorAll('#patrol-observe img,#patrol-card img')) {
-    const src = 'assets/book/field-record-' + number + '.jpg?v=charcoal2';
+    const src = 'assets/book/field-record-' + number + '.webp?v=charcoal2';
     if (img.getAttribute('src') !== src) img.src = src;
     img.alt = label;
   }

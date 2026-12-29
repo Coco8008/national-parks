@@ -17,7 +17,7 @@
 #art-stage .draw-task {inset:4% 5% auto auto;width:18%;height:13%}
 /* Let the original card paper show around the edges of the replaceable artwork. */
 #art-stage .task-question {
-  background:#fae8ce url(assets/hainan/paper.png) center/8cqw;
+  background:#fae8ce url(assets/hainan/paper.webp) center/8cqw;
   mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);
   mask-composite:intersect;
 }
@@ -29,7 +29,7 @@
 }
 #art-stage .task-art {position:absolute;left:60.3%;top:40.5%;width:29.2%;height:21.8%;pointer-events:none}
 #art-stage .task-art.replacement {
-  background:#fae8d7 url(assets/hainan/paper.png) center/8cqw;
+  background:#fae8d7 url(assets/hainan/paper.webp) center/8cqw;
   isolation:isolate;
   -webkit-mask-image:radial-gradient(ellipse 71% 72%,black 84%,transparent);
   mask-image:radial-gradient(ellipse 71% 72%,black 84%,transparent)
@@ -37,7 +37,7 @@
 #art-stage .task-art img {position:relative;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.13) brightness(1.19) grayscale(.08);mask-image:radial-gradient(ellipse 70% 67%,black 82%,transparent)}
 #art-stage .task-answer {top:62.8%;height:7.5%;width:13.5%}
 .choice-one {left:59.9%}.choice-two {left:74.9%}
-#art-stage .task-answer span {display:inline-block;background:#f6e6c8 url(assets/hainan/paper.png) center/8cqw;font-size:2cqw;line-height:1.2;padding:0 .2em}
+#art-stage .task-answer span {display:inline-block;background:#f6e6c8 url(assets/hainan/paper.webp) center/8cqw;font-size:2cqw;line-height:1.2;padding:0 .2em}
 #art-stage .task-answer[aria-pressed=true] {outline:.16cqw solid #526b42;outline-offset:-.35cqw;border-radius:3cqw}
 #art-stage .task-result {position:absolute;left:58.9%;top:71%;width:32%;margin:0;text-align:center;font:bold 1.42cqw/1.4 "Songti SC",serif;color:#30432c}
 #art-stage .task-answer span {-webkit-text-stroke:.026em currentColor;font-weight:900}
@@ -78,7 +78,7 @@
 .tea-name {
   position:absolute;transform:translate(-36%,calc(-100% - 1.8cqw));pointer-events:none;
   white-space:nowrap;padding:.26em .72em .32em;border-radius:.72em .62em .67em .55em;
-  background:#faebcd url(assets/hainan/paper.png) center/8cqw;
+  background:#faebcd url(assets/hainan/paper.webp) center/8cqw;
   color:#213f2b;font:800 2.34cqw/1.15 'Songti SC',serif;
   box-shadow:inset 0 .08cqw .12cqw #fff9e9,0 .15cqw .25cqw #42372355;
 }
@@ -89,7 +89,7 @@
 }
 #work #art-stage .ranger-film {
   left:84.2%;top:4.55%;width:13.6%;height:7.05%;
-  background:#fae8cc url(assets/hainan/paper.png) center/8cqw;
+  background:#fae8cc url(assets/hainan/paper.webp) center/8cqw;
   border-radius:2cqw;box-shadow:inset 0 .09cqw .12cqw #fff8e3,0 .12cqw .21cqw #53432655;
   line-height:1.2;text-align:center;
 }
@@ -125,7 +125,7 @@
 #work[data-scene=wildlife] #art-stage {background-image:url(assets/hainan/atlas-paper.webp)}
 #work.illustrated[data-scene=journal] #collect {
   inset:90.4% auto auto 40.8%;width:8.65%;height:5.25%;
-  background:#fae8cc url(assets/hainan/paper.png) center/8cqw;
+  background:#fae8cc url(assets/hainan/paper.webp) center/8cqw;
   color:#203924;border-radius:1.6cqw;font-size:1.46cqw;
   box-shadow:inset 0 .09cqw .13cqw #fff9eb,0 .16cqw .25cqw #151e13a6;
 }

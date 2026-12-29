@@ -61,6 +61,11 @@
       const figure = document.createElement('figure');
       const img = new Image();
       img.alt = photo.alt ?? '';
+      if (photo.mobile && photo.width > 768) {
+        // Reserve more source pixels for landscape photos cropped into tall frames.
+        img.sizes = visible.length === 1 ? '50vw' : '32vw';
+        img.srcset = photo.mobile + ' 768w, ' + photo.src + ' ' + photo.width + 'w';
+      }
       img.src = photo.src;
       figure.append(img);
       return figure;

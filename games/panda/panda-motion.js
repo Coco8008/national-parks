@@ -244,7 +244,7 @@
     if(active){layout();animate(performance.now())}
   }
   photo.src=home ? home.querySelector('img').src : new URL('assets/park1.jpg',root);
-  clean.src=new URL('assets/panda-clean.png',root);
+  clean.src=new URL('assets/panda-clean.webp',root);
   Promise.all([photo.decode(),clean.decode()]).then(()=>{
     prepareBase();
     eyelids.push(eyeTexture(1156,327),eyeTexture(1316,268));

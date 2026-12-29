@@ -32,7 +32,7 @@ function control(parent, label, x, y, w, h, action) {
   return button;
 }
 const hallFrame=createParkHall({
-  stampImages:works.map((_,i)=>'assets/sanjiangyuan/stamp'+i+'.png'),
+  stampImages:works.map((_,i)=>'assets/sanjiangyuan/stamp'+i+'.webp'),
   root:hall,key:'sanjiangyuan',items:works.map(([title,intro])=>({title,intro})),
   exhibit:work,onSelect:()=>{},onOpen:openWork
 });
@@ -73,7 +73,7 @@ function mountExpeditionCards() {
     caption.textContent=name;
     if(file){
       display.dataset.species=file;
-      picture.src='assets/sanjiangyuan/species/'+file+'.jpg?v=fieldcards3';
+      picture.src='assets/sanjiangyuan/species/'+file+'.webp?v=fieldcards3';
       picture.alt=name;
       display.style.setProperty('--species-art','url("'+picture.src+'")');
     }
@@ -294,7 +294,7 @@ function mountRocks() {
     selected = index;
     const number = '0' + (index + 1);
     lens.dataset.rock = number;
-    lens.style.backgroundImage = 'url(assets/sanjiangyuan/rock-' + number + '.jpg?v=geodil1)';
+    lens.style.backgroundImage = 'url(assets/sanjiangyuan/rock-' + number + '.webp?v=geodil1)';
     lens.setAttribute('aria-label','标本 ' + number + ' 的放大纹理');
     buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)));
   }
@@ -365,7 +365,7 @@ function openWork(i) {
   hallFrame.select(i);
   work.replaceChildren();
   const imageVersion = i===0 ? '?v=rockfold2' : i===4 ? '?v=fieldcards3' : i===2 ? '?v=ridge-final' : '';
-  work.style.backgroundImage='url(assets/sanjiangyuan/0'+(i+1)+'.jpg'+imageVersion+')';
+  work.style.backgroundImage='url(assets/sanjiangyuan/0'+(i+1)+'.webp'+imageVersion+')';
   const [name,,backX,backY]=works[i];
   work.setAttribute('aria-label',name+'作品预览');
   control(work,'返回展厅',backX,backY,i===4?21:16,13,()=>work.close());

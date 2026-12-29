@@ -4,7 +4,7 @@ const rainforestNotes = [
 const rainforestMessages = ['让种子落回泥土里','把鸟鸣留给清晨','愿山风常绿','愿溪水常清','让幼苗慢慢长大','我会轻轻走过','只带走雨林的记忆','下次再来听雨'];
 const messageLines = ['让种子\n落回泥土里','把鸟鸣\n留给清晨','愿山风\n常绿','愿溪水\n常清','让幼苗\n慢慢长大','我会\n轻轻走过','只带走\n雨林的记忆','下次\n再来听雨'];
 const souvenirKey = 'hainan-journal-souvenir';
-const noteImage = id => 'assets/hainan/note-' + id + '.png';
+const noteImage = id => 'assets/hainan/note-' + id + '.webp';
 
 function showRainforestJournal(stage) {
   let saved;

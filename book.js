@@ -126,7 +126,7 @@ for (const button of document.querySelectorAll('[data-photo]')) {
     const key = button.dataset.photo;
     const dialog = get('diary-photo');
     const photo = dialog.querySelector('img');
-    photo.src = 'assets/field/diary-' + key + '.png';
+    photo.src = 'assets/field/diary-' + key + '.webp';
     photo.alt = diaryCaptions[key];
     get('photo-title').textContent = diaryCaptions[key];
     dialog.showModal();

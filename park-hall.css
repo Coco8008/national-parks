@@ -9,8 +9,8 @@ body:has(.hall[data-park="panda"]){--hall-scenery:url(assets/park1.jpg?v=bamboo-
   container-type:inline-size;isolation:isolate;clip-path:none;margin:auto;color:var(--ink);
   background:var(--clean) center/100% 100%;font-family:var(--hall-font);
 }
-.hall[data-park=panda]{--clean:url(assets/hall-panda-clean.jpg);--name-paper:#c4ce91}
-.hall[data-park=sanjiangyuan]{--clean:url(assets/hall-sanjiangyuan-clean.jpg);--ink:#1a3840;--accent:#254b50;--name-paper:#acd1ea;--return-paper:#305c82;--name-ink:#193e60;--return-rim:#d3e3ed}
+.hall[data-park=panda]{--clean:url(assets/hall-panda-clean.webp);--name-paper:#c4ce91}
+.hall[data-park=sanjiangyuan]{--clean:url(assets/hall-sanjiangyuan-clean.webp);--ink:#1a3840;--accent:#254b50;--name-paper:#acd1ea;--return-paper:#305c82;--name-ink:#193e60;--return-rim:#d3e3ed}
 .hall *{box-sizing:border-box}
 .hall :is(button,a){font:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:transparent;text-decoration:none;touch-action:manipulation}
 .hall :is(button,a):focus-visible{outline:3px solid #b56e22;outline-offset:-3px}

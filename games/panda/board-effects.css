@@ -30,7 +30,7 @@ body:has(> .pop-art) #msg{opacity:0}
 .medallion{
   position:absolute;inset:0;border-radius:50%;overflow:hidden;
   border:.34vw solid #fff0c9;box-shadow:0 0 0 .1vw #b5833f;
-  background:#173924 url(assets/patrol-scenes.png) no-repeat 0 0 / 300% 100%;
+  background:#173924 url(assets/patrol-scenes.webp) no-repeat 0 0 / 300% 100%;
 }
 .medallion::after{
   content:"";position:absolute;inset:1.6%;border:1px solid #f8d59199;
@@ -45,11 +45,11 @@ body:has(> .pop-art) #msg{opacity:0}
 
 /* 四格逐帧插画。咬合快，花苞舒展稍慢。 */
 .fx-dove .medallion{
-  background:url(assets/paper-bloom.png) 0 0/200% 200% no-repeat;
+  background:url(assets/paper-bloom.webp) 0 0/200% 200% no-repeat;
   border-color:#dfaf50;box-shadow:0 0 0 1px #81541f,inset 0 0 0 2px #133d30;
 }
 .fx-bamboo .medallion{
-  background: url(assets/paper-bite.png) 0 0/200% 200% no-repeat;
+  background: url(assets/paper-bite.webp) 0 0/200% 200% no-repeat;
   border-color:#dfaf50;box-shadow:0 0 0 1px #81541f,inset 0 0 0 2px #133d30;
   animation:bite 1.28s steps(1,end) forwards
 }

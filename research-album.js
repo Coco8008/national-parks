@@ -15,7 +15,7 @@ function openResearchAlbum(key, parkName) {
       const photo = new Image();
       photo.loading = 'lazy';
       photo.alt = parkName + '实践调研照片，第' + i + '张';
-      photo.src = 'assets/research-photos/' + key + '/' + i + '.jpg';
+      photo.src = 'assets/research-photos/' + key + '/' + i + '.webp';
       const frame = document.createElement('figure');
       frame.append(photo);
       photos.append(frame);

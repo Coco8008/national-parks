@@ -79,7 +79,7 @@
 #work[data-scene="journal"] form { top: calc(3.7% + 10px); }
 #work[data-scene="journal"] #collect::before {
   content: ''; position: absolute; inset: 0;
-  background: url(assets/wuyi/exhibits/journal-photos-sticker.png) center / contain no-repeat;
+  background: url(assets/wuyi/exhibits/journal-photos-sticker.webp) center / contain no-repeat;
   filter: drop-shadow(.06cqw .16cqw .12cqw #4d402a55);
 }
 .journal-prints { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

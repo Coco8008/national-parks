@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s);
 const hall=$('.hall'), work=$('#work'), detail=$('#detail'), content=$('#content'), viewer=$('#viewer');
 const base='tiger/media/';
 const asset=file=>file.startsWith('album/')
-  ? 'assets/research-photos/tiger/'+file.slice(6)
+  ? 'assets/research-photos/tiger/'+file.slice(6).replace(/\.jpg$/i,'.webp')
   : base+(window.tigerMedia[file]||file);
 const items=[
   ['打开，遇见森林精灵','跟着讲解员认识东北虎和东北豹，看看反盗猎模型。','东北虎','把看不见的虎豹讲给公众听'],

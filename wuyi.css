@@ -3,7 +3,7 @@ body:has(.hall[data-park="wuyi"]) {
   font-family: "Songti SC", "STSong", serif;
 }
 .hall[data-park="wuyi"] {
-  --clean: url(assets/wuyi/hall.jpg?v=tea-spacing);
+  --clean: url(assets/wuyi/hall.webp?v=tea-spacing);
   --name-paper: #b16a55;
   --name-ink: #fff2db;
   --return-paper: #465e50;

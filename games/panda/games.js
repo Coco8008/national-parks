@@ -13,7 +13,7 @@ start.onclick = () => {
   welcome.hidden = true;
   playing.hidden = false;
   window.scrollTo(0,0);
-  board.src = 'panda-board.html#play';
+  board.src = 'panda-board.html?v=fast45c#play';
   back.focus({preventScroll:true});
 };
 back.onclick = () => {

@@ -15,7 +15,7 @@ function readStamps() {
 let stamps = readStamps();
 const hall = createParkHall({
   root: document.querySelector('#hall'), key: parkKey, items: works, exhibit: work,
-  stampImages: works.map(w => assetDir + w.id + '-stamp.png' + (parkKey === 'hainan' ? '?v=porcelain3' : parkKey === 'wuyi' ? '?v=exhibit-stickers' : '')),
+  stampImages: works.map(w => assetDir + w.id + '-stamp.webp' + (parkKey === 'hainan' ? '?v=porcelain3' : parkKey === 'wuyi' ? '?v=exhibit-stickers' : '')),
   onSelect: () => {}, onOpen: openWork
 });
 function renderStamps() {

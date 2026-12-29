@@ -16,8 +16,8 @@
   document.body.append(root);
   const find = s => root.querySelector('.'+s);
   const layout=find('layout'), box=find('box'), lid=find('hinge'), count=find('count');
+  layout.style.visibility='hidden';
   const valley=find('valley'), ground=find('ground'), drops=find('drops');
-  const portrait=matchMedia('(pointer: coarse) and (orientation: portrait)');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame, raf, finished=false, elapsed=0, last, ready=false, loaded=0;
   const assets = ['hills-layered','case-smooth','items'].map(name=>{
@@ -42,7 +42,15 @@
     }
     window.dispatchEvent(new Event('packed'));
   }
-  const timeout=setTimeout(finish,16000);
+  function retry(){
+    if(finished)return;
+    const button=document.createElement('button');
+    button.textContent='加载较慢，点此重试';
+    button.style.cssText='position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:#fff5df;color:#264834;padding:.6em 1em;border-radius:2em;white-space:nowrap';
+    button.onclick=()=>location.reload();
+    if(!root.querySelector('button'))root.append(button);
+  }
+  const timeout=setTimeout(retry,16000);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')finish()},{once:true});
   window.addEventListener('pagehide',finish,{once:true});
 
@@ -79,10 +87,15 @@
     const rim=frame.querySelector('.rim');
     frame.inert=true;
     const critical=[frame.querySelector('.scene.on img'),rim,...caseIcons.map((pair,i)=>i===selected?pair.open:pair.closed)];
-    Promise.allSettled(critical.map(im=>waitImage(im).then(()=>loaded++))).then(()=>ready=true);
-    await Promise.all(assets.map(waitImage));
+    const introReady=Promise.all(assets.map(waitImage));
+    Promise.all([introReady,...critical.map(im=>waitImage(im).then(()=>loaded++))]).then(()=>{
+      ready=true;
+      clearTimeout(timeout);
+      root.querySelector('button')?.remove();
+    },retry);
+    await introReady;
     if(finished)return;
-    clearTimeout(timeout);
+    layout.style.visibility='visible';
     // Keep the hinge's entire texture in its own plane during the 3D turn.
     const inner=find('inside').getContext('2d');
     inner.translate(-530,-180);
@@ -101,10 +114,10 @@
         g.drawImage(assets[0],xs[i],ys[j],xs[i+1]-xs[i],ys[j+1]-ys[j],X[i],Y[j],X[i+1]-X[i],Y[j+1]-Y[j]);
     }
     // Keep packing while the home assets load, then let the last piece land.
-    const interval=210, flight=910, closing=480, settle=420;
-    const sweepDuration=560;
+    const interval=145, flight=655, closing=450, settle=380;
+    const sweepDuration=500, hold=500;
     const opening=320, zoomDuration=450;
-    const minItems=17, packingTime=(minItems-1)*interval+flight+40;
+    const minItems=10, packingTime=(minItems-1)*interval+flight+40;
     let next=0, serial=0, side=Math.random()<.5?1:-1, lastLanding=0;
     let closeAt=Infinity;
     const reflection=document.createElement('div');
@@ -114,7 +127,7 @@
       if(finished)return;
       const dt=Math.min(now-(last??now),80);
       last=now;
-      if(portrait.matches||document.hidden){raf=requestAnimationFrame(draw);return}
+      if(document.hidden){raf=requestAnimationFrame(draw);return}
       elapsed+=dt;
       const time=elapsed;
       const w=root.clientWidth,h=root.clientHeight;
@@ -127,7 +140,7 @@
       if(reduced){
         drops.hidden=true;
         count.textContent=Math.round(loaded/critical.length*100)+'%';
-        if(elapsed>8500 || (ready&&elapsed>450))return finish();
+        if(ready&&elapsed>450)return finish();
         raf=requestAnimationFrame(draw);return;
       }
       // Alternate sides to keep successive silhouettes apart. Never drift laterally.
@@ -141,7 +154,7 @@
         side=-side;
         serial++;
         next+=interval;
-        if(serial>=minItems && (ready||time>=8500))closeAt=lastLanding+40;
+        if(serial>=minItems && ready)closeAt=lastLanding+40;
       }
       let flash=0;
       for(const {piece,canvas,x,h:height,i,start,duration,spin} of layers){
@@ -157,7 +170,7 @@
         flash=Math.max(flash,smooth((p-.68)/.29));
       }
       const closedAt=closeAt+closing, sweepAt=closedAt+settle;
-      const openAt=sweepAt+sweepDuration;
+      const openAt=sweepAt+sweepDuration+hold;
       const closeProgress=clamp((time-closeAt)/closing);
       const close=smooth(closeProgress), open=smooth((time-openAt)/opening);
       const zoom=1-Math.pow(1-clamp((time-openAt)/zoomDuration),2);
@@ -202,5 +215,5 @@
     }
     raf=requestAnimationFrame(draw);
   }
-  document.addEventListener('DOMContentLoaded',()=>run().catch(finish),{once:true});
+  document.addEventListener('DOMContentLoaded',()=>run().catch(retry),{once:true});
 })();

@@ -13,12 +13,14 @@ const eventStations = [
       },
       {
         "src": "assets/events/campus/bjfu-104726.jpg",
+        "mobile": "assets/events/campus/bjfu-104726-mobile.webp",
         "alt": "观众驻足观看武夷山国家公园展板",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/campus/bjfu-160224.jpg",
+        "mobile": "assets/events/campus/bjfu-160224-mobile.webp",
         "alt": "观众在午后阳光下参观国家公园手提箱展览",
         "width": 1440,
         "height": 1080
@@ -31,18 +33,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/campus/campus-03.jpg",
+        "mobile": "assets/events/campus/campus-03-mobile.webp",
         "alt": "同学们驻足观看手提箱展品",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/campus/campus-01.jpg",
+        "mobile": "assets/events/campus/campus-01-mobile.webp",
         "alt": "树荫下的户外展台全景",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/campus/campus-04.jpg",
+        "mobile": "assets/events/campus/campus-04-mobile.webp",
         "alt": "观众在展桌旁交流",
         "width": 1440,
         "height": 1080
@@ -55,18 +60,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/campus/campus-16.jpg",
+        "mobile": "assets/events/campus/campus-16-mobile.webp",
         "alt": "学生近距离观看展品",
         "width": 1080,
         "height": 1440
       },
       {
         "src": "assets/events/campus/campus-13.jpg",
+        "mobile": "assets/events/campus/campus-13-mobile.webp",
         "alt": "展台上打开的手提箱",
         "width": 1080,
         "height": 1440
       },
       {
         "src": "assets/events/campus/campus-14.jpg",
+        "mobile": "assets/events/campus/campus-14-mobile.webp",
         "alt": "教学楼内的活动现场",
         "width": 1080,
         "height": 1440
@@ -79,18 +87,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/campus/campus-38.jpg",
+        "mobile": "assets/events/campus/campus-38-mobile.webp",
         "alt": "观众围在展台前观看",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/campus/campus-37.jpg",
+        "mobile": "assets/events/campus/campus-37-mobile.webp",
         "alt": "参观者与讲解人员交流",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/campus/campus-39.jpg",
+        "mobile": "assets/events/campus/campus-39-mobile.webp",
         "alt": "展桌上的模型和图册",
         "width": 1440,
         "height": 1080
@@ -103,18 +114,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/campus/campus-05.jpg",
+        "mobile": "assets/events/campus/campus-05-mobile.webp",
         "alt": "铺有红色桌布的室内展台",
         "width": 1024,
         "height": 1365
       },
       {
         "src": "assets/events/campus/campus-07.jpg",
+        "mobile": "assets/events/campus/campus-07-mobile.webp",
         "alt": "观众听取展品介绍",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/campus/campus-06.jpg",
+        "mobile": "assets/events/campus/campus-06-mobile.webp",
         "alt": "打开的展箱与作品",
         "width": 1440,
         "height": 1080
@@ -127,18 +141,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/campus/campus-12.jpg",
+        "mobile": "assets/events/campus/campus-12-mobile.webp",
         "alt": "同学们在展台前参观",
         "width": 1080,
         "height": 1440
       },
       {
         "src": "assets/events/campus/campus-09.jpg",
+        "mobile": "assets/events/campus/campus-09-mobile.webp",
         "alt": "桌上的手提箱展品",
         "width": 1024,
         "height": 1365
       },
       {
         "src": "assets/events/campus/campus-10.jpg",
+        "mobile": "assets/events/campus/campus-10-mobile.webp",
         "alt": "印有五园图案的宣传折页",
         "width": 1024,
         "height": 1365
@@ -151,18 +168,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/campus/bucea-cases.jpg",
+        "mobile": "assets/events/campus/bucea-cases-mobile.webp",
         "alt": "打开的科普手提箱及箱内的展品和屏幕",
         "width": 1707,
         "height": 1280
       },
       {
         "src": "assets/events/campus/campus-27.jpg",
+        "mobile": "assets/events/campus/campus-27-mobile.webp",
         "alt": "学生在户外展台交流",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/campus/campus-25.jpg",
+        "mobile": "assets/events/campus/campus-25-mobile.webp",
         "alt": "活动现场的讲解互动",
         "width": 1440,
         "height": 1080
@@ -175,18 +195,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/campus/campus-20.jpg",
+        "mobile": "assets/events/campus/campus-20-mobile.webp",
         "alt": "学生在展台体验展品",
         "width": 1080,
         "height": 1440
       },
       {
         "src": "assets/events/campus/campus-17.jpg",
+        "mobile": "assets/events/campus/campus-17-mobile.webp",
         "alt": "科普活动现场讲解",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/campus/campus-23.jpg",
+        "mobile": "assets/events/campus/campus-23-mobile.webp",
         "alt": "蓝色帐篷下的活动现场",
         "width": 1440,
         "height": 1080
@@ -199,18 +222,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/campus/campus-32.jpg",
+        "mobile": "assets/events/campus/campus-32-mobile.webp",
         "alt": "学生与老师一起观察展品",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/campus/campus-33.jpg",
+        "mobile": "assets/events/campus/campus-33-mobile.webp",
         "alt": "室内展台上的手提箱",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/campus/campus-34.jpg",
+        "mobile": "assets/events/campus/campus-34-mobile.webp",
         "alt": "观众听取讲解",
         "width": 1440,
         "height": 1080
@@ -225,18 +251,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-04.jpg",
+        "mobile": "assets/events/community/community-04-mobile.webp",
         "alt": "东王庄社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-02.jpg",
+        "mobile": "assets/events/community/community-02-mobile.webp",
         "alt": "东王庄社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-07.jpg",
+        "mobile": "assets/events/community/community-07-mobile.webp",
         "alt": "东王庄社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -251,12 +280,14 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-08.jpg",
+        "mobile": "assets/events/community/community-08-mobile.webp",
         "alt": "桃城区刘家台村东润风景社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-09.jpg",
+        "mobile": "assets/events/community/community-09-mobile.webp",
         "alt": "桃城区刘家台村东润风景社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -271,18 +302,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-12.jpg",
+        "mobile": "assets/events/community/community-12-mobile.webp",
         "alt": "南园社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-11.jpg",
+        "mobile": "assets/events/community/community-11-mobile.webp",
         "alt": "南园社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-10.jpg",
+        "mobile": "assets/events/community/community-10-mobile.webp",
         "alt": "南园社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -297,12 +331,14 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-16.jpg",
+        "mobile": "assets/events/community/community-16-mobile.webp",
         "alt": "沙埔头社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-17.jpg",
+        "mobile": "assets/events/community/community-17-mobile.webp",
         "alt": "沙埔头社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -317,18 +353,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-19.jpg",
+        "mobile": "assets/events/community/community-19-mobile.webp",
         "alt": "滨河社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-18.jpg",
+        "mobile": "assets/events/community/community-18-mobile.webp",
         "alt": "滨河社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-21.jpg",
+        "mobile": "assets/events/community/community-21-mobile.webp",
         "alt": "滨河社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -343,6 +382,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-22.jpg",
+        "mobile": "assets/events/community/community-22-mobile.webp",
         "alt": "福华社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -357,6 +397,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-23.jpg",
+        "mobile": "assets/events/community/community-23-mobile.webp",
         "alt": "福南社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -371,18 +412,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-25.jpg",
+        "mobile": "assets/events/community/community-25-mobile.webp",
         "alt": "赤尾社区手提箱展览现场",
         "width": 1080,
         "height": 1440
       },
       {
         "src": "assets/events/community/community-24.jpg",
+        "mobile": "assets/events/community/community-24-mobile.webp",
         "alt": "赤尾社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-26.jpg",
+        "mobile": "assets/events/community/community-26-mobile.webp",
         "alt": "赤尾社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -397,12 +441,14 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-27.jpg",
+        "mobile": "assets/events/community/community-27-mobile.webp",
         "alt": "中堂镇袁鹤路社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-28.jpg",
+        "mobile": "assets/events/community/community-28-mobile.webp",
         "alt": "中堂镇袁鹤路社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -417,18 +463,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-30.jpg",
+        "mobile": "assets/events/community/community-30-mobile.webp",
         "alt": "加思栏花园手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-32.jpg",
+        "mobile": "assets/events/community/community-32-mobile.webp",
         "alt": "加思栏花园手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-31.jpg",
+        "mobile": "assets/events/community/community-31-mobile.webp",
         "alt": "加思栏花园手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -443,18 +492,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-33.jpg",
+        "mobile": "assets/events/community/community-33-mobile.webp",
         "alt": "区华利前社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-34.jpg",
+        "mobile": "assets/events/community/community-34-mobile.webp",
         "alt": "区华利前社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-35.jpg",
+        "mobile": "assets/events/community/community-35-mobile.webp",
         "alt": "区华利前社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -469,6 +521,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-36.jpg",
+        "mobile": "assets/events/community/community-36-mobile.webp",
         "alt": "南湾巷社区手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -483,6 +536,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-37.jpg",
+        "mobile": "assets/events/community/community-37-mobile.webp",
         "alt": "夜呣巷社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -497,12 +551,14 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-38.jpg",
+        "mobile": "assets/events/community/community-38-mobile.webp",
         "alt": "巴掌围社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-39.jpg",
+        "mobile": "assets/events/community/community-39-mobile.webp",
         "alt": "巴掌围社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -517,6 +573,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-40.jpg",
+        "mobile": "assets/events/community/community-40-mobile.webp",
         "alt": "恋爱巷社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -531,12 +588,14 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-41.jpg",
+        "mobile": "assets/events/community/community-41-mobile.webp",
         "alt": "殷皇子社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-42.jpg",
+        "mobile": "assets/events/community/community-42-mobile.webp",
         "alt": "殷皇子社区手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -551,6 +610,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-43.jpg",
+        "mobile": "assets/events/community/community-43-mobile.webp",
         "alt": "罗宪新街健辉大厦手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -571,12 +631,14 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-46.jpg",
+        "mobile": "assets/events/community/community-46-mobile.webp",
         "alt": "罗结地巷社区手提箱展览现场",
         "width": 1080,
         "height": 1440
       },
       {
         "src": "assets/events/community/community-45.jpg",
+        "mobile": "assets/events/community/community-45-mobile.webp",
         "alt": "罗结地巷社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -591,12 +653,14 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-48.jpg",
+        "mobile": "assets/events/community/community-48-mobile.webp",
         "alt": "群发花园手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-49.jpg",
+        "mobile": "assets/events/community/community-49-mobile.webp",
         "alt": "群发花园手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -611,6 +675,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-50.jpg",
+        "mobile": "assets/events/community/community-50-mobile.webp",
         "alt": "苏亚利斯博士大马路湖畔名门手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -625,18 +690,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-53.jpg",
+        "mobile": "assets/events/community/community-53-mobile.webp",
         "alt": "葡京路葡京酒店附近桥公共空间手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-52.jpg",
+        "mobile": "assets/events/community/community-52-mobile.webp",
         "alt": "葡京路葡京酒店附近桥公共空间手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-51.jpg",
+        "mobile": "assets/events/community/community-51-mobile.webp",
         "alt": "葡京路葡京酒店附近桥公共空间手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -651,6 +719,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-54.jpg",
+        "mobile": "assets/events/community/community-54-mobile.webp",
         "alt": "风顺堂社区手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -665,18 +734,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-57.jpg",
+        "mobile": "assets/events/community/community-57-mobile.webp",
         "alt": "龙嵩正街社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-55.jpg",
+        "mobile": "assets/events/community/community-55-mobile.webp",
         "alt": "龙嵩正街社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-56.jpg",
+        "mobile": "assets/events/community/community-56-mobile.webp",
         "alt": "龙嵩正街社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -691,18 +763,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-76.jpg",
+        "mobile": "assets/events/community/community-76-mobile.webp",
         "alt": "花王堂区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-58.jpg",
+        "mobile": "assets/events/community/community-58-mobile.webp",
         "alt": "花王堂区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-74.jpg",
+        "mobile": "assets/events/community/community-74-mobile.webp",
         "alt": "花王堂区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -717,18 +792,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-78.jpg",
+        "mobile": "assets/events/community/community-78-mobile.webp",
         "alt": "望德堂区手提箱展览现场",
         "width": 1085,
         "height": 1440
       },
       {
         "src": "assets/events/community/community-77.jpg",
+        "mobile": "assets/events/community/community-77-mobile.webp",
         "alt": "望德堂区手提箱展览现场",
         "width": 1440,
         "height": 1101
       },
       {
         "src": "assets/events/community/community-79.jpg",
+        "mobile": "assets/events/community/community-79-mobile.webp",
         "alt": "望德堂区手提箱展览现场",
         "width": 1440,
         "height": 1095
@@ -743,6 +821,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-80.jpg",
+        "mobile": "assets/events/community/community-80-mobile.webp",
         "alt": "云虹花园手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -757,12 +836,14 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-81.jpg",
+        "mobile": "assets/events/community/community-81-mobile.webp",
         "alt": "兴关南巷2号小区手提箱展览现场",
         "width": 1218,
         "height": 1292
       },
       {
         "src": "assets/events/community/community-82.jpg",
+        "mobile": "assets/events/community/community-82-mobile.webp",
         "alt": "兴关南巷2号小区手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -777,6 +858,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-83.jpg",
+        "mobile": "assets/events/community/community-83-mobile.webp",
         "alt": "兴关路13号小区手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -791,6 +873,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-84.jpg",
+        "mobile": "assets/events/community/community-84-mobile.webp",
         "alt": "兴关路社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -805,6 +888,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-85.jpg",
+        "mobile": "assets/events/community/community-85-mobile.webp",
         "alt": "加州阳光新城手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -819,6 +903,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-86.jpg",
+        "mobile": "assets/events/community/community-86-mobile.webp",
         "alt": "嘉润路12号院手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -833,6 +918,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-87.jpg",
+        "mobile": "assets/events/community/community-87-mobile.webp",
         "alt": "市南路102号小区手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -847,6 +933,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-88.jpg",
+        "mobile": "assets/events/community/community-88-mobile.webp",
         "alt": "成黔小区手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -861,12 +948,14 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-89.jpg",
+        "mobile": "assets/events/community/community-89-mobile.webp",
         "alt": "环南巷20号小区手提箱展览现场",
         "width": 1080,
         "height": 1440
       },
       {
         "src": "assets/events/community/community-90.jpg",
+        "mobile": "assets/events/community/community-90-mobile.webp",
         "alt": "环南巷20号小区手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -881,6 +970,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-91.jpg",
+        "mobile": "assets/events/community/community-91-mobile.webp",
         "alt": "瑞金南路348号院手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -895,6 +985,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-92.jpg",
+        "mobile": "assets/events/community/community-92-mobile.webp",
         "alt": "神奇路社区手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -909,6 +1000,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-93.jpg",
+        "mobile": "assets/events/community/community-93-mobile.webp",
         "alt": "翠微小学社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -923,6 +1015,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-94.jpg",
+        "mobile": "assets/events/community/community-94-mobile.webp",
         "alt": "解放路370号仁和园手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -937,6 +1030,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-95.jpg",
+        "mobile": "assets/events/community/community-95-mobile.webp",
         "alt": "贵铁新村社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -951,6 +1045,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-96.jpg",
+        "mobile": "assets/events/community/community-96-mobile.webp",
         "alt": "贵铁新苑社区手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -965,6 +1060,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-97.jpg",
+        "mobile": "assets/events/community/community-97-mobile.webp",
         "alt": "青云巷6号院手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -979,6 +1075,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-98.jpg",
+        "mobile": "assets/events/community/community-98-mobile.webp",
         "alt": "青云路105号小区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -993,6 +1090,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-99.jpg",
+        "mobile": "assets/events/community/community-99-mobile.webp",
         "alt": "青云路113号小区手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -1007,6 +1105,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-100.jpg",
+        "mobile": "assets/events/community/community-100-mobile.webp",
         "alt": "青云路123号小区手提箱展览现场",
         "width": 1080,
         "height": 1440
@@ -1021,6 +1120,7 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-101.jpg",
+        "mobile": "assets/events/community/community-101-mobile.webp",
         "alt": "青云路134号社区手提箱展览现场",
         "width": 1440,
         "height": 1080
@@ -1035,18 +1135,21 @@ const eventStations = [
     "photos": [
       {
         "src": "assets/events/community/community-103.jpg",
+        "mobile": "assets/events/community/community-103-mobile.webp",
         "alt": "狮子山社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-102.jpg",
+        "mobile": "assets/events/community/community-102-mobile.webp",
         "alt": "狮子山社区手提箱展览现场",
         "width": 1440,
         "height": 1080
       },
       {
         "src": "assets/events/community/community-105.jpg",
+        "mobile": "assets/events/community/community-105-mobile.webp",
         "alt": "狮子山社区手提箱展览现场",
         "width": 1440,
         "height": 1080

@@ -38,7 +38,7 @@ html:not(.embedded-game) body{
 .stats::after{
   content:"";position:absolute;grid-area:2/1/4/3;inset:0;margin:auto;
   width:4.9vw;aspect-ratio:466/433;pointer-events:none;
-  background:url(assets/patrol-wildlife.png) calc(14 / 1070 * 100%) calc(575 / 591 * 100%) / calc(1536 / 466 * 100%) auto no-repeat;
+  background:url(assets/patrol-wildlife.webp) calc(14 / 1070 * 100%) calc(575 / 591 * 100%) / calc(1536 / 466 * 100%) auto no-repeat;
   filter:url(#cub-edge) drop-shadow(0 .13vw .12vw #382b1655);
 }
 .stat,.legend div{color:#193e30;text-shadow:0 .05vw .08vw #fff7da}

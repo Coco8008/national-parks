@@ -5,7 +5,7 @@
 <script src="orientation.js?v=parks1229g"></script>
 <link rel="preload" as="image" href="assets/sanjiangyuan/herd.webp">
 <title>三江源国家公园 · 手提箱展厅</title>
-<link rel="stylesheet" href="research-album.css?v=parks1229g"><script src="research-album.js?v=parks1229g"></script><link rel="stylesheet" href="research-film.css?v=parks1229g"><link rel="stylesheet" href="navigation.css?v=parks1229g">
+<link rel="stylesheet" href="research-album.css?v=parks1229g"><script src="research-album.js?v=fast45c"></script><link rel="stylesheet" href="research-film.css?v=parks1229g"><link rel="stylesheet" href="navigation.css?v=parks1229g">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#223336;color:#15363c;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;display:grid;place-items:center;height:100dvh}button{font:inherit;color:inherit;cursor:pointer}
 .hot{position:absolute;background:none;border:0;border-radius:.8cqw}.hot:focus-visible,button:focus-visible{outline:3px solid #a75b16;outline-offset:1px}
@@ -15,7 +15,7 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 .expedition-card::before,.species-picture{position:absolute;left:7.1%;top:9.3%;width:87.4%;height:81.5%}
 .expedition-card::before{content:"";background:var(--species-art) center/100% auto repeat-y;transform:scaleY(-1)}
 .species-picture{object-fit:cover}.expedition-card[data-species="carp"] .species-picture{object-fit:contain}
-.expedition-card::after{content:"";position:absolute;inset:0;background:url(assets/sanjiangyuan/species/card-foreground.png) center/100% 100%}
+.expedition-card::after{content:"";position:absolute;inset:0;background:url(assets/sanjiangyuan/species/card-foreground.webp) center/100% 100%}
 .original-card::before,.original-card::after,.original-card .species-picture{display:none}
 .species-caption{position:absolute;z-index:1;left:9%;right:2%;top:77.1%;height:12%;display:grid;place-items:center;color:#26382a;white-space:nowrap;font:700 2.42cqw/1 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.012em;transform:scaleX(.90)}
 #work .species-choice{border-radius:.65cqw}
@@ -24,10 +24,10 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 #work :is(.species-caption,.species-browse){font-weight:800;-webkit-text-stroke:.025em currentColor;paint-order:stroke fill}
 .paper-stamp{padding:0;display:grid;place-items:center}
 .paper-stamp span{display:grid;place-items:center;width:72%;height:73%;white-space:nowrap;line-height:1;font-size:1.9cqw;font-weight:700;color:#243b2d;background:var(--stamp-grain) repeat-x center/auto 100%;mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent)}
-.paper-stamp[data-exhibit="1"]{--stamp-grain:url(assets/sanjiangyuan/stamp-paper-1.png)}
-.paper-stamp[data-exhibit="3"]{--stamp-grain:url(assets/sanjiangyuan/stamp-paper-3.png?v=localgrain)}
-.paper-stamp[data-exhibit="4"]{--stamp-grain:url(assets/sanjiangyuan/stamp-paper-4.png?v=localgrain)}
-.paper-stamp[data-exhibit="5"]{--stamp-grain:url(assets/sanjiangyuan/stamp-paper-5.png?v=localgrain)}
+.paper-stamp[data-exhibit="1"]{--stamp-grain:url(assets/sanjiangyuan/stamp-paper-1.webp)}
+.paper-stamp[data-exhibit="3"]{--stamp-grain:url(assets/sanjiangyuan/stamp-paper-3.webp?v=localgrain)}
+.paper-stamp[data-exhibit="4"]{--stamp-grain:url(assets/sanjiangyuan/stamp-paper-4.webp?v=localgrain)}
+.paper-stamp[data-exhibit="5"]{--stamp-grain:url(assets/sanjiangyuan/stamp-paper-5.webp?v=localgrain)}
 .paper-stamp[data-exhibit="1"] span{font-size:1.65cqw}
 #work .table-hint,#work .object-name{position:absolute;pointer-events:none;color:#443824;font-weight:700;white-space:nowrap;filter:drop-shadow(.08cqw .16cqw .13cqw #48321c70);isolation:isolate}
 #work .table-hint{left:23%;top:83%;width:28%;padding:.42cqw 1.6cqw .5cqw;text-align:center;
@@ -37,7 +37,7 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 .object-name::after{content:"";position:absolute;left:50%;top:calc(100% - 1px);transform:translateX(-50%);border:.68cqw solid transparent;border-top-color:#faeace}
 .folio-title{position:absolute;top:3.4%;left:20%;right:20%;margin:0;text-align:center;color:#193c39;font:700 3.3cqw/1.18 "Songti SC","STSong",serif;letter-spacing:.035em}
 .folio-tab{position:absolute;display:grid;place-items:center;margin:0;isolation:isolate;pointer-events:none;color:#1f382d;font:700 1.95cqw/1 "Songti SC","STSong","Noto Serif CJK SC",serif}
-.folio-tab::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/sanjiangyuan/folio-paper-grain.png) repeat center/.9cqw auto;mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 8% 92%,transparent);mask-composite:intersect}
+.folio-tab::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/sanjiangyuan/folio-paper-grain.webp) repeat center/.9cqw auto;mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 8% 92%,transparent);mask-composite:intersect}
 .folio-tab.photography{left:15.75%;top:23.95%;width:9.8%;height:5.1%;transform:rotate(-2deg)}
 /* Follow the sloped print edges and the sticker notebook overlapping the lower left corner. */
 #work .folio-preview{padding:0;border-radius:0;clip-path:polygon(1.8% 1%,100% 0,99.8% 98.7%,23% 100%,21.8% 92.8%,20% 88.5%,18% 86.6%,15.8% 85%,13.6% 84.8%,0 88%)}
@@ -49,13 +49,13 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 .folio-stamp{padding:0;transform:rotate(-6deg);display:grid;place-items:center}
 .folio-stamp span{position:relative;display:grid;place-items:center;isolation:isolate;width:74%;height:71%;color:#fff1cc;white-space:nowrap;font:700 1.44cqw/1 "Songti SC","STSong",serif}
 .folio-stamp span{background:linear-gradient(#1b422d,#173b27);border-radius:1cqw;mask-image:radial-gradient(ellipse 73% 71%,black 74%,transparent)}
-#work .snow-film{background:url(assets/sanjiangyuan/03.jpg?v=ridge-final) 0% 15%/415% auto;transform:rotate(-7.5deg);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 19%,13% 0);display:grid;place-items:center}
+#work .snow-film{background:url(assets/sanjiangyuan/03.webp?v=ridge-final) 0% 15%/415% auto;transform:rotate(-7.5deg);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 19%,13% 0);display:grid;place-items:center}
 .snow-film::before{content:"";position:absolute;width:3.6cqw;aspect-ratio:1;background:#20395f9e;border:1px solid #fff9;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
 .snow-film::after{content:"";position:relative;margin-left:.24cqw;border-left:1.08cqw solid ivory;border-block:.7cqw solid transparent;filter:drop-shadow(0 0 .36cqw #172742)}
 
 #work .folio-film{padding:0;color:#fff1d1;background:transparent;filter:drop-shadow(.06cqw .17cqw .16cqw #47331e80)}
-.folio-film::before{content:"";position:absolute;inset:0;background:url(assets/sanjiangyuan/film-paper.png) center/100% 100%;clip-path:polygon(5% 2%,96% 0,99% 7%,99.5% 90%,97% 99%,4% 98%,0 90%,.5% 11%)}
-.folio-film span{position:absolute;left:42%;right:11%;top:28%;height:40%;display:grid;place-items:center;background:#324130 url(assets/sanjiangyuan/film-green.png) repeat-x center/auto 100%;font-size:1.65cqw;font-weight:bold;line-height:1;letter-spacing:.04em}
+.folio-film::before{content:"";position:absolute;inset:0;background:url(assets/sanjiangyuan/film-paper.webp) center/100% 100%;clip-path:polygon(5% 2%,96% 0,99% 7%,99.5% 90%,97% 99%,4% 98%,0 90%,.5% 11%)}
+.folio-film span{position:absolute;left:42%;right:11%;top:28%;height:40%;display:grid;place-items:center;background:#324130 url(assets/sanjiangyuan/film-green.webp) repeat-x center/auto 100%;font-size:1.65cqw;font-weight:bold;line-height:1;letter-spacing:.04em}
 .expedition-title{position:absolute;top:2%;left:22%;right:22%;margin:0;text-align:center;color:#193c39;font:700 3.8cqw/1.2 "Songti SC","STSong",serif;letter-spacing:.035em}
 #photo-view{background:#fbf3df;color:#233f38;border:1px solid #bfa57f;padding:1.4vh 2vw;max-width:96vw;max-height:96dvh}
 #photo-view header{display:flex;align-items:center;justify-content:space-between;gap:3em;margin-bottom:1vh;color:#233f38}
@@ -112,7 +112,7 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 #work .rock-choice[aria-pressed=true] span{display:grid;place-items:center}
 #work .species-choice[aria-pressed=true]{border:solid #4c737e;border-width:.45cqw .4cqw 0;border-radius:1.22cqw 1.22cqw 0 0;mask-image:linear-gradient(black 75%,transparent)}
 #work .folio-stamp span{line-height:1;box-sizing:border-box;padding-bottom:.14cqw}
-</style><link rel="stylesheet" href="park-hall.css?v=parks1229g">
+</style><link rel="stylesheet" href="park-hall.css?v=fast45c">
 <!-- GeoDIL specimen photographs: 21 (Dexter Perkins), 200 (Mike Davis),
      361 (Shannon Heinle), 509 (Nessa Eull). Source records: https://geodil.dperkins.org/h/{id}.html.
      All four are cropped; the granite and gneiss use display-only color corrections. -->
@@ -144,4 +144,4 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
     <button id="cinema-close">‹ 返回作品</button><p id="film-error" role="alert" hidden>影片暂时无法播放，请重新打开。</p>
   </div>
 </dialog>
-<script src="research-film.js?v=parks1229g"></script><script src="park-hall.js?v=parks1229g"></script><script src="sanjiangyuan.js?v=parks1229g"></script><script src="game-panel.js?v=parks1229g"></script></html>
+<script src="research-film.js?v=parks1229g"></script><script src="park-hall.js?v=parks1229g"></script><script src="sanjiangyuan.js?v=fast45c"></script><script src="game-panel.js?v=fast45c"></script></html>

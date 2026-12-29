@@ -1,5 +1,5 @@
 /* 从同一张三联画取景。左侧留给实时数据与当前规则。 */
-#play {--banners:url(assets/paper-banners.png)}
+#play {--banners:url(assets/paper-banners.webp)}
 #play .cover {background:linear-gradient(90deg,#103d32 41%,transparent 48%),var(--banners) center 2.5%/102% 345% no-repeat;border:2px solid #d4af61}
 #play .cover h2 {font-size:2.25vw;letter-spacing:0}
 #play .cover::before,#play .log-head::before,#play .guide-head::before,
@@ -20,7 +20,7 @@
 #grid {touch-action:none;user-select:none;-webkit-touch-callout:none}
 #scanBtn {container-type:inline-size;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;line-height:1.05}
 #scanBtn small {display:block;font:600 min(9.5cqw,1.05vw,2.45dvh)/1.1 "Songti SC","STSong",serif;letter-spacing:0}
-#settlement {--size:min(53vw,54dvh);--plants:url(assets/paper-plants.png)}
+#settlement {--size:min(53vw,54dvh);--plants:url(assets/paper-plants.webp)}
 #settlement .instrument {top:51%}
 #settlement .grove-art,#settlement .blossom {
   background:var(--plants) left center/200% 100% no-repeat;

@@ -1,10 +1,10 @@
-.album { --scene: url("assets/events/album.jpg"); color: #233e32; }
+.album { --scene: url("assets/events/album.webp"); color: #233e32; }
 .home-frame main.album { background: var(--scene) center / 100% 100%; }
 /* 将金斑喙凤蝶局部图对准 1672 × 941 底图上的原叶片。 */
 .album .butterfly {
   position: absolute; pointer-events: none; z-index: -1;
   left: 82.5359%; top: 77.5770%; width: 14.3541%; height: 19.1286%;
-  background: url("assets/events/golden-kaiser.jpg") center / 100% 100% no-repeat;
+  background: url("assets/events/golden-kaiser.webp") center / 100% 100% no-repeat;
   mask-image: radial-gradient(ellipse 65% 69% at 50% 52%, black 70%, transparent 96%);
 }
 .butterfly::after {

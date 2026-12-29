@@ -1,13 +1,23 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8">
+<script>
+if(!location.hash && (top!==window || !matchMedia("(pointer: coarse)").matches) && !new URLSearchParams(location.search).has('panel') && new URLSearchParams(location.search).get('intro')!=='0'){
+ for(const name of ['hills-layered','case-smooth','items']){
+  const link=document.createElement('link');
+  link.rel='preload';link.as='image';link.href='assets/packing/'+name+'.webp';
+  document.head.append(link);
+ }
+}
+</script>
+
 <link rel="stylesheet" href="interaction.css?v=parks1229g"><script src="interaction.js?v=parks1229g"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="orientation.js?v=parks1229g"></script>
 <script>if(new URLSearchParams(location.search).get('panel')==='events'){document.documentElement.hidden=true;location.replace('events.html'+location.hash)}</script>
-<title>国家公园 · 手提箱快闪行动展览系列</title><link rel="stylesheet" href="research-album.css?v=parks1229g"><script src="research-album.js?v=parks1229g"></script>
+<title>国家公园 · 手提箱快闪行动展览系列</title><link rel="stylesheet" href="research-album.css?v=parks1229g"><script src="research-album.js?v=fast45c"></script>
 <link rel="stylesheet" href="navigation.css?v=parks1229g"><link rel="stylesheet" href="home.css?v=coatcb63d0">
 <link rel="stylesheet" href="contact.css?v=parks1229g">
-<link rel="stylesheet" href="packing.css?v=parks1229g"><body data-home><script src="packing.js?v=parks1229g"></script>
+<link rel="stylesheet" href="packing.css?v=parks1229g"><body data-home><script src="packing.js?v=fast45a"></script>
 <div class="home-frame"><main>
 <div id="scenes" aria-hidden="true"></div><div class="shade"></div>
 <header><button class="brand" id="home">手提箱快闪行动展览系列 <span>｜ 国家公园科普宣传推介活动</span></button>
@@ -17,7 +27,7 @@
 <p>值此首批国家公园设立5周年之际，由青年学子组成的探访队伍奔赴五座国家公园，开展实地调研。我们记录自然、聆听社区，探寻生态保护与地方发展的共生实践，并将所见所闻制成科普手提箱和微视频，让国家公园的故事走进校园与社区。</p>
 <p>愿这场跨越山海的探访，让更多人看见、了解国家公园，也让每一次相遇成为守护的开始。</p></div>
 <button id="invite" class="enter" data-page="hall">看水从哪里来！</button></section>
-<div class="dock" id="dock" role="group" aria-label="选择国家公园"></div><img class="rim" src="assets/rim.png" alt="">
+<div class="dock" id="dock" role="group" aria-label="选择国家公园"></div><img class="rim" src="assets/rim.webp" alt="">
 </main></div><dialog id="panel" aria-labelledby="heading"><button class="close" aria-label="关闭">×</button><h2 id="heading"></h2><div id="content"></div>
 </dialog>
 <dialog id="contact-menu" aria-labelledby="contact-title">
@@ -56,6 +66,12 @@ const keys=['sanjiangyuan','panda','tiger','hainan','wuyi'];
 const initial=keys.indexOf(location.hash.slice(1));
 let selected=initial<0?0:initial;
 const scenes=[],tabs=[],caseIcons=[];
+const packingNow=!!$('packing');
+const later=[];
+function loadArt(img,url,visible){
+ if(visible||!packingNow)img.src=url;
+ else later.push(()=>{img.src=url});
+}
 function showCase(i){
  const tab=tabs[i];
  const pair=caseIcons[i];
@@ -66,7 +82,19 @@ function showCase(i){
  if(current) current.replaceWith(icon);
  else tab.prepend(icon);
 }
-function select(i){
+let selection=0;
+async function select(i){
+ const id=++selection;
+ if(i!==selected){
+   const imgs=[scenes[i].querySelector('img'),caseIcons[i].open,caseIcons[selected].closed];
+   try{
+     await Promise.all(imgs.map(img=>img.decode()));
+   }catch{
+     if(id===selection) window.alert('图片加载失败，请稍后再试');
+     return;
+   }
+   if(id!==selection)return;
+ }
  selected=i;
  document.body.style.setProperty('--park-scenery','url("'+scenes[i].querySelector('img').src+'")');
  $('park').textContent=names[i]+'国家公园';
@@ -85,12 +113,12 @@ names.forEach((name,i)=>{
  scene.dataset.park=keys[i];
  const art=new Image();
  art.alt='';art.fetchPriority=i===selected?'high':'low';
- art.src=i===0?'assets/park0-river-fur.webp':i===2?'assets/park2-coat.webp?v=coatcb63d0':i===3?'assets/park3-grip.webp':i===4?'assets/park4-matte.webp':'assets/park1.jpg?v=bamboo-pose';
+ loadArt(art,i===0?'assets/park0-river-fur.webp':i===2?'assets/park2-coat.webp?v=coatcb63d0':i===3?'assets/park3-grip.webp':i===4?'assets/park4-matte.webp':'assets/park1.jpg?v=bamboo-pose',i===selected);
  scene.append(art);$('scenes').append(scene);scenes.push(scene);
  const tab=document.createElement('button');tab.className='tab';
 
  const label=document.createElement('span');const suffix=document.createElement('b');suffix.textContent='国家公园';label.append(name,suffix);tab.append(label);
- tab.onclick=()=>{if(i===selected)show('hall');else select(i)};
+ tab.onclick=()=>{if(i===selected){selection++;show('hall')}else select(i)};
  $('dock').append(tab);tabs.push(tab);
  const pair={closed:new Image(),open:new Image()};
  caseIcons.push(pair);
@@ -99,7 +127,7 @@ names.forEach((name,i)=>{
    icon.alt='';
    icon.fetchPriority=state===(i===selected?'open':'closed')?'high':'low';
    icon.onload=()=>showCase(i);
-   icon.src=i===3 && state==='open'?'assets/cases/3-open-honey.png':'assets/cases/'+i+'-'+state+'.png'+(i===0?'?v=trim2':i===1 && state==='open'?'?v=whole-panda':'');
+   loadArt(icon,i===3 && state==='open'?'assets/cases/3-open-honey.webp':'assets/cases/'+i+'-'+state+'.webp'+(i===0?'?v=trim2':i===1 && state==='open'?'?v=whole-panda':''),state===(i===selected?'open':'closed'));
  }
 });
 select(selected);
@@ -151,4 +179,14 @@ const panelName = new URLSearchParams(location.search).get('panel');
 if (panelName==='contact') show(panelName);
 $('home').onclick=()=>select(0);
 document.querySelector('.close').onclick=()=>$('panel').close();
-</script><script src="game-panel.js?v=parks1229g"></script><script src="contact.js?v=parks1229g"></script><script src="games/panda/panda-motion.js?v=parks1229g"></script><script src="home-chiru.js?v=parks1229g"></script><script src="home-wildlife.js?v=coatcb63d0"></script></html>
+</script><script src="game-panel.js?v=fast45c"></script><script src="contact.js?v=parks1229g"></script><script src="home-chiru.js?v=parks1229g"></script><script>
+function prepareOtherParks(){
+ later.forEach(load=>load());
+ for(const src of ['games/panda/panda-motion.js?v=fast45c', 'home-wildlife.js?v=coatcb63d0']){
+  const script=document.createElement('script');
+  script.src=src;document.body.append(script);
+ }
+}
+if(packingNow && $('packing'))window.addEventListener('packed',prepareOtherParks,{once:true});
+else prepareOtherParks();
+</script></html>

@@ -5,11 +5,11 @@
 }
 .flower-source{
   left:24%;top:43%;width:10%;height:33%;
-  background:url(assets/hall-cases.png) 26.667% 64.179% / 1000% 303.03%;
+  background:url(assets/hall-cases.webp) 26.667% 64.179% / 1000% 303.03%;
 }
 .flower-destination{
   left:13%;top:18%;width:24%;height:63%;
-  background:url(assets/book/dove-paper.png) 17.105% 48.649% / 416.667% 158.73%;
+  background:url(assets/book/dove-paper.webp) 17.105% 48.649% / 416.667% 158.73%;
 }
 ::view-transition-group(dove-flower){animation-duration:700ms;animation-timing-function:cubic-bezier(.21,.7,.25,1)}
 ::view-transition-old(dove-flower),::view-transition-new(dove-flower){height:100%;width:100%;animation-duration:700ms}

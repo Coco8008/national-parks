@@ -12,7 +12,7 @@
 #settlement,#rules{color:var(--ink);box-sizing:border-box;padding:0}
 #settlement{
   --size:calc(var(--board)*.55);
-  --plants:url(assets/score-plants.png);
+  --plants:url(assets/score-plants.webp);
   width:100vw;height:100dvh;max-width:none;max-height:none;
   margin:0;border:0;background:transparent;overflow:hidden;
 }

@@ -35,7 +35,7 @@ iframe{position:absolute;bottom:0;display:block;width:100%;height:calc(100% - 3.
 #playing.dialog-open .wildlife i{filter:brightness(.42) saturate(.55) blur(.09cqw)}
 .wildlife i{
   position:absolute;aspect-ratio:var(--w)/var(--h);
-  background-image:url(assets/patrol-wildlife.png);background-repeat:no-repeat;
+  background-image:url(assets/patrol-wildlife.webp);background-repeat:no-repeat;
   background-size:calc(1536 / var(--w) * 100%) auto;
   background-position:calc(var(--x) / (1536 - var(--w)) * 100%) calc(var(--y) / (1024 - var(--h)) * 100%);
   filter:drop-shadow(.05cqw .16cqw .11cqw #3a281757);

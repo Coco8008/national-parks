@@ -51,7 +51,7 @@ header nav{margin-left:auto}
 .card-wrap .card::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   border:solid transparent;border-width:21px 34px 25px clamp(44px,7vw,112px);
-  border-image:url(assets/hall-exhibit-paper.jpg) 50 72 52 160 fill / 1 / 0 stretch;
+  border-image:url(assets/hall-exhibit-paper.webp) 50 72 52 160 fill / 1 / 0 stretch;
 }
 .card #open{clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
 @media(max-width:760px){
