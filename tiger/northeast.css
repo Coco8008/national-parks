@@ -18,7 +18,15 @@ button{border:none;background:none;font:inherit;color:inherit;padding:0;cursor:p
 #work .hot{position:absolute;border-radius:.8cqw}
 #work .work-edge{z-index:4}
 #work .collect:disabled{cursor:default}
-#work .field-photo{cursor:zoom-in}
+#work .field-photo{
+  cursor:zoom-in;transform-origin:0 0;overflow:hidden;border-radius:0;
+  background:#f7eedc;display:grid;place-items:center;backface-visibility:hidden;
+}
+.field-photo>*{pointer-events:none}
+.field-photo>img{display:block;width:100%;height:100%;object-fit:cover;min-height:0}
+/* Fill the small print with the same unframed photograph as the viewer. */
+.field-photo>.fragment{width:calc(100% * var(--ratio) * 153 / 232);left:-2%}
+.field-photo .fragment img{position:absolute;max-width:none}
 @media(prefers-reduced-motion:no-preference){
   #work.hint-pages .work-edge::after{animation:tiger-edge .9s ease-in-out 2}
   @keyframes tiger-edge{50%{opacity:.32;scale:1.25}}

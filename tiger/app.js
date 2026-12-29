@@ -199,7 +199,7 @@ function openWork(i){
     edge.setAttribute('aria-label',(dir<0?'上一件作品':'下一件作品')+'：'+items[(i+dir+5)%5].title);
   }
   if(!work.open)work.showModal();
-  prepareArtwork(work,[work]);
+  prepareArtwork(work,[work,...work.querySelectorAll('.field-photo img')]);
   updateLabel();
 }
 function turn(d){
@@ -315,11 +315,17 @@ function safety(){
     return b;
   });
 }
-// Each painted photograph has a matching field original, both in the open book and the diary.
+// Follow the tilted inner edges of the prints. The notch leaves the tape on top.
 const journalPhotos=[
-  {title:'磨盘山林间栈道',file:'1（磨盘山）.jpeg',rect:[485,305,319,204]},
-  {title:'十里坪预警设备访谈',file:'2（十里坪）.jpeg',rect:[481,534,310,197]},
-  {title:'宣教中心参观',file:'visitorCentre',rect:[912,223,244,168]}
+  {title:'磨盘山林间栈道',file:'1（磨盘山）.jpeg',rect:[489,322,305,190],
+    transform:'matrix(1,-.034,.064,1,0,0)',position:'50% 63%',
+    clip:'polygon(0 0,30.5% 0,30.3% 5.9%,61.8% 5%,61.3% 0,100% 0,100% 97%,0 100%)'},
+  {title:'十里坪预警设备访谈',file:'2（十里坪）.jpeg',rect:[480,557,296,185],
+    transform:'matrix(1,-.084,.1,1,0,0)',position:'50% 45%',
+    clip:'polygon(0 0,34.5% 0,34% 6.2%,66.6% 5.7%,66.6% 0,100% 0,100% 100%,0 99%)'},
+  {title:'宣教中心参观',file:'visitorCentre',rect:[912,241,232,153],
+    transform:'matrix(1,-.095,.1,1,0,0)',
+    clip:'polygon(0 0,37.5% 0,36.6% 5.9%,69% 5.4%,68.5% 0,100% 0,100% 100%,0 100%)'}
 ];
 const days=[
   ['抵达图们','从北京乘高铁到图们北站。整理调研资料，为第一站凉水村的走访做准备。'],
@@ -349,7 +355,12 @@ function journal(){
   hit('东北豹明信片',[7,461,413,369],()=>postcard(2));
   hit('翻阅手记',[694,758,261,114],()=>diary(0));
   for(const photo of journalPhotos){
-    hit('查看'+photo.title+'实拍',photo.rect,()=>zoom(photo.file,photo.title),'hot field-photo');
+    const print=hit('放大'+photo.title+'照片',photo.rect,()=>zoom(photo.file,photo.title),'hot field-photo');
+    print.setAttribute('aria-haspopup','dialog');
+    Object.assign(print.style,{transform:photo.transform,clipPath:photo.clip});
+    const image=illustration(photo.file,photo.title);
+    if(photo.position)image.style.objectPosition=photo.position;
+    print.append(image);
   }
   hit('亚克力钥匙扣',[1323,156,332,439],()=>charm(2));
 }
