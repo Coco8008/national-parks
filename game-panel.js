@@ -61,13 +61,12 @@
         const frame = document.createElement('iframe');
         frame.title = park.title;
         const framed = ['chiru','panda','hainan','tiger'].includes(park.game);
-        const version = park.game === 'tiger' ? 'tigergame1' : 'fast45c';
-        frame.src = 'games/' + park.game + '/index.html?v=' + version + (framed ? '&exhibit=1' : '');
+        frame.src = 'games/' + park.game + '/index.html?v=guide31' + (framed ? '&exhibit=1' : '');
         if (framed) frame.dataset.exhibit = park.key;
         frame.allowFullscreen = true;
         title.textContent = frame.title;
         list.hidden = true;
-        back.hidden = false;
+        panel.querySelector('.game-bar').hidden = true;
         panel.classList.add('in-game');
         panel.append(frame);
         frame.focus();
@@ -106,7 +105,7 @@
       if (action === 'leave') panel.close();
       if (action === 'back') back.click();
       if (action === 'show' || action === 'hide') {
-        panel.querySelector('.game-bar').hidden = action === 'show';
+        panel.querySelector('.game-bar').hidden = true;
       }
     }
     window.addEventListener('message', onCover);

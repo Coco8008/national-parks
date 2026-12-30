@@ -35,7 +35,8 @@ const missions=[
  ['排除威胁','点红圈并答对两道保护题。答错可重试，红圈不占槽位。']
 ];
 function missionRows(s,detail=false){
- return missions.map(([name,desc],i)=>{
+ return [2,1,0,3].map(i=>{
+ const [name,desc]=missions[i];
  const n=Math.min(2,s.record[i]);
  return '<div class="duty '+(n===2?'done':'')+'"><em>'+icon([0,2,7,19][i])+'</em><span>'+name+'</span><b>'+n+'/2</b></div>'+(detail?'<p>'+desc+'</p>':'')
  }).join('')
@@ -65,8 +66,8 @@ function showStory(s){
 }
 function patrolPanels(s){
  const l=$('#left');
- s.story??=2;
- l.innerHTML='<header>巡护清单</header>'+missionRows(s)+'<small>'+hint(s)+'</small><button class="foot">查看任务</button>';
+ s.story??=17;
+ l.innerHTML='<header>巡护清单</header>'+missionRows(s)+'<small>'+hint(s)+'</small><button class="foot">任务说明 · 行动卡</button>';
  l.querySelector('button').onclick=()=>missionBook();
  showStory(s);
 

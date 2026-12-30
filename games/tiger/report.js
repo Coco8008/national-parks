@@ -1,82 +1,18 @@
 const film=$('#film');
-// 在每次结算时确定树冠起点和风向，逐帧只计算位置。
-function forestFlight(){
- const rand=(lo,hi)=>lo+Math.random()*(hi-lo);
- const birds=[],leaves=[];
- for(const [x,y,start,count] of [[.24,.37,2.46,4],[.72,.35,2.61,5],[.38,.4,2.82,3]]){
-  for(let j=0;j<count;j++)birds.push({
-   x:x+rand(-.043,.043),y:y+rand(-.03,.03),start:start+rand(0,.31),
-   dx:(x<.5?1:-1)*rand(.045,.185),rise:rand(.17,.31),bank:rand(-.075,.075),
-   phase:rand(0,6.28),beat:rand(20,31),size:rand(.006,.013)
-  })
- }
- for(let i=0;i<40;i++){
-  const high=i%3===0;
-  leaves.push({x:high?(i%2?rand(.23,.43):rand(.61,.93)):(i%2?rand(.015,.17):rand(.85,.99)),
-   y:high?rand(.002,.065):rand(.045,.35),start:i<12?rand(-2.7,0):rand(0,3.9),
-   drift:rand(-.062,.062),phase:rand(0,6.28),speed:rand(.115,.245),spin:rand(-3,3),
-   sway:rand(2,4.7),size:rand(.006,.018),color:['#94331c','#c9471b','#ec9525','#aa4a16','#e6aa39'][i%5]})
- }
- return (g,w,h,t)=>{
-  const unit=Math.min(w,h);
-  for(const b of birds){
-   const a=t-b.start;if(a<=0)continue;
-   const beat=b.phase+b.beat*(a+.11*(1-Math.exp(-5*a)));
-   const lift=b.rise*(a+.14*(1-Math.exp(-6*a)));
-   const x=b.x+b.dx*a+b.bank*a*a*.5;
-   const size=unit*b.size/(1+a*.42);
-   g.save();g.translate(w*x,h*(b.y-lift+.002*Math.sin(beat)));
-   g.scale(size,size);g.rotate(b.bank*4+.13*Math.sin(4*a+b.phase));
-   g.globalAlpha=.9*clamp(a*9)*clamp((b.y-lift)*12);
-   g.fillStyle='#3c2a21';
-   g.beginPath();g.ellipse(0,0,.16,.36,0,0,tau);g.fill();
-   for(const dir of [-1,1]){
-    const wing=Math.sin(beat+dir*.09);
-    g.save();g.scale(dir,1);g.beginPath();g.moveTo(0,-.12);
-    g.quadraticCurveTo(.56,-.47+wing*.47,1.13-.22*wing*wing,.87*wing);
-    g.quadraticCurveTo(.55,wing*.52,.04,.18);g.fill();g.restore()
-   }
-   g.restore()
-  }
-  for(const l of leaves){
-   const a=t-l.start;if(a<0)continue;
-   const angle=l.phase+a*l.sway;
-   const fall=a-.3*(1-Math.exp(-a/.3));
-   const y=l.y+l.speed*fall+.007*(Math.sin(angle*2)-Math.sin(l.phase*2))*clamp(a*3);
-   if(y>1.03)continue;
-   const x=l.x+l.drift*fall+.027*(Math.sin(angle)-Math.sin(l.phase));
-   g.save();g.translate(x*w,y*h);g.globalAlpha=.87*clamp(a*6);
-   g.rotate(l.phase+l.spin*a+.63*Math.sin(angle));
-   g.scale(.24+.76*Math.abs(Math.cos(angle*.84)),1);
-   leaf(g,0,0,l.size*unit,l.color,0);g.restore()
-  }
- }
-}
+const scenePhoto=film.querySelector('img');
+const mist=scenePhoto.cloneNode();
+mist.className='mist';mist.alt='';film.prepend(mist);
 function cinema(){
- const forest=forestFlight();
- const start=performance.now(),canvas=$('#film canvas');let id,finished=false;
- play.classList.add('finished');film.hidden=false;
- function finish(){
- if(finished)return;finished=true;cancelAnimationFrame(id);film.onclick=null;report(true);film.hidden=true
- }
- film.onclick=finish;
- function frame(now){
- if(finished)return;
- const t=(now-start)/1000,wFilm=canvas.clientWidth,hFilm=canvas.clientHeight;if(t>=4.34){finish();return landCoin(wFilm,hFilm)}
- const [g,w,h]=fit(canvas),r=Math.min(w*.23,h*.39),cx=w/2,cy=h*.5;
-
- const run=clamp(t/1.86),merge=clamp((t-3.33)/.94);
- forest(g,w,h,t);
- for(let j=0;j<2;j++)walkCat(g,j,t,w,h,r,run,merge);
- if(t>3.98){
- const p=clamp((t-3.98)/.36),radius=Math.min(w*.27,h*.35);
- g.save();g.globalAlpha=1-p;g.strokeStyle='#ffdf75';g.lineWidth=8;g.beginPath();g.arc(cx,cy,radius*2*p,0,tau);g.stroke();g.restore();
-
- badge(g,cx,cy,radius*(p+Math.sin(p*Math.PI)*.27),100)
- }
- id=requestAnimationFrame(frame)
- }
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)finish();else id=requestAnimationFrame(frame)
+ play.classList.remove('crossing','building');
+ $('#life').replaceChildren();
+ play.classList.add('finished');
+ film.hidden=false;
+ film.onclick=()=>{
+  film.onclick=null;
+  film.hidden=true;
+  report(true)
+ };
+ if(document.activeElement!==document.body)film.focus({preventScroll:true})
 }
 const lesson='保护森林和猎物，再让分散的林地彼此相连，虎豹就有了更大的活动空间。';
 function rank(n){return n>=95?'虎豹生态守护官':n>=80?'栖息地守护者':n>=60?'森林巡护员':'林海观察员'}
@@ -93,7 +29,7 @@ function report(win){
  panel.className='report';
  const info=stats(s).map(([n,v],i)=>'<span>'+metric(i)+'<strong>'+n+'<b>'+v+'</b></strong></span>').join('');
  const seals=cards.map(([i,n],j)=>'<button data-seal="'+j+'" '+(s.cards.has(j)?'':'disabled')+'>'+actionIcon(i)+n+'</button>').join('');
- dialog('巡护报告','<div class="sheet"><div class="honor"><canvas width="480" height="480"></canvas><strong>'+rank(s.score)+'</strong><p>东北虎豹国家公园</p></div><div><div class="stats">'+info+'</div><div class="seals">'+seals+'</div><p id="explain">轻触行动卡，回顾保护措施</p><div class="compare"><button>修复前 · 林地分隔</button><button>修复后 · 廊道连通</button></div></div></div><p class="lesson">'+lesson+'</p>',[['再玩一次',brief],['守护手册',()=>album(()=>report(true))],['返回封面',exit],['保存守护报告',save]]);
+ dialog('东北虎豹国家公园守护报告','<div class="sheet"><div class="honor"><canvas width="480" height="480"></canvas><b>东北红豆杉林海 · 虎豹守护报告</b><p>虎豹共生，林海相连</p><strong>'+rank(s.score)+'</strong></div><div><div class="stats">'+info+'</div><div class="seals">'+seals+'</div><p id="explain">轻触行动卡，回顾保护措施</p><div class="compare"><button>修复前 · 林地分隔</button><button>修复后 · 廊道连通</button></div></div></div><p class="lesson">'+lesson+'</p>',[['再玩一次',brief],['守护手册',()=>album(()=>report(true))],['返回封面',exit],['保存守护报告',save]]);
  panel.querySelectorAll('.compare button').forEach((el,i)=>el.onclick=()=>inspectForest(i,panel.scrollTop));
  badge($('.honor canvas').getContext('2d'),240,240,230,s.score);
  for(const b of panel.querySelectorAll('[data-seal]'))b.onclick=()=>$('#explain').textContent=cards[b.dataset.seal][2]

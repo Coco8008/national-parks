@@ -152,3 +152,19 @@
  text-wrap:wrap;text-align:justify;text-align-last:start;text-justify:inter-character;
 }
 .on-cover #pandaGuide{width:min(636px,94vw)}
+
+/* 各园手记沿用本园的插画，窄屏保留原有排版。 */
+.on-cover .hall.game-page{--journal-art:url(panda/assets/panda-clean.webp) left 54% / 230% auto;--wash:linear-gradient(98deg,#0b2d22f7,#103123ab 57%,#0b2d223d)}
+.on-cover #home .hall{--journal-art:var(--scene-image) center 56% / cover;--wash:linear-gradient(103deg,#142e3ef7,#162f41bd 54%,#22283844)}
+html.on-cover .hall .manual :is(#help,.book-title){
+ background:var(--wash),var(--journal-art) no-repeat;background-blend-mode:normal;
+ box-shadow:inset 0 0 0 1px #ad8847,inset 0 0 0 3px #ffedba6b;
+ border-radius:1px;gap:.43em;color:#fff1d0;text-shadow:0 1px 3px #1e1710
+}
+html.on-cover .manual :is(#help strong,.book-title h2){font-size:clamp(14px,1.93cqw,38px);letter-spacing:.08em}
+html.on-cover .manual :is(#help span,.book-title p){color:#fff2d5;font-weight:600;letter-spacing:.03em}
+@media(min-aspect-ratio:5/4){
+ html.on-cover .manual :is(#help span,.book-title p){border-top:1px solid #efd3a492;padding-top:.45em}
+}
+html.on-cover .manual :is(#openGuide,#help strong)::after{content:none}
+html.on-cover .manual #openGuide{color:inherit;letter-spacing:inherit}

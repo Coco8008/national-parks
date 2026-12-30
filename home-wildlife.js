@@ -131,7 +131,7 @@
  function gibbon(photo,out){
    const {src,g,layer,commit}=region(photo,out,800,0,855,850);
    // 同一张横版原画同时提供首帧、毛发和摆动露出的林冠。
-   const outline='M38 95L119 95L135 138L162 195L192 249L243 285L282 309Q298 223 368 223Q469 221 495 333L577 256L643 166L701 85L761 85L722 257L682 341L618 419L524 506L524 524Q549 534 546 579Q590 529 632 556Q681 590 621 701L589 734Q531 718 503 793L493 824L448 835L401 796Q301 769 272 682Q239 557 259 490L194 428L107 342L81 302L59 230Z';
+   const outline='M38 95L119 95L135 138L162 195L192 249L243 285L282 309Q298 223 368 223Q469 221 495 333L577 256L643 166L701 85L761 85L722 257L682 341L618 419L524 506L524 524Q549 534 546 579Q590 529 632 556Q681 590 621 701L589 734Q521 711 499 785L498 790L495 794C501 807 490 826 482 823Q476 832 469 827Q461 832 455 823Q447 826 443 813Q452 816 445 801L439 793L423 794L400 786Q301 769 272 682Q239 557 259 490L194 428L107 342L81 302L59 230Z';
    const base=canvas(855,850);
    base.drawImage(src.canvas,0,0);
    const coat=canvas(855,850);
@@ -143,15 +143,54 @@
      const k=(y*855+x)*4;
      if(!d[k+3])continue;
      // 保留深色面部、头顶冠斑和脚趾。
-     if((x>319&&x<410&&y>232&&y<395)||(y>742&&x>405&&x<497))continue;
+     if((x>319&&x<410&&y>232&&y<395)||(y>742&&x>421&&x<505))continue;
      d[k+3]*=clamp((d[k]-d[k+1]-2)/20)*clamp((d[k+1]-d[k+2]-3)/30);
    }
+   // 原画的小腿被前景叶片挡住。沿毛流延展腿部纹理，让摆动时的轮廓连续。
+   const source=src.getImageData(0,0,855,850).data;
+   for(let y=691;y<798;y++)for(let x=493;x<602;x++){
+     const edge=589-(y-726)*1.15-.0028*(y-726)**2;
+     const fade=clamp((edge-x+1.8*sin(1.7*x+.85*y)+1.4*sin(.86*x+.34*y)+.8*sin(3*y+x))/2);
+     const depth=y-721+.58*(x-559);
+     const mix=clamp((depth+12)/11)*clamp((x-493)/10)*clamp((602-x)/12);
+     if(!mix||!fade)continue;
+     const shift=64;
+     const u=x+.44*shift,v=y-shift,i=(Math.floor(v)*855+Math.floor(u))*4;
+     const k=(y*855+x)*4,fx=u%1,fy=v%1;
+     for(let c=0;c<3;c++){
+       const j=i+c;
+       const color=(source[j]*(1-fx)+source[j+4]*fx)*(1-fy)
+         +(source[j+3420]*(1-fx)+source[j+3424]*fx)*fy;
+       d[k+c]+=mix*(color*(1-.23*clamp((560-x)/55))-d[k+c]);
+     }
+     d[k+3]=Math.max(d[k+3],255*fade*mix);
+   }
+   // 只收后腿外侧。膝盖下逐渐收窄，到脚趾前归零，保留原有毛尖。
+   for(let y=606;y<790;y++){
+     const row=y*855*4;
+     const t=clamp((y-606)/110), ankle=clamp((790-y)/56);
+     const inset=19*t*t*(3-2*t)*ankle;
+     const inner=Math.max(494,548-.43*(y-606));
+     let edge=668;
+     while(edge>inner && !d[row+edge*4+3])edge--;
+     for(let x=Math.ceil(inner);x<=edge;x++){
+       const offset=inset*clamp((x-inner)/Math.max(1,edge-inner-inset-6));
+       const i=row+x*4,j=i+4*Math.floor(offset),f=offset%1;
+       for(let c=0;c<4;c++)d[i+c]=d[j+c]*(1-f)+d[j+4+c]*f;
+     }
+   }
    coat.putImageData(pixels,0,0);
+   const leaf=canvas(855,850);
+   leaf.fill(new Path2D('M504 797C511 757 542 731 574 731Q605 731 624 756Q613 749 588 756C552 770 526 771 504 797Z'));
+   leaf.globalCompositeOperation='source-in';
+   leaf.drawImage(grove,0,0);
    // 只在动物剪影下补林冠，保留横版原画的边界和固定枝叶。
    const hidden=canvas(855,850);
    hidden.filter='blur(9px)';
    hidden.fill(new Path2D(outline));
    hidden.filter='blur(2px)';
+   // 用静止林冠覆盖原图脚下的枝条，避免两个位置的叶脉重叠。
+   hidden.fill(new Path2D('M391 763H513V837H391Z'));
    hidden.drawImage(coat.canvas,0,0);
    hidden.filter='none';
    hidden.globalCompositeOperation='source-in';
@@ -203,7 +242,7 @@
        head();const blink=pulse(t,1.7,.155)+pulse(t,6.3,.145)+pulse(t,10.7,.16);
        for(const x of [336,381])lid(g,x,309,10,7,blink,'#38271c');
      });
-     g.restore();commit();
+     g.restore();g.drawImage(leaf.canvas,0,0);commit();
    };
  }
  // 金斑喙凤蝶。下列坐标以原图右侧 972 × 941 的画幅为准。

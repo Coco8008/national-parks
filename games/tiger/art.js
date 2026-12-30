@@ -1,4 +1,4 @@
-const tau=2*Math.PI,clamp=x=>Math.max(0,Math.min(1,x)),cats=document.createElement('canvas'),sheet=new Image();
+const tau=2*Math.PI,clamp=x=>Math.max(0,Math.min(1,x));
 function dot(g,x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
 function path(g,d,c){g.fillStyle=c;g.fill(new Path2D(d))}
 function word(g,t,x,y,n,c){g.fillStyle=c;g.textAlign='center';g.font='bold '+n+'px Georgia,SimSun,serif';g.fillText(t,x,y)}
@@ -16,14 +16,7 @@ function fit(canvas){
  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=w*d;canvas.height=h*d}
  const g=canvas.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return [g,w,h]
 }
-// 把绿幕帧转为本地透明精灵，离线打开也能导出徽章。
-sheet.onload=()=>{
- cats.width=1536;cats.height=1024;const g=cats.getContext('2d');g.drawImage(sheet,0,0,1536,1024);
- const img=g.getImageData(0,0,1536,1024),d=img.data;
- for(let i=0;i<d.length;i+=4){const diff=d[i+1]-Math.max(d[i],d[i+2]);if(diff>6){d[i+3]=255*clamp(1-diff/110);d[i+1]=Math.max(d[i],d[i+2])}}
- g.putImageData(img,0,0);
-};
-sheet.src=catsSprite;
+
 // 按界碑照片描绘。动画两面与报告共用矢量路径，离线导出不依赖外部图片。
 const parkSymbol=new Path2D(`M348 196Q343 186 349 172L364 139L366 132L376 134Q389 131 395 140L405 144L403 153C393 147 387 165 399 163Q399 170 385 168C366 165 351 178 348 196Z
 M394 159Q395 154 401 157Q407 160 408 146L443 158Q449 160 485 153L489 150L492 156Q498 157 499 165L503 172L497 178Q483 171 477 186C461 165 444 169 417 174Q398 178 390 172C401 175 407 165 401 160Z

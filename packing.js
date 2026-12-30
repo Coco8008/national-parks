@@ -5,6 +5,7 @@
       (!preview && (location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward'))) return;
   const root = document.createElement('div');
   root.id = 'packing';
+  if (query.get('digits') === 'classic') root.dataset.classic = '';
   root.setAttribute('role','status');
   root.setAttribute('aria-label','展览加载中');
   root.innerHTML = `<div class="layout" aria-hidden="true">
@@ -187,6 +188,7 @@
         : Math.min(100,97+Math.floor(4*(time-sweepAt)/sweepDuration));
       const waiting=time>=packingTime && !ready && !Number.isFinite(closeAt);
       count.textContent=waiting?'正在加载展览…':percent+'%';
+      count.classList.toggle('waiting',waiting);
       count.style.fontSize=waiting?'40px':'';
       count.style.opacity=1-smooth((time-openAt)/140);
       ground.style.opacity=(1-zoom)*(1-jump/35);

@@ -16,7 +16,10 @@
     <button id="weave-reset" hidden>重新编织</button>
     <button id="bamboo-take" aria-label="收下竹笋贴纸"></button>
   </section>
-  <div id="dove-spread" hidden>
+  <style>
+#dove-photo::before{content:"";position:absolute;inset:5.55% 3.95% 21.85% 4.25%;background:url(assets/book/dove-film12.webp) center/cover;clip-path:polygon(6% 0,94% 0,100% 8%,100% 92%,94% 100%,6% 100%,0 92%,0 8%)}
+#dove-photo::after{content:"▶";position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:grid;place-items:center;padding-left:.18cqw;width:3.25cqw;height:3.4cqw;border-radius:50%;border:.14cqw solid ivory;background:#183d2cbb;color:ivory;font-size:1.65cqw}
+</style><div id="dove-spread"  hidden>
     <img loading="lazy" src="assets/book/dove-forest.webp" alt="珙桐白鸽秘境。左页是珙桐枝叶和白色苞片，右页介绍珙桐和大熊猫的栖息环境，并提供影片和贴纸。">
     <button class="dove-back" data-dove="back" aria-label="返回展厅"></button>
     <button class="flower-part bract-upper" data-part="bract" aria-label="辨认上方白色苞片"></button>
@@ -127,4 +130,4 @@
 </dialog>
 
 <dialog id="diary-photo" aria-labelledby="photo-title"><header><h2 id="photo-title"></h2><form method="dialog"><button class="card-cross" aria-label="返回">×</button></form></header><img alt=""></dialog>
-<dialog id="notes"><button id="dismiss" class="card-cross" aria-label="‹　返回展厅">×</button><h2>我的手记</h2><p id="status"></p><ul id="list"></ul></dialog><script src="panda-data.js?v=parks1229g"></script><script src="book-data.js?v=parks1229g"></script><script src="park-hall.js?v=parks1229g"></script><script src="panda.js?v=autoStamp1"></script><script src="book.js?v=autoStamp1"></script><script src="research-film.js?v=parks1229g"></script><script src="mine.js?v=autoStamp1"></script><script src="bamboo.js?v=autoStamp1"></script><script src="game-panel.js?v=tigergame1"></script></body></html>
+<dialog id="notes"><button id="dismiss" class="card-cross" aria-label="‹　返回展厅">×</button><h2>我的手记</h2><p id="status"></p><ul id="list"></ul></dialog><script src="panda-data.js?v=parks1229g"></script><script src="book-data.js?v=parks1229g"></script><script src="park-hall.js?v=parks1229g"></script><script src="panda.js?v=autoStamp1"></script><script src="book.js?v=autoStamp1"></script><script src="research-film.js?v=parks1229g"></script><script src="mine.js?v=autoStamp1"></script><script src="bamboo.js?v=autoStamp1"></script><script src="game-panel.js?v=guide31"></script></body></html>

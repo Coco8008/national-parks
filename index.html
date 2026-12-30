@@ -17,7 +17,7 @@ if(!location.hash && (top!==window || !matchMedia("(pointer: coarse)").matches) 
 <title>国家公园 · 手提箱快闪行动展览系列</title><link rel="stylesheet" href="research-album.css?v=parks1229g"><script src="research-album.js?v=fast45c"></script>
 <link rel="stylesheet" href="navigation.css?v=tigergame1"><link rel="stylesheet" href="home.css?v=coatcb63d0">
 <link rel="stylesheet" href="contact.css?v=parks1229g">
-<link rel="stylesheet" href="packing.css?v=parks1229g"><body data-home><script src="packing.js?v=fast45a"></script>
+<link rel="stylesheet" href="packing.css?v=digits01"><body data-home><script src="packing.js?v=digits01"></script>
 <div class="home-frame"><main>
 <div id="scenes" aria-hidden="true"></div><div class="shade"></div>
 <header><button class="brand" id="home">手提箱快闪行动展览系列 <span>｜ 国家公园科普宣传推介活动</span></button>
@@ -43,7 +43,7 @@ if(!location.hash && (top!==window || !matchMedia("(pointer: coarse)").matches) 
 </dialog>
 <dialog class="contact-window" id="thanks-window" aria-labelledby="thanks-title">
  <form method="dialog"><button class="paper-close" aria-label="返回菜单"></button></form>
- <h2 id="thanks-title">特别鸣谢名单</h2><p>名单待补充</p>
+ <h2 id="thanks-title">特别鸣谢名单</h2><p>霸王岭野外录音节选 · Dufourq 等 · <a href="https://doi.org/10.5281/zenodo.6328319">录音来源</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p><p>雪豹叫声节选 · <a href="https://snowleopard.org/snow-leopard-facts/resources/">Snow Leopard Trust</a></p>
 </dialog>
 <dialog class="contact-window" id="feedback-window" aria-labelledby="feedback-title">
  <form method="dialog"><button class="paper-close" aria-label="返回菜单"></button></form>
@@ -64,6 +64,9 @@ pandaWorks.map(work=>work.title),
 const $=id=>document.getElementById(id);
 const keys=['sanjiangyuan','panda','tiger','hainan','wuyi'];
 const initial=keys.indexOf(location.hash.slice(1));
+if(location.hash==='#hainan' && new URLSearchParams(location.search).get('detail')==='foot'){
+ document.getElementById('dock').style.visibility='hidden';
+}
 let selected=initial<0?0:initial;
 const scenes=[],tabs=[],caseIcons=[];
 const packingNow=!!$('packing');
@@ -137,6 +140,7 @@ const idleDelay = 6200;
 let rotation;
 function scheduleRotation(){
  clearTimeout(rotation);
+ if(new URLSearchParams(location.search).get("rotate")==="off")return;
  if(document.hidden || document.getElementById("packing") || document.querySelector('dialog[open]')) return;
  rotation=setTimeout(()=>{
    if(!document.hidden && !document.querySelector('dialog[open]')) select((selected+1)%names.length);
@@ -179,10 +183,10 @@ const panelName = new URLSearchParams(location.search).get('panel');
 if (panelName==='contact') show(panelName);
 $('home').onclick=()=>select(0);
 document.querySelector('.close').onclick=()=>$('panel').close();
-</script><script src="game-panel.js?v=tigergame1"></script><script src="contact.js?v=parks1229g"></script><script src="home-chiru.js?v=parks1229g"></script><script>
+</script><script src="game-panel.js?v=guide31"></script><script src="contact.js?v=parks1229g"></script><script src="home-chiru.js?v=parks1229g"></script><script>
 function prepareOtherParks(){
  later.forEach(load=>load());
- for(const src of ['games/panda/panda-motion.js?v=fast45c', 'home-wildlife.js?v=coatcb63d0']){
+ for(const src of ['games/panda/panda-motion.js?v=fast45c', 'home-wildlife.js?v=gripLeg12']){
   const script=document.createElement('script');
   script.src=src;document.body.append(script);
  }

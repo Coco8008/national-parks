@@ -2,14 +2,15 @@
 <html lang="zh-CN" class="on-cover">
 <head>
 <meta charset="utf-8">
+<script defer src="../guide31.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>泡泡巡林记 · 东北虎豹国家公园</title>
 <script src="../../game-panel.js?v=tigergame1" data-park="tiger"></script>
 <link rel="stylesheet" href="../../interaction.css?v=parks4">
 <script src="../../interaction.js?v=parks4"></script>
-<link rel="stylesheet" href="../exhibit-cover.css?v=parks4">
-<link rel="stylesheet" href="tiger.css">
-</head>
+<link rel="stylesheet" href="../exhibit-cover.css?v=fieldnotes2">
+<link rel="stylesheet" href="tiger.css?v=paths1">
+<link rel="stylesheet" href="../guide31.css"></head>
 <body>
 <div id="home"><main class="hall">
   <section id="welcome">
@@ -28,15 +29,19 @@
     <div id="land"></div><div id="life"></div>
     <div class="hud">
       <button id="backHome">‹ 返回封面</button>
-      <div id="bar">守护值<div id="track"><div id="fill"></div></div><output id="score" aria-live="polite">0</output> / 100</div>
-      <button id="pause">暂停</button>
+      <nav id="bar" aria-label="巡护进度">
+        <div class="patrol-title"><span id="pair"></span>虎豹巡护</div>
+        <div class="progress"><span id="trail"></span><span>守护 <span id="points">0%</span></span><div id="track"><div id="fill"></div></div></div>
+        <span id="heart" aria-label="一次机会">♥ 1</span>
+        <button id="sound" aria-label="选择本地音乐">♫</button><button id="pause" aria-label="暂停">Ⅱ</button>
+      </nav>
+      <output id="scoreboard" aria-live="polite">本局得分　<b id="score">0</b> 分</output>
     </div>
     <div id="notice" aria-live="polite"></div>
     <div id="zone"><aside id="left"></aside><div id="field" aria-label="林间泡泡"></div><aside id="right"></aside></div>
     <footer><div id="slots" aria-label="七格收集槽"></div></footer>
     <canvas id="fx"></canvas>
-    <button id="cross" hidden>跳过 ›</button>
-    <button id="film" hidden><canvas></canvas><span>轻触跳过 ›</span></button>
+    <button id="film" hidden type="button"><img alt="前景的东北虎穿过秋林，远处的东北豹沿山脊前行" src="forest-paths.webp"><span class="result"><b>巡护完成</b><span>查看守护报告 ›</span></span></button>
     <div id="overlay" hidden><article role="dialog" aria-modal="true" aria-labelledby="dialog-title"></article></div>
   </section>
 </main></div>
@@ -44,10 +49,10 @@
 <script src="game.js"></script>
 <script src="drift.js"></script>
 <script src="patrol.js"></script>
-<script src="sprites.js"></script>
+
 <script src="art.js"></script>
 <script src="motion.js"></script>
 <script src="herd.js"></script>
-<script src="report.js"></script>
+<script src="report.js?v=paths1"></script>
 <script src="../exhibit-cover.js?v=tigergame1"></script>
 </body></html>

@@ -67,7 +67,7 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
 .photo-strip{display:flex;justify-content:center;gap:.5vw;margin-top:1vh}
 .photo-strip button{padding:2px;background:ivory;border:2px solid transparent}
 .photo-strip button[aria-pressed=true]{border-color:#a76e25}.photo-strip img{display:block;width:min(7vw,8vh);height:5vh;object-fit:cover}
-.leopard-body{clip-path:polygon(0 12%,10% 2%,17% 1%,22% 6%,43% 5%,59% 0,72% 5%,86% 27%,96% 44%,99% 60%,95% 80%,84% 96%,75% 100%,74% 95%,82% 78%,87% 63%,87% 51%,80% 44%,78% 55%,69% 57%,70% 49%,66% 51%,63% 58%,48% 61%,47% 58%,54% 51%,51% 40%,40% 45%,40% 59%,37% 64%,28% 65%,29% 54%,23% 54%,11% 72%,1% 75%,0 71%,13% 38%,17% 29%,8% 31%,2% 26%)}
+.leopard-body{clip-path:polygon(0 12%,10% 2%,17% 1%,22% 6%,43% 5%,59% 0,72% 5%,86% 27%,96% 44%,99% 60%,95% 80%,84% 96%,75% 100%,74% 95%,82% 78%,87% 63%,87% 51%,80% 44%,78% 55%,69% 57%,70% 49%,66% 51%,63% 58%,48% 61%,40% 59%,37% 64%,28% 65%,29% 54%,23% 54%,11% 72%,1% 75%,0 71%,13% 38%,17% 29%,8% 31%,2% 26%)}
 .leopard-tracks{background:transparent url(assets/sanjiangyuan/snow-tracks.svg) center/100% 100% no-repeat;opacity:0}
 @media(hover:hover){.leopard-tracks:hover{opacity:1}}
 .leopard-tracks:focus-visible,.leopard-tracks[aria-expanded=true]{opacity:1}
@@ -108,10 +108,14 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
  mask-composite:intersect;filter:saturate(.92);
 }
 
-#work .rock-choice span{display:none;position:absolute;top:82.2%;transform:translate(-50%,-50%);width:36%;height:16%;border-radius:3cqw;background:#345964;color:#fff5d8;font:bold 1.85cqw/1 Georgia,serif}
+#work .rock-choice span{display:none;position:absolute;top:81.6%;transform:translate(-50%,-50%);width:53%;height:21.8%;border-radius:3cqw;background:linear-gradient(#b65c31,#883d21);color:#fff5d8;font:700 1.75cqw/1 "Avenir Next",system-ui,sans-serif;box-shadow:inset 0 0 0 .14cqw #ebbc77,inset 0 0 0 .24cqw #883d21,0 .1cqw .15cqw #51290966}
 #work .rock-choice[aria-pressed=true] span{display:grid;place-items:center}
-#work .species-choice[aria-pressed=true]{border:solid #4c737e;border-width:.45cqw .4cqw 0;border-radius:1.22cqw 1.22cqw 0 0;mask-image:linear-gradient(black 75%,transparent)}
+#work .species-choice[aria-pressed=true]{border:.57cqw solid #ad4823;border-bottom:0;border-radius:1.24cqw 1.24cqw 0 0;mask-image:linear-gradient(black 87%,transparent);box-shadow:inset 0 0 0 .08cqw #ffe6a3}
 #work .folio-stamp span{line-height:1;box-sizing:border-box;padding-bottom:.14cqw}
+#work .rock-choice span:before,#work .rock-choice span:after{content:"";position:absolute;left:7%;width:.58cqw;height:.58cqw;background:radial-gradient(circle at 35% 25%,#fff2b8,#d68f31 50%,#79401c);border-radius:50%}
+#work .rock-choice span:after{left:auto;right:7%}
+#work .species-caption{font-family:"Songti SC",STSong,serif;font-weight:700;-webkit-text-stroke:0}
+#work .snow-film{border-radius:0;clip-path:polygon(0 19%,12% 0,100% 0,100% 100%,0 100%);box-shadow:inset 0 0 0 .08cqw #fff8e8}
 </style><link rel="stylesheet" href="park-hall.css?v=fast45c">
 <!-- GeoDIL specimen photographs: 21 (Dexter Perkins), 200 (Mike Davis),
      361 (Shannon Heinle), 509 (Nessa Eull). Source records: https://geodil.dperkins.org/h/{id}.html.
@@ -144,4 +148,4 @@ dialog::backdrop{background:#19292bea}#message{border:1px solid #bcaa8b;border-r
     <button id="cinema-close">‹ 返回作品</button><p id="film-error" role="alert" hidden>影片暂时无法播放，请重新打开。</p>
   </div>
 </dialog>
-<script src="research-film.js?v=parks1229g"></script><script src="park-hall.js?v=parks1229g"></script><script src="sanjiangyuan.js?v=autoStamp1"></script><script src="game-panel.js?v=tigergame1"></script></html>
+<script src="research-film.js?v=parks1229g"></script><script src="park-hall.js?v=parks1229g"></script><script src="sanjiangyuan.js?v=guide31"></script><script src="game-panel.js?v=guide31"></script></html>

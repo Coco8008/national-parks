@@ -16,6 +16,10 @@
 #packing .piece{position:absolute;will-change:transform}
 #packing .piece canvas{display:block;position:relative;filter:drop-shadow(2px 6px 4px #171c174f)}
 #packing .count{position:absolute;top:787px;width:100%;text-align:center;font:italic 77px/1.2 Georgia,serif;color:#28513c;text-shadow:0 2px 2px #452a1826}
+#packing:not([data-classic]) .count:not(.waiting){
+  font:600 77px/1.2 "Avenir Next",system-ui,sans-serif;
+  font-variant-numeric:lining-nums tabular-nums;
+}
 #packing ~ .home-frame :is(header,.hero,.dock){opacity:var(--arrival,1)}
 #packing .hinge:before,#packing .hinge:after{content:"";position:absolute;width:36px;height:100%;background:linear-gradient(90deg,#c0ae98,#f3e2cc,#cabba4);transform-origin:left;transform:rotateY(90deg)}
 #packing .hinge:after{left:100%}

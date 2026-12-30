@@ -1,7 +1,12 @@
 'use strict';
 const $=s=>document.querySelector(s), names='东北虎 东北豹 梅花鹿 野猪 马鹿 猞猁 欧亚红松鼠 东北红豆杉 紫椴 水曲柳 黄檗 原麝 蕨类 溪流 苔藓 岩石 生态廊道 红外相机 巡护员 非法猎套 栖息地破碎化 猎物减少 人为干扰 森林退化 人兽冲突'.split(' ');
 const icon=i=>'<i role="img" aria-label="'+names[i]+'" title="'+names[i]+'" class="orb '+(i>=19?'danger':'')+'" style="--x:'+i%5*25+'%;--y:'+Math.floor(i/5)*25+'%"></i>';
-const level={waves:[[0,1,2,7,11,17],[0,1,3,13,7,17],[2,3,4,16,18,1]],risks:[[0,1,2,3,4],[5]]};
+// 每段六组三消，前两段各一道威胁题。各段都能独立清空，整局十二种图鉴。
+const level={
+ waves:[[17,13,7,12,14,6],[2,3,16,18,13,7],[0,1,2,3,6,17]],
+ risks:[[0,4],[5]],
+ titles:['寻找生机 · 修复林下植被和水源','连接林地 · 为鹿群打通道路','虎豹归来 · 记录虎豹的踪迹']
+};
 const cards=[
 [7,'栖息地保护','保护天然林和林下植被，让虎豹有地方藏身、觅食和繁殖。'],
 [2,'食物链恢复','保护梅花鹿、野猪和马鹿的生存环境，维持森林食物链。'],
@@ -37,53 +42,48 @@ function dialog(title,body,buttons){
 function closePanel(){for(const el of play.children)el.inert=false;overlay.hidden=true;panel.className=''}
 function home(){closePanel();$('#play').hidden=true;$('#welcome').hidden=false;audio.pause();state=null}
 
-const capacity=18;
-function spawn(){
- // 每组三枚连续入库，补位时再打散，避免孤立的同类泡泡长期滞留。
- const groups=state.waves.flatMap(w=>{
-  const pool=w.slice(),ids=[];
-  while(pool.length){const id=pool.splice(Math.floor(Math.random()*pool.length),1)[0];ids.push(id,id,id)}
-  return ids
- });
- // 第一枚随机，第二枚固定为人兽冲突。两题各计 5 分，答对后才解锁对应行动卡。
- groups.splice(18,0,19+random(level.risks[0]));
- groups.splice(38,0,19+random(level.risks[1]));
- state.reserve=groups;refill();render()
-}
-function refill(){
- const batch=state.reserve.splice(0,capacity-field.children.length);
+function spawn(phase){
+ const s=state;
+ s.phase=phase;
+ s.story=s.waves[phase][0];
+ play.dataset.phase=phase;
+ notice.dataset.label=level.titles[phase];
+ const batch=s.waves[phase].flatMap(i=>[i,i,i]);
  while(batch.length)add(batch.splice(Math.floor(Math.random()*batch.length),1)[0]);
- drift.layout()
+ drift.layout();
+ if(phase>0)growCanopy(s);
+ render()
 }
 function add(i){
- const b=document.createElement('button');b.className='bubble';b.dataset.id=i;b.setAttribute('aria-label',names[i]);b.innerHTML=icon(i);b.onclick=()=>{if(overlay.hidden&&state&&!state.end&&!play.matches('.survey,.crossing'))i>=19?ask(i-19,b):take(i,b)};field.append(b)
+ const b=document.createElement('button');b.className='bubble';b.dataset.id=i;b.setAttribute('aria-label',names[i]);b.innerHTML=icon(i);b.onclick=()=>{if(overlay.hidden&&state&&!state.end&&!play.matches('.survey'))i>=19?ask(i-19,b):take(i,b)};field.append(b)
 }
 
 const facts=['虎身上的条纹有助于它隐蔽在林间。','东北豹身上的玫瑰斑纹可用于辨认个体。','梅花鹿是虎豹的重要猎物。','野猪常用鼻子翻动土壤觅食。','成年雄性马鹿的角通常有多个分枝。','猞猁耳尖有黑色毛簇，尾巴短而粗。','欧亚红松鼠用蓬松的长尾帮助保持平衡。','东北红豆杉的种子外有红色杯状假种皮。','紫椴开花时会吸引访花昆虫。','水曲柳的翅果可以随风传播。','黄檗的果实能为鸟类提供食物。','原麝没有角，成年雄麝有长长的上犬齿。','蕨类植物通过孢子繁殖。','林间溪流为动物提供饮水。','苔藓能留住林下的水分。','岩缝为小动物提供庇护。','生态廊道把分散的栖息地连接起来。','红外相机能记录动物经过的时刻。','巡护员通过足迹和相机了解动物活动。'];
 const stamp=i=>i===11?'林下物种记录':['虎豹监测','食物链调查','林下物种记录','栖息地修复','水源与湿地保护','栖息地连通','红外监测','森林巡护'][[1,4,6,12,14,16,17,18].findIndex(n=>i<=n)];
 const play=$('#play'),notice=$('#notice');
 function resetView(){
- drift.reset();$('#life').replaceChildren();$('#cross').hidden=true;play.classList.remove('crossing','restored');
+ drift.reset();$('#life').replaceChildren();play.classList.remove('crossing','restored','building');$('#land').replaceChildren();
  play.classList.remove('finished','intro','survey');panel.className='';closePanel();
  clearTimeout(window.tipTimer);notice.replaceChildren();clearFx()
 }
 function brief(){
  resetView();$('#welcome').hidden=true;play.hidden=false;
  const waves=level.waves.map(a=>a.slice());
- waves[1][4]=random([8,9,10,12,14,15]);waves[2][2]=random([4,5,6]);waves[2][5]=random([2,3]);
+ waves[0][4]=random([8,9,10,14,15]);
  state={waves,score:0,slots:[],step:0,half:false,found:new Set(),counts:Array(19).fill(0),cards:new Set(),record:[0,0,0,0],end:false,tips:[]};
- field.replaceChildren();forest(false);spawn();
+ field.replaceChildren();forest(false);spawn(0);
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)play.classList.add('survey');
  const round=state;setTimeout(()=>{if(state===round)play.classList.remove('survey')},1850)
 }
 function rules(){
  resetView();$('#welcome').hidden=true;play.hidden=false;play.classList.add('intro');
- dialog('玩法手记','<p>东北红豆杉林海　·　东北虎豹国家公园</p><p>轻触泡泡放入七格收集槽，三个同类自动消除。按住可以暂停漂浮。<br>优先收齐已有的同类，七格占满仍未消除就会结束。</p><p>每组三消得 5 分，点击红圈答题，每题答对得 5 分。<br>50 分时鹿群走上生态桥。消除 18 组泡泡、答对 2 题，满 100 分完成巡护。</p>',[['开始游戏',brief],['返回封面',exit]])
+ dialog('玩法手记','<p>东北红豆杉林海　·　东北虎豹国家公园</p><p>轻触泡泡放入七格收集槽，三个同类自动消除。每段清空后进入下一段。泡泡从互相避让，到部分交叠，最后相互穿过。按住可暂停漂浮。<br>优先收齐已有的同类，七格占满仍未消除就会结束。</p><p>每组三消得 5 分，点击红圈答题，每题答对得 5 分。<br>50 分时生态桥连通，鹿群过桥时仍可收集。消除 18 组泡泡、答对 2 题，满 100 分完成巡护。</p>',[['开始游戏',brief],['返回封面',exit]])
 }
 function exit(){resetView();home();$('#start').focus({preventScroll:true})}
 function tip(html,priority=false){
+ if(!state||play.classList.contains('crossing'))return;
  const s=state;
- if(priority){clearTimeout(window.tipTimer);notice.replaceChildren();s.tips.unshift(html)}
+ if(priority){clearTimeout(window.tipTimer);notice.replaceChildren();s.tips=[html]}
  else s.tips=[html];
  function show(){
  if(state!==s||s.end||!s.tips.length||notice.firstChild)return;
@@ -102,7 +102,7 @@ function take(i,b){
  burst(i,index);
  if(s.counts[i]===1)tip('<b>'+names[i]+' · '+stamp(i)+'　图鉴 '+s.found.size+'/12</b><br>'+facts[i])
  }
- if(s.slots.length===7){s.end=true;clearFx();render();report(false);return}
+ if(s.slots.length===7){s.end=true;clearFx();drift.reset();render();report(false);return}
  advance()
 }
 function ask(n,b){state.story=19+n;showStory(state);
@@ -118,12 +118,24 @@ function advance(){
  if(!s.half&&s.score>=50){
  s.half=true;clearFx();clearTimeout(window.tipTimer);notice.replaceChildren();s.tips=[];forest(true)
  }
- if(s.score===100){s.end=true;notice.replaceChildren();clearFx();cinema();return}
- if(field.children.length<capacity/2&&s.reserve.length){refill();patrolPanels(s)}
+ if(s.score===100){s.end=true;notice.replaceChildren();clearFx();drift.reset();cinema();return}
+ // 首组三消后再放入题目，答题不影响剩余同类的配对。
+ if(s.phase<2 && !s.riskShown && s.score>=s.phase*35+5){
+  s.riskShown=true;add(19+random(level.risks[s.phase]));drift.layout();patrolPanels(s)
+ }
+ if(!field.childElementCount && s.phase<2){
+  s.riskShown=false;
+  spawn(s.phase+1);
+  tip(s.phase===1?'林下有了食物和遮蔽，鹿群还需要通道。':'林地连通了，看看红外相机记录到了谁。',true)
+ }
 }
 function render(){
  const s=state;
- $('#score').textContent=s.score;$('#track').style.setProperty('--progress',s.score+'%');
+ $('#score').textContent=s.score;
+ $('#points').textContent=s.score+'%';
+ $('#trail').style.setProperty('--pct',s.score+'%');
+ $('#heart').textContent='♥ '+Number(!s.end||s.score===100);
+ $('#track').style.setProperty('--progress',s.score+'%');
  $('#slots').innerHTML=Array.from({length:7},(_,j)=>'<span>'+(s.slots[j]!=null?icon(s.slots[j]):'')+'</span>').join('');
  patrolPanels(s)
 
@@ -131,33 +143,37 @@ function render(){
 
 $('#start').onclick=brief;$('#notes').onclick=rules;
 function pause(){
- if(!state||state.end||play.classList.contains('crossing'))return;
+ if(!state||state.end)return;
  panel.className='';
  dialog('巡护暂停','<p>三个相同的泡泡自动消除。答对红圈题不占槽位。</p>',[
   ['继续游戏',closePanel],['巡护清单',()=>missionBook(pause)],['森林关系',()=>readStory(pause)],
   ['查看生态桥',viewLand],['守护手册',()=>album(pause)],
-  [!audio.src?'选择本地音乐':audio.paused?'播放音乐':'暂停音乐',toggleAudio],
+
   ['重新开始',brief],['返回封面',exit]]);
 }
 $('#pause').onclick=pause;
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape'||play.hidden)return;
- if(!$('#cross').hidden)$('#cross').click();
- else if(!$('#film').hidden)$('#film').click();
+ if(!$('#film').hidden)$('#film').click();
  else if(play.classList.contains('intro'))exit();
  else if(overlay.hidden)pause();
  else if($('#dialog-title').textContent==='巡护暂停')closePanel();
 });
+$('#pair').innerHTML=icon(0)+icon(1);
+$('#sound').onclick=toggleAudio;
+audio.onplay=()=>{$('#sound').textContent='♬';$('#sound').setAttribute('aria-label','暂停音乐')};
+audio.onpause=()=>{$('#sound').textContent='♫';$('#sound').setAttribute('aria-label','播放音乐')};
 function toggleAudio(){
  if(!audio.src)$('#pick').click();
- else if(audio.paused)audio.play().then(pause);
- else {audio.pause();pause()}
+ else if(audio.paused)audio.play().catch(()=>tip('无法播放这首音乐',true));
+ else audio.pause()
 }
 $('#pick').onchange=e=>{
  const f=e.target.files[0];if(!f)return;
- audio.src=URL.createObjectURL(f);audio.play().then(pause).catch(()=>URL.revokeObjectURL(audio.src));
+ audio.src=URL.createObjectURL(f);audio.play().catch(()=>{URL.revokeObjectURL(audio.src);audio.removeAttribute('src');tip('无法播放这首音乐',true)});
 };
 function forest(on){
+ play.style.setProperty('--reveal','0');
  play.classList.toggle('restored',on);
  $('#life').replaceChildren();if(on)startHerd(state)
 }

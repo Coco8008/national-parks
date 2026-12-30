@@ -82,8 +82,8 @@ function mountExpeditionCards() {
   const buttons=cards.map(([name,,x,y,w,h],i)=>{
     const button=control(work,'查看'+name,x/8.76,y/4.92,w/8.76,h/4.92,()=>showCard(i));
     button.classList.add('species-choice');
-    const [cx,cy,angle]=[[601,240,-4],[763,261,-.6],[925,261,0],[1086,261,1.4],[602,440,-1],[763,440,0],[926,439,0],[1089,438,1]][i];
-    Object.assign(button.style,{left:cx/16.72+'%',top:cy/9.41+'%',width:'9.52%',height:(i<4?19.5:14.6)+'%',transform:'rotate('+angle+'deg)'});
+    const [cx,cy,angle]=[[604,244,-3.7],[764,261,0],[925,261,0],[1086,262,1.3],[600,442,-1],[764,441,0],[925,441,0],[1087,440,1]][i];
+    Object.assign(button.style,{left:cx/16.72+'%',top:cy/9.41+'%',width:(i===0?9.4:9.58)+'%',height:(i===0?21.2:i<4?19.4:16)+'%',transform:'rotate('+angle+'deg)'});
     return button;
   });
   showCard(0);
@@ -224,13 +224,14 @@ function mountPhotoFolio() {
 // Pause the call when a film, another exhibit, or the hall takes over.
 const leopardCall = new Audio();
 leopardCall.preload = 'none';
-leopardCall.src = 'https://snowleopard.org/wp-content/uploads/2023/05/RCNX0016.mp4';
+leopardCall.src = 'assets/sanjiangyuan/leopard-385.wav';
 function stopLeopardCall() {
   leopardCall.pause();
   if (leopardCall.currentTime) leopardCall.currentTime = 0;
 }
 work.addEventListener('close', stopLeopardCall);
 function mountLeopard() {
+  leopardCall.preload='auto';
   async function toggleCall() {
     if (!leopardCall.paused) return stopLeopardCall();
     try {
@@ -259,7 +260,7 @@ function mountLeopard() {
   work.append(hint);
   const cover=document.createElement('span');
   cover.className='hot snow-film';
-  Object.assign(cover.style,{left:'3.53%',top:'75.43%',width:'14.42%',height:'15.92%',pointerEvents:'none'});
+  Object.assign(cover.style,{left:'3.6%',top:'75.5%',width:'14.13%',height:'15.55%',pointerEvents:'none'});
   work.append(cover);
   control(work,'调研视频',1.6,73.1,17.3,24.2,()=>{
     stopLeopardCall();
@@ -306,7 +307,7 @@ function mountRocks() {
     button.classList.add('rock-choice');
     const tag=document.createElement('span');
     tag.textContent='0'+(i+1);
-    tag.style.left=(([229,530,818,1104][i]/1672*100-x)/17*100)+'%';
+    tag.style.left=(([230,528,818,1104][i]/1672*100-x)/17*100)+'%';
     button.append(tag);
     return button;
   });

@@ -74,7 +74,7 @@ function showRainforestWildlife(stage) {
     <button class="next-species" aria-label="换一张动物图鉴"></button>
     <button class="wild-listen" aria-label="听海南长臂猿的野外录音" aria-pressed="false"></button>
     <audio preload="none" src="assets/hainan/gibbon-call.wav"></audio>
-    <small class="recording-credit" hidden>霸王岭野外录音节选 · Dufourq 等 · <a href="https://doi.org/10.5281/zenodo.6328319" target="_blank" rel="noopener">录音来源</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></small>`;
+`;
   const info = stage.querySelector('.species-info');
   const dialog = stage.closest('dialog');
   const cinema = document.querySelector('#rainforest-cinema');
@@ -125,12 +125,12 @@ function showRainforestWildlife(stage) {
   }
   const recording = stage.querySelector('audio');
   const listen = stage.querySelector('.wild-listen');
-  const credit = stage.querySelector('.recording-credit');
+  listen.textContent='听雨林的声音';
   function stop() {recording.pause(); recording.currentTime = 0; listen.setAttribute('aria-pressed','false');}
   listen.onclick = () => {
     if (!recording.paused) {stop();return;}
-    credit.hidden = false;
-    recording.play().then(()=>listen.setAttribute('aria-pressed','true')).catch(()=>showNotice('录音暂时无法播放','请再点一次“听声音”。'));
+
+    recording.play().then(()=>listen.setAttribute('aria-pressed','true')).catch(()=>showNotice('录音暂时无法播放','请再点一次“听雨林的声音”。'));
   };
   recording.onended = stop;
   // The shared exhibit dialog remains mounted when moving to the next work.
