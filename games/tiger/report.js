@@ -2,17 +2,49 @@ const film=$('#film');
 const scenePhoto=film.querySelector('img');
 const mist=scenePhoto.cloneNode();
 mist.className='mist';mist.alt='';film.prepend(mist);
+const walk=film.querySelector('video');
+const stillMode=matchMedia('(prefers-reduced-motion:reduce)');
+// Start buffering during the game. The still and report remain usable offline.
+$('#start').addEventListener('click',()=>{
+ if(!stillMode.matches && !walk.readyState)walk.preload='auto'
+});
 function cinema(){
  play.classList.remove('crossing','building');
  $('#life').replaceChildren();
  play.classList.add('finished');
  film.hidden=false;
+ const run=state;
+ let timer;
+ function settle(hold=false){
+  if(state!==run || film.hidden)return;
+  clearTimeout(timer);
+  walk.onplaying=walk.onwaiting=walk.onended=walk.onerror=null;
+  walk.pause();
+  walk.classList.toggle('show-frame',hold);
+  film.classList.remove('running')
+ }
  film.onclick=()=>{
+  settle();
   film.onclick=null;
   film.hidden=true;
   report(true)
  };
- if(document.activeElement!==document.body)film.focus({preventScroll:true})
+ if(document.activeElement!==document.body)film.focus({preventScroll:true});
+ if(stillMode.matches || !walk.canPlayType('video/mp4'))return;
+ // Keep the last frame to avoid a jump in the paws when the title returns.
+ const guard=()=>{clearTimeout(timer);timer=setTimeout(()=>settle(),3500)};
+ walk.onwaiting=guard;
+ walk.onplaying=()=>{
+  clearTimeout(timer);
+  walk.classList.add('show-frame');
+  film.classList.add('running')
+ };
+ walk.onended=()=>settle(true);
+ walk.onerror=()=>settle();
+ walk.muted=true;
+ walk.currentTime=0;
+ guard();
+ walk.play().catch(()=>settle())
 }
 const lesson='保护森林和猎物，再让分散的林地彼此相连，虎豹就有了更大的活动空间。';
 function rank(n){return n>=95?'虎豹生态守护官':n>=80?'栖息地守护者':n>=60?'森林巡护员':'林海观察员'}
