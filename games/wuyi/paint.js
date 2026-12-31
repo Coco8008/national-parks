@@ -1,0 +1,1 @@
+const spriteURI = "sprite.webp";

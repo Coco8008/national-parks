@@ -6,7 +6,7 @@
     {key:'panda', name:'大熊猫', storage:'pandaStickers', ids:numbered, game:'panda', title:'熊猫家园排雷行动'},
     {key:'tiger', name:'东北虎豹', storage:'tiger-stamps', ids:numbered, game:'tiger', title:'泡泡巡林记'},
     {key:'hainan', name:'海南热带雨林', storage:'hainan-stamps', game:'hainan', title:'雨林摄影师', ids:['journal','wildlife','tea','adventure','ranger']},
-    {key:'wuyi', name:'武夷山', storage:'wuyi-stamps', ids:['journal','forest','scroll','tea','ranger']}
+    {key:'wuyi', name:'武夷山', game:'wuyi', title:'金斑喙凤蝶武夷巡飞', storage:'wuyi-stamps', ids:['journal','forest','scroll','tea','ranger']}
   ];
   function count(park) {
     if (!park.storage) return 0;
@@ -68,6 +68,19 @@
         list.hidden = true;
         panel.querySelector('.game-bar').hidden = true;
         panel.classList.add('in-game');
+        // The handoff has its own cover and in-game return button.
+        if (park.game === 'wuyi') {
+          frame.addEventListener('load', () => {
+            const cover = frame.contentDocument?.getElementById('welcome');
+            if (!cover) return;
+            const syncBar = () => {
+              panel.querySelector('.game-bar').hidden = cover.hidden;
+              back.hidden = cover.hidden;
+            };
+            new MutationObserver(syncBar).observe(cover, {attributes:true, attributeFilter:['hidden']});
+            syncBar();
+          }, {once:true});
+        }
         panel.append(frame);
         frame.focus();
         back.onclick = () => {

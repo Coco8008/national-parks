@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../../game-panel.js?v=wuyiC2" data-park="wuyi"></script><title>金斑喙凤蝶的武夷巡飞 · 武夷山国家公园</title>
+<link rel="stylesheet" href="series.css"><link rel="stylesheet" href="flight.css?v=compact1"><style id="park-frame">html,body,body:has(.hall){background:#20372e}body .hall,body .hall.game-page{background:linear-gradient(110deg,#fff9e923,#f3d6971c),url(paper.jpg) center/380px auto,#faebcf;box-shadow:0 0 32px #0c1b1955}body .hall .hall-brand{background:#f9edd5 url(paper.jpg) center/24cqw;color:#24362c;border-color:#d5c19c}</style></head>
+<body><div id="home"><main class="hall"><header class="hall-brand">手提箱快闪行动展览系列｜国家公园科普宣传推介活动</header>
+<section id="welcome"><div class="poster"><div class="copy"><p class="park">武夷山国家公园</p><h1>金斑喙凤蝶<br>武夷巡飞</h1><p class="lead">沿金光飞过溪谷，<br>跟住花心采粉，记录沿途生命。</p><div class="launch"><button id="start" disabled>游戏准备中…</button></div></div></div>
+<div class="manual" id="notes"><button id="help"><strong>玩法手记</strong><span>追光转弯 · 跟花采粉</span></button></div></section>
+<section id="play" hidden><canvas id="sky"></canvas><button id="backHome" aria-label="返回封面">‹ 返回<span>封面</span></button><nav><strong id="location"><i></i><b id="zone"></b></strong><span id="meters"></span><button id="tilt" aria-pressed="false" title="轻倾手机控制方向">倾斜</button><button id="music" aria-label="背景音乐" aria-pressed="false">♫</button><button id="pause" aria-label="暂停">Ⅱ</button></nav>
+<audio id="forest" src="forest.m4a" preload="none" loop></audio>
+<div class="points">本局得分 <strong id="points">0</strong> 分</div>
+<aside id="collection"><button id="book" aria-label="打开图鉴"></button>
+<div id="shelf"><button id="latest"></button><div id="slots"></div></div>
+<div class="tally" aria-label="本局统计">
+ <div><i class="chainIcon" aria-hidden="true"></i>连击次数<b id="streak">0 次</b></div>
+ <div><i class="flowerIcon" aria-hidden="true"></i>采粉次数<b id="flowers">0 次</b></div>
+</div>
+<small id="hint"></small></aside>
+
+<button id="toolsButton" aria-label="查看道具说明">道具说明</button><div id="lensName"></div><aside id="giftNote" role="status" hidden></aside><div id="effects"></div><div id="runNote" role="status"></div><output aria-live="polite"></output><div class="journey"><span>巡飞进度</span><div class="track"><progress aria-label="巡飞进度" max="1" value="0"></progress><b id="percent" aria-hidden="true">0%</b></div></div><button id="skip" hidden>跳过 ›</button></section>
+<dialog></dialog></main></div><script src="ecology.js"></script><script src="paint.js?v=compact1"></script><script src="gestures.js"></script><script src="runner.js"></script><script src="flight.js?v=compact1"></script></body></html>
